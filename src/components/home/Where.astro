@@ -1,0 +1,127 @@
+---
+/**
+ * 6.5 Where we film: three rows on the left, a diagram (not a map) on the right.
+ * Hovering or tapping a row lights its zone. The rows are not controls and take no tab stop:
+ * the diagram only illustrates what the text already says. "Na miejscu" is lit on load.
+ * The radius comes from src/config/site.ts.
+ */
+import { getCopy, type Lang } from '../../content';
+import Head from '../parts/Head.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const w = t.where;
+const m = w.map;
+
+/** Schematic positions, by compass direction. The label sits above, right or left of its dot. */
+const TOWNS: readonly (readonly [name: string, x: number, y: number, side: 'top' | 'right' | 'left'])[] = [
+  ['Legionowo', 213.0, 120.2, 'top'],
+  ['Marki', 271.4, 143.7, 'right'],
+  ['Wołomin', 289.3, 180.0, 'right'],
+  ['Otwock', 293.6, 301.7, 'right'],
+  ['Piaseczno', 181.0, 307.7, 'left'],
+  ['Pruszków', 143.3, 254.2, 'left'],
+  ['Łomianki', 167.1, 152.2, 'left'],
+];
+const label = (x: number, y: number, side: 'top' | 'right' | 'left') =>
+  side === 'top'
+    ? { x: x.toFixed(1), y: (y - 9).toFixed(1), anchor: 'middle' }
+    : { x: (side === 'right' ? x + 8 : x - 8).toFixed(1), y: (y + 5).toFixed(1), anchor: side === 'right' ? 'start' : 'end' };
+---
+<section class="sec" id="where">
+  <div class="shell where" data-where>
+    <div>
+      <Head text={w.h2} />
+      <div class="zones">
+        {w.rows.map(([zone, k, title, text]) => (
+          <div class:list={['zone', { on: zone === 'site' }]} data-zone={zone}><p class="zone-k">{k}</p><div><h3>{title}</h3><p>{text}</p></div></div>
+        ))}
+      </div>
+    </div>
+    <figure class="map" data-active="site">
+      <svg viewBox="0 0 440 440" role="img" aria-label={m.alt}>
+        <defs>
+          <path id="arc-ring" d="M 48 220 A 172 172 0 0 1 392 220" />
+          <path id="arc-far" d="M 30 220 A 190 190 0 0 0 410 220" />
+        </defs>
+        <circle class="m-remote" cx="220" cy="220" r="214" />
+        <circle class="m-far" cx="220" cy="220" r="190" />
+        <circle class="m-ring" cx="220" cy="220" r="165" />
+        <circle class="m-city" cx="220" cy="220" r="56" />
+        <text class="m-city-t" x="220" y="225" text-anchor="middle">{m.city}</text>
+        <text class="m-ring-t" dy="-3"><textPath href="#arc-ring" startOffset="50%" text-anchor="middle">{m.ring}</textPath></text>
+        <text class="m-far-t" dy="16"><textPath href="#arc-far" startOffset="50%" text-anchor="middle">{m.far}</textPath></text>
+        {TOWNS.map(([name, x, y, side]) => {
+          const l = label(x, y, side);
+          return <g class="m-town"><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.5" /><text x={l.x} y={l.y} text-anchor={l.anchor}>{name}</text></g>;
+        })}
+      </svg>
+      <figcaption>{m.remote}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .where { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 88px); align-items: center }
+  .zones { margin-top: clamp(24px, 3.4vw, 40px); display: grid }
+  .zone { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line2); outline-offset: 6px }
+  .zone-k { padding-top: 3px; font: 500 14px/1.4 var(--ft); color: var(--dim) }
+  .zone h3 { font: 600 20px/1.2 var(--fd); letter-spacing: -.015em; transition: color .2s }
+  .zone p:not(.zone-k) { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--mute) }
+  .zone.on h3 { color: var(--acc) }
+  .map { margin: 0; width: 100%; max-width: 480px; justify-self: center }
+  .map svg { width: 100%; height: auto; overflow: visible }
+  .map figcaption { margin-top: 6px; text-align: center; font-size: 14px; color: var(--dim); transition: color .2s }
+  .m-remote { fill: none; stroke: var(--line2); stroke-width: 1; stroke-dasharray: 1 7; stroke-linecap: round; transition: stroke .25s }
+  .m-far { fill: none; stroke: var(--line2); stroke-width: 1; stroke-dasharray: 5 6; transition: stroke .25s }
+  .m-ring { fill: color-mix(in srgb, var(--deep) 30%, transparent); stroke: var(--line2); stroke-width: 1.5; transition: stroke .25s, fill .25s }
+  .m-city { fill: var(--deep); stroke: color-mix(in srgb, var(--ink) 16%, transparent) }
+  .m-city-t { font: 600 16px var(--fd); fill: var(--ink) }
+  .m-ring-t,
+  .m-far-t { font: 500 13.5px var(--ft); fill: var(--dim); transition: fill .25s }
+  .m-town circle { fill: var(--mute) }
+  .m-town text { font: 500 13.5px var(--ft); fill: var(--mute) }
+  .map[data-active=site] .m-ring { stroke: var(--acc); fill: color-mix(in srgb, var(--deep) 55%, transparent); filter: drop-shadow(0 0 14px color-mix(in srgb, var(--acc) 30%, transparent)) }
+  .map[data-active=site] .m-ring-t { fill: var(--acc) }
+  .map[data-active=travel] .m-far { stroke: var(--acc) }
+  .map[data-active=travel] .m-far-t { fill: var(--acc) }
+  .map[data-active=remote] .m-remote { stroke: var(--acc) }
+  .map[data-active=remote] figcaption { color: var(--acc) }
+
+  /* The diagram's words are SVG text, so they shrink with the diagram. Where the reference sizes
+     would land under 13px on screen, the size steps up so every label stays at 13px or more (6.5).
+     The diagram is 440 units wide: on screen, size x width / 440. */
+  @media (min-width: 961px) and (max-width: 1000px) {
+    /* Two columns, the diagram about 413 to 430px wide. */
+    .m-town text,
+    .m-ring-t,
+    .m-far-t { font-size: 14px }
+  }
+  @media (max-width: 960px) {
+    .where { grid-template-columns: minmax(0, 1fr) }
+    .map { max-width: 440px; justify-self: center; width: 100% }
+  }
+  @media (max-width: 600px) {
+    .zone { grid-template-columns: 1fr; gap: 4px }
+    .map { max-width: none }
+    .m-town text,
+    .m-ring-t,
+    .m-far-t { font-size: 16.5px }
+    .m-city-t { font-size: 19px }
+  }
+  @media (max-width: 386px) {
+    /* Down to 320px the diagram is 288px wide. */
+    .m-town text,
+    .m-ring-t,
+    .m-far-t { font-size: 20px }
+    .m-city-t { font-size: 21px }
+  }
+</style>
+
+<script>
+  import { initRadius } from '../../scripts/radius';
+  initRadius();
+</script>

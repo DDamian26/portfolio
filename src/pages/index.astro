@@ -4,6 +4,7 @@ import Hero from '../components/home/Hero.astro';
 import Timeline from '../components/home/Timeline.astro';
 import Compare from '../components/home/Compare.astro';
 import Packages from '../components/home/Packages.astro';
+import Where from '../components/home/Where.astro';
 import { showWork } from '../lib/sections';
 import { getCopy } from '../content';
 import { routes } from '../lib/routes';
@@ -16,4 +17,5 @@ const t = getCopy(lang);
   <Timeline lang={lang} />
   {showWork && <Compare lang={lang} />}
   <Packages lang={lang} />
+  <Where lang={lang} />
 </Base>
