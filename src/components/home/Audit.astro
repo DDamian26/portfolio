@@ -1,0 +1,136 @@
+---
+/**
+ * 6.9 Audit: the one conversion. Left, the steps. Right, the form in a panel.
+ *
+ * - Every field has a visible label. Optional ones say so, required ones are not starred.
+ * - Checks run on submit in the page language (src/scripts/form.ts). Each wrong field gets its own
+ *   message under it, tied with aria-describedby. Without JavaScript the browser's own checks run.
+ * - Until form delivery exists (site.flags.formDelivery), production shows direct links in place of
+ *   the form. Dev and preview builds show the form with the reference's demo line, and it sends nothing.
+ * - Option values are keys, so the package buttons can preselect the package in either language.
+ */
+import { getCopy, type Lang } from '../../content';
+import { site, isProduction } from '../../config/site';
+import { routes } from '../../lib/routes';
+import Head from '../parts/Head.astro';
+import Panel from '../parts/Panel.astro';
+import Btn from '../parts/Btn.astro';
+import Mark from '../parts/Mark.astro';
+import Steps from '../parts/Steps.astro';
+import Icon from '../parts/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  /** The styleguide shows the production fallback (direct links) next to the form. */
+  direct?: boolean;
+  id?: string;
+}
+const { lang, direct = false, id = 'audit' } = Astro.props;
+const a = getCopy(lang).audit;
+const f = a.f;
+const booking = Boolean(site.bookingUrl);
+const delivers = site.flags.formDelivery;
+const showForm = !direct && (delivers || !isProduction);
+
+const steps = a.steps.map(([b, s], i) => [b, i === 1 && !booking ? a.step2_nobooking : s] as const);
+const INDUSTRY = ['', 'agency', 'renovation', 'other'] as const;
+const LOCATION = ['', 'site', 'travel', 'remote'] as const;
+const PACKAGE = ['unknown', 'start', 'partner', 'plus'] as const;
+const opts = (values: readonly string[], labels: readonly string[]) => values.map((value, i) => ({ value, label: labels[i] ?? '' }));
+const msg = (id: string) => `${id}-msg`;
+---
+<section class="sec audit" id={id}>
+  <div class="shell split">
+    <div class="audit-t">
+      <p class="label">{a.label}</p>
+      <Head text={a.h2} />
+      <p class="lead">{booking ? a.lead : a.lead_nobooking}</p>
+      <Steps items={steps} />
+    </div>
+    {showForm ? (
+      <Panel as="form" class="form" data-form data-demo={delivers ? undefined : ''} data-thanks={routes.thanks[lang]} action={delivers ? '/api/audit' : undefined} method="post">
+        {!delivers && <p class="demo"><Mark role="you" />{f.demo}</p>}
+        <div class="f2">
+          <div class="fld"><label for="f-name">{f.name}</label><input id="f-name" name="name" type="text" autocomplete="name" required /><p class="fld-msg" id={msg('f-name')} hidden></p></div>
+          <div class="fld"><label for="f-company">{f.company}</label><input id="f-company" name="company" type="text" autocomplete="organization" required /><p class="fld-msg" id={msg('f-company')} hidden></p></div>
+        </div>
+        <div class="f2">
+          <div class="fld"><label for="f-industry">{f.industry}</label><span class="sel"><select id="f-industry" name="industry" required>{opts(INDUSTRY, f.industry_opts).map((o) => <option value={o.value}>{o.label}</option>)}</select><Icon name="chevron" /></span><p class="fld-msg" id={msg('f-industry')} hidden></p></div>
+          <div class="fld"><label for="f-location">{f.location}</label><span class="sel"><select id="f-location" name="location" required>{opts(LOCATION, f.location_opts).map((o) => <option value={o.value}>{o.label}</option>)}</select><Icon name="chevron" /></span><p class="fld-msg" id={msg('f-location')} hidden></p></div>
+        </div>
+        <div class="fld"><label for="f-ig">{f.ig} <i>{f.optional}</i></label><input id="f-ig" name="ig" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@" /></div>
+        <div class="fld"><label for="f-goal">{f.goal}</label><input id="f-goal" name="goal" type="text" autocomplete="off" placeholder={f.goal_ph} required /><p class="fld-msg" id={msg('f-goal')} hidden></p></div>
+        <div class="f2">
+          <div class="fld"><label for="f-package">{f.package}</label><span class="sel"><select id="f-package" name="package" data-package-select>{opts(PACKAGE, f.package_opts).map((o) => <option value={o.value}>{o.label}</option>)}</select><Icon name="chevron" /></span></div>
+          <div class="fld"><label for="f-email">{f.email}</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required /><p class="fld-msg" id={msg('f-email')} hidden></p></div>
+        </div>
+        <div class="fld"><label for="f-phone">{f.phone} <i>{f.optional}</i></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" /></div>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="consent">
+          <label class="check"><input id="f-consent" name="consent" type="checkbox" required /><span>{f.consent[0]}<a href={routes.privacy[lang]}>{f.consent[1]}</a>{f.consent[2]}</span></label>
+          <p class="fld-msg" id={msg('f-consent')} hidden></p>
+        </div>
+        <Btn acc size="lg" type="submit" data-sending={f.sending}>{f.submit}</Btn>
+        <p class="form-state" role="status" data-msg-required={f.required} data-msg-email={f.email_bad} data-msg-consent={f.consent_bad} data-msg-demo={f.demo} data-msg-error={f.error}></p>
+        <p class="alt">{a.alt[0]} <a class="tlink" href={site.instagram.url}>{a.alt[1]}</a></p>
+      </Panel>
+    ) : (
+      <Panel class="form direct">
+        <p class="lead">{a.direct}</p>
+        <ul>
+          <li><a class="tlink" href={site.instagram.url}>{a.alt[1]}</a></li>
+          {site.contactEmail && <li><a class="tlink" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>}
+        </ul>
+      </Panel>
+    )}
+  </div>
+</section>
+
+<style>
+  .audit-t { display: grid; gap: 22px }
+  .audit-t .label { margin-bottom: -8px }
+  .audit :global(.form) { display: grid; gap: 16px; padding: 28px }
+  .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+  .fld { display: grid; gap: 7px; min-width: 0 }
+  .fld > label { font: 500 14px/1.3 var(--ft); color: var(--mute) }
+  .fld i { font-style: normal; color: var(--dim) }
+  .fld input,
+  .fld select { width: 100%; height: 50px; padding: 0 14px; border-radius: var(--r-btn); border: 1px solid var(--line2); background: var(--card2); color: var(--ink); font: 400 16px/1 var(--ft); transition: border-color .18s, background .18s }
+  /* The arrow is inline SVG in currentColor (5.5), in place of the reference's data URI. Same size and place. */
+  .sel { position: relative; display: block }
+  .sel :global(svg) { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--mute); pointer-events: none }
+  .fld select { appearance: none; -webkit-appearance: none; padding-right: 40px }
+  .fld input::placeholder { color: var(--dim) }
+  .fld input:hover,
+  .fld select:hover { border-color: rgba(255, 255, 255, .22) }
+  .fld input:focus-visible,
+  .fld select:focus-visible { outline: 0; border-color: var(--acc); box-shadow: 0 0 0 3px var(--soft) }
+  .fld [aria-invalid=true],
+  .check [aria-invalid=true] { border-color: var(--red) }
+  /* Per-field messages: not in the reference, which has one status line (6.9). Red, always with words. */
+  .fld-msg { font-size: 14px; line-height: 1.4; color: var(--red) }
+  .consent { display: grid; gap: 7px }
+  .check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-size: 14px; line-height: 1.45; color: var(--mute); cursor: pointer }
+  .check input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 7px; border: 1px solid var(--line2); background: var(--card2); cursor: pointer; display: grid; place-items: center }
+  .check input:checked { background: var(--acc); border-color: var(--acc) }
+  .check input:checked::after { content: ""; width: 11px; height: 6px; margin-top: -2px; border-left: 2px solid var(--acc-ink); border-bottom: 2px solid var(--acc-ink); transform: rotate(-45deg) }
+  .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  .demo { display: flex; align-items: center; font-size: 14px; color: var(--mute) }
+  .form-state { min-height: 21px; font-size: 14px; color: var(--mute) }
+  .form-state:global(.err) { color: var(--red) }
+  .alt { font-size: 15px; color: var(--mute) }
+  .direct ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 17px }
+
+  @media (max-width: 600px) {
+    .audit :global(.form) { padding: 20px 18px }
+    .f2 { grid-template-columns: 1fr }
+  }
+  @media (max-width: 380px) {
+    .audit :global(.form) { padding: 18px 14px }
+  }
+</style>
+
+<script>
+  import { initForm } from '../../scripts/form';
+  initForm();
+</script>
