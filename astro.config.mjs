@@ -1,5 +1,6 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
+import vercel from '@astrojs/vercel';
 import { launchGuard } from './scripts/launch-guard.mjs';
 
 /** @typedef {{ src: [string]; weight: number; style: 'normal' }} Variant */
@@ -29,7 +30,18 @@ const fonts = (name, weights, cssVariable) => ({
 
 export default defineConfig({
   site: 'https://www.damiankaczor.com',
+  // Every page is static. Only /api/audit runs on the server (a Vercel function), through the
+  // official adapter. Vercel picks up the adapter's .vercel/output, so no host setting changes.
   output: 'static',
+  adapter: vercel(),
+  env: {
+    // Read at request time by src/pages/api/audit.ts. Set them in Vercel, never in the repo.
+    schema: {
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      AUDIT_TO_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      AUDIT_FROM_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
   trailingSlash: 'always',
   build: { format: 'directory' },
   // Scoped styles add no specificity, so the cascade matches design-reference/assets/site.css.

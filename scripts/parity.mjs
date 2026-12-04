@@ -10,11 +10,12 @@
 //
 // Needs Playwright with Chromium (npx playwright install chromium) and sharp (installed with Astro).
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
+import { builtPages, serveFrom } from './serve.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -47,21 +48,15 @@ const SECTIONS = [
   ['footer', '.foot'],
 ];
 
-if (!existsSync(join(root, 'dist', 'index.html'))) {
+if (!existsSync(join(builtPages, 'index.html'))) {
   console.error('No build found. Run: npm run build:preview');
   process.exit(1);
 }
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.json': 'application/json' };
 const server = createServer((req, res) => {
-  const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
-  const base = url.startsWith('/__ref/') ? join(root, 'design-reference') : join(root, 'dist');
-  let p = normalize(join(base, url.replace(/^\/__ref/, '')));
-  if (!p.startsWith(base)) return res.writeHead(403).end();
-  if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
-  if (!existsSync(p)) return res.writeHead(404).end('not found');
-  res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' });
-  createReadStream(p).pipe(res);
+  const ref = (req.url ?? '').startsWith('/__ref/');
+  if (ref) req.url = (req.url ?? '').replace(/^\/__ref/, '');
+  serveFrom(ref ? join(root, 'design-reference') : builtPages, req, res);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;

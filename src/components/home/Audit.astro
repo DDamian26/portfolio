@@ -12,6 +12,7 @@
 import { getCopy, type Lang } from '../../content';
 import { site, isProduction } from '../../config/site';
 import { routes } from '../../lib/routes';
+import { INDUSTRY, LOCATION, PACKAGE } from '../../lib/audit';
 import Head from '../parts/Head.astro';
 import Panel from '../parts/Panel.astro';
 import Btn from '../parts/Btn.astro';
@@ -33,9 +34,6 @@ const delivers = site.flags.formDelivery;
 const showForm = !direct && (delivers || !isProduction);
 
 const steps = a.steps.map(([b, s], i) => [b, i === 1 && !booking ? a.step2_nobooking : s] as const);
-const INDUSTRY = ['', 'agency', 'renovation', 'other'] as const;
-const LOCATION = ['', 'site', 'travel', 'remote'] as const;
-const PACKAGE = ['unknown', 'start', 'partner', 'plus'] as const;
 const opts = (values: readonly string[], labels: readonly string[]) => values.map((value, i) => ({ value, label: labels[i] ?? '' }));
 const msg = (id: string) => `${id}-msg`;
 ---
@@ -48,8 +46,9 @@ const msg = (id: string) => `${id}-msg`;
       <Steps items={steps} />
     </div>
     {showForm ? (
-      <Panel as="form" class="form" data-form data-demo={delivers ? undefined : ''} data-thanks={routes.thanks[lang]} action={delivers ? '/api/audit' : undefined} method="post">
+      <Panel as="form" class="form" data-form data-demo={delivers ? undefined : ''} data-thanks={routes.thanks[lang]} action={delivers ? '/api/audit/' : undefined} method="post">
         {!delivers && <p class="demo"><Mark role="you" />{f.demo}</p>}
+        <input type="hidden" name="lang" value={lang} />
         <div class="f2">
           <div class="fld"><label for="f-name">{f.name}</label><input id="f-name" name="name" type="text" autocomplete="name" required /><p class="fld-msg" id={msg('f-name')} hidden></p></div>
           <div class="fld"><label for="f-company">{f.company}</label><input id="f-company" name="company" type="text" autocomplete="organization" required /><p class="fld-msg" id={msg('f-company')} hidden></p></div>

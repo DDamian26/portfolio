@@ -54,7 +54,10 @@ export const site = {
     url: 'https://www.instagram.com/damian__kaczor/',
   },
 
-  /** Address that receives audit requests. Launch checklist item 3. */
+  /**
+   * The public contact address, shown in place of the form until form delivery works. Launch
+   * checklist item 3. Audit requests are delivered to AUDIT_TO_EMAIL, set in Vercel, not here.
+   */
   contactEmail: null as string | null,
   /** Booking page for the 15-minute audit, or null to arrange calls by reply. Item 4. */
   bookingUrl: null as string | null,
@@ -64,8 +67,12 @@ export const site = {
   legal: null as { pl: string; en: string } | null,
 
   flags: {
-    /** Form delivery is set up and tested. Until then production shows direct links in place of the form. */
-    formDelivery: false,
+    /**
+     * The form sends for real once Vercel has RESEND_API_KEY and AUDIT_TO_EMAIL at build time
+     * (LAUNCH-CHECKLIST.md says how). Without them dev and preview show the form with a demo line
+     * and production shows direct links in place of the form.
+     */
+    formDelivery: Boolean(process.env.RESEND_API_KEY && process.env.AUDIT_TO_EMAIL),
     /** Show the stand-in reels and feedback slot in production too (section 7 of the brief). */
     showStandIns: false,
     /** The privacy policy has been reviewed by an accountant or lawyer. */

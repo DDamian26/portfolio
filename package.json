@@ -11,11 +11,12 @@
     "check": "astro check && node scripts/check-colors.mjs",
     "build": "npm run check && astro build",
     "build:preview": "SITE_ENV=preview npm run build",
-    "preview": "astro preview",
+    "preview": "node scripts/serve.mjs",
     "parity": "node scripts/parity.mjs",
     "fonts": "python3 scripts/fonts.py"
   },
   "dependencies": {
+    "@astrojs/vercel": "12.0.0",
     "astro": "7.4.14"
   },
   "devDependencies": {
