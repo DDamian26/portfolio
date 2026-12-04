@@ -11,11 +11,11 @@ reports it but never stops a build.
 |---|---|---|---|
 | 1 | Where the site is hosted, and your yes before any build setting changes | | Vercel. No setting was changed: Vercel picks up the new build by itself, and every push to `redesign-v2` makes a preview. Launch means merging into the production branch, which needs your yes |
 | 2 | The legal entity for the footer and the privacy policy | `legal` in `src/config/site.ts` | Done for now: "Damian Kaczor, Warszawa", "Damian Kaczor, Warsaw", you as a private person until you open a company (see After launch) |
-| 2 | Whether prices show "+ VAT" | `showVat` in `src/config/site.ts` | Open, prices show without it today |
-| 2 | Your own reading of both privacy pages, then `flags.privacyReviewed: true` and the draft line removed | `src/content/privacy.ts`, `src/config/site.ts` | **Blocker**, open: every gap is filled, waiting for your confirmation. The "last updated" date is the build date |
+| 2 | Whether prices show "+ VAT" | `showVat` in `src/config/site.ts` | Open, prices show without it today. You will decide later; a reminder is set for 11 December 2026 |
+| 2 | Your own reading of both privacy pages | `src/content/privacy.ts`, `src/config/site.ts` | Done: confirmed on 4 December 2026, the draft line is gone. The "last updated" date is the build date |
 | 3 | The email that receives audit requests, and the Resend account (below) | Vercel environment variables | Done: set up and tested on 4 December 2026, requests arrive from your own domain |
 | 3 | The public email shown in place of the form and in the privacy policy | `contactEmail` in `src/config/site.ts` | Done: the same address that receives audit requests |
-| 4 | A booking link for the 15-minute audit, or your decision to arrange calls by reply | `bookingUrl` in `src/config/site.ts` | Your decision, open. Without it the thank-you page says you will reply to arrange a time |
+| 4 | A booking link for the 15-minute audit, or your decision to arrange calls by reply | `bookingUrl` in `src/config/site.ts` | Your decision, open. Without it the thank-you page says you will reply to arrange a time. You will add it later; a reminder is set for 11 December 2026 |
 | 4 | The reply time you can promise, in both languages | `replyTime` in `src/config/site.ts` | Done: "w ciągu 1 dnia roboczego", "within one working day" |
 | 5 | Showcase reels: the raw and finished file, a sentence, three moments, checked captions and permission from everyone shown | `media-src/`, `src/content/samples.ts` (CLAUDE.md has the steps) | Your decision, open. Until one is cleared, production leaves the section out |
 | 6 | Client feedback: real quotes with a name, a firm and permission | `src/content/voices.ts` | Your decision, open. Until one is cleared, production leaves the section out |
@@ -62,7 +62,7 @@ production build shows your direct contact links in place of the form (and the g
 
 ## Before the first production deploy
 
-- Your yes in the chat to merge into the production branch.
+- Done: your yes in the chat on 4 December 2026 to merge into the production branch.
 - Done: the live version is tagged `v1-talking-head` (commit bd82c80, with a GitHub release
   "Old site: talking head video editor"), so it can always come back.
 
