@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, envField, fontProviders } from 'astro/config';
 import vercel from '@astrojs/vercel';
+import { rmdirSync, rmSync } from 'node:fs';
 import { launchGuard } from './scripts/launch-guard.mjs';
 
 /** @typedef {{ src: [string]; weight: number; style: 'normal' }} Variant */
@@ -25,6 +26,28 @@ const fonts = (name, weights, cssVariable) => ({
         style: /** @type {const} */ ('normal'),
       }))
     ),
+  },
+});
+
+/**
+ * The styleguide's test video (public/media/fixture/, from `npm run media -- --fixture`) never ships:
+ * the production build drops it, before and after the adapter copies the files for Vercel.
+ * @returns {import('astro').AstroIntegration}
+ */
+const dropFixture = () => ({
+  name: 'drop-fixture',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      if ((process.env.SITE_ENV ?? process.env.VERCEL_ENV ?? 'production') !== 'production') return;
+      for (const base of [dir, new URL('./.vercel/output/static/', import.meta.url)]) {
+        rmSync(new URL('media/fixture/', base), { recursive: true, force: true });
+        try {
+          rmdirSync(new URL('media/', base)); // only when nothing else is in it
+        } catch {
+          /* real samples are there, or the folder never existed */
+        }
+      }
+    },
   },
 });
 
@@ -57,5 +80,5 @@ export default defineConfig({
     fonts('Inter', [400, 500, 600], '--font-inter'),
   ],
   devToolbar: { enabled: false },
-  integrations: [launchGuard()],
+  integrations: [dropFixture(), launchGuard()],
 });

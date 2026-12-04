@@ -10,7 +10,7 @@ export const builtPages = existsSync(join(root, 'dist', 'client')) ? join(root, 
 
 export const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.webmanifest': 'application/manifest+json' };
 
-/** Serves files from `base`, with directory index.html and the 404 page. */
+/** Serves files from `base`, with directory index.html, the 404 page and byte ranges (video seeking needs them). */
 export function serveFrom(base, req, res) {
   const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
   let p = normalize(join(base, url));
@@ -22,7 +22,17 @@ export function serveFrom(base, req, res) {
     status = 404;
     if (!existsSync(p)) return res.writeHead(404).end('not found');
   }
-  res.writeHead(status, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' });
+  const type = TYPES[extname(p)] ?? 'application/octet-stream';
+  const size = statSync(p).size;
+  const range = status === 200 ? /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '') : null;
+  if (range) {
+    const start = range[1] ? Number(range[1]) : Math.max(size - Number(range[2]), 0);
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start > end || start >= size) return res.writeHead(416, { 'content-range': `bytes */${size}` }).end();
+    res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${start}-${end}/${size}`, 'content-length': end - start + 1 });
+    return createReadStream(p, { start, end }).pipe(res);
+  }
+  res.writeHead(status, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': size });
   createReadStream(p).pipe(res);
 }
 

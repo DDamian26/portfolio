@@ -19,8 +19,11 @@ import Tile from '../components/parts/Tile.astro';
 import Steps from '../components/parts/Steps.astro';
 import Icon from '../components/parts/Icon.astro';
 import Voices from '../components/home/Voices.astro';
+import Compare from '../components/home/Compare.astro';
 import Audit from '../components/home/Audit.astro';
 import type { Voice } from '../content/voices';
+import { samples } from '../content/samples';
+import { fixtureSample } from '../content/fixture-sample';
 import { isProduction } from '../config/site';
 import tokensCss from '../styles/tokens.css?raw';
 
@@ -124,7 +127,7 @@ const fixture = (n: number): Voice[] =>
       <p class="body">Press Tab to see the focus ring: 2px Szmaragd, 2px offset. Select this sentence to see the selection colour: forest with Krem text.</p>
 
       <h2 class="sg-h">Icons</h2>
-      <div class="sg-row icons"><span><Icon name="menu" />menu</span><span><Icon name="plus" />plus (FAQ)</span><span><Icon name="chevron" />chevron (select)</span></div>
+      <div class="sg-row icons"><span><Icon name="menu" />menu</span><span><Icon name="plus" />plus (FAQ)</span><span><Icon name="chevron" />chevron (select)</span><span><Icon name="play" />play</span><span><Icon name="pause" />pause</span><span><Icon name="muted" />muted</span><span><Icon name="sound" />sound</span></div>
 
       <h2 class="sg-h">Layout</h2>
       <Rows items={[
@@ -139,6 +142,14 @@ const fixture = (n: number): Voice[] =>
     </div>
   </section>
 
+  <section class="sec">
+    <div class="shell sg">
+      <h2 class="sg-h">Before and after with video</h2>
+      <p class="body">The player as it works with real samples, shown with a synthetic test sample (npm run media -- --fixture). It is not a client reel. The edit is cut from the original, so both clocks must match while you hold the screen. {samples.length > 0 && 'Below it, every sample in src/content/samples.ts, cleared or not.'}</p>
+    </div>
+  </section>
+  <Compare lang="pl" id="sg-video" samples={[fixtureSample]} />
+  {samples.length > 0 && <Compare lang="pl" id="sg-video-all" samples={samples} />}
   <Voices lang="pl" id="sg-voices-1" voices={fixture(1)} />
   <Voices lang="pl" id="sg-voices-2" voices={fixture(2)} />
   <Voices lang="pl" id="sg-voices-3" voices={fixture(3)} />

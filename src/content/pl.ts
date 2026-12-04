@@ -307,7 +307,12 @@ export const pl: Copy = {
           ]
         ]
       }
-    ]
+    ],
+    "play": "Odtwórz",
+    "pause": "Wstrzymaj",
+    "sound_on": "Włącz dźwięk",
+    "sound_off": "Wyłącz dźwięk",
+    "jump": "Przejdź do"
   },
   "packages": {
     "h2": [

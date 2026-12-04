@@ -13,7 +13,8 @@
     "build:preview": "SITE_ENV=preview npm run build",
     "preview": "node scripts/serve.mjs",
     "parity": "node scripts/parity.mjs",
-    "fonts": "python3 scripts/fonts.py"
+    "fonts": "python3 scripts/fonts.py",
+    "media": "node scripts/media.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "12.0.0",

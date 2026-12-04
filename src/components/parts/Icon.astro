@@ -1,14 +1,26 @@
 ---
 /**
- * The three icons the site needs (5.5): inline SVG on a 24px grid, 1.6px stroke, round caps, currentColor.
+ * The icons the site needs (5.5): inline SVG on a 24px grid, 1.6px stroke, round caps, currentColor.
  * Always decorative: the control around an icon carries the words.
+ * menu, plus and chevron are from the reference. play, pause, sound and muted are drawn on the same
+ * grid for the video controls, which appear once a real sample exists.
  */
 interface Props {
-  name: 'menu' | 'plus' | 'chevron';
+  name: 'menu' | 'plus' | 'chevron' | 'play' | 'pause' | 'sound' | 'muted';
   size?: number;
   class?: string;
 }
-const PATHS = { menu: 'M3 8h18M3 16h18', plus: 'M5 12h14M12 5v14', chevron: 'm6 9 6 6 6-6' } as const;
+const SPEAKER = 'M4 9.5h3.5L12 6v12l-4.5-3.5H4z';
+const PATHS = {
+  menu: 'M3 8h18M3 16h18',
+  plus: 'M5 12h14M12 5v14',
+  chevron: 'm6 9 6 6 6-6',
+  play: 'M8 5.8v12.4L18 12z',
+  pause: 'M9 6.5v11M15 6.5v11',
+  sound: `${SPEAKER}M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10`,
+  muted: `${SPEAKER}m16 10 4 4m0-4-4 4`,
+} as const;
 const { name, size = name === 'menu' ? 24 : 20, class: className } = Astro.props;
+const round = name !== 'menu' && name !== 'plus';
 ---
-<svg class={className} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin={name === 'chevron' ? 'round' : undefined} aria-hidden="true"><path d={PATHS[name]} /></svg>
+<svg class={className} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin={round ? 'round' : undefined} aria-hidden="true"><path d={PATHS[name]} /></svg>

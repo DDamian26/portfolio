@@ -94,6 +94,13 @@ export type Copy = {
     readonly slate_cap: Pair;
     readonly slate_raw: string;
     readonly samples: readonly SampleCopy[];
+    /** New strings (not in the reference): the video controls, shown once a real sample exists. */
+    readonly play: string;
+    readonly pause: string;
+    readonly sound_on: string;
+    readonly sound_off: string;
+    /** Read before a moment's time by screen readers: the rows jump to their moment. */
+    readonly jump: string;
   };
   readonly packages: {
     readonly h2: Head;
