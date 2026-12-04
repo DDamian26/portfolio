@@ -1,0 +1,173 @@
+---
+/**
+ * 6.2 The month timeline, the signature piece. The source HTML is the ledger: one list item per
+ * stage, complete for narrow panels, screen readers and browsers without JavaScript. When
+ * JavaScript runs and the panel is at least 1000px wide, the tracks replace it (container query):
+ * three rows over nine stages, a playhead and an inspector (scripts/timeline.ts).
+ */
+import { getCopy, fmt, type Lang } from '../../content';
+import type { Pair, Phase, Role } from '../../content/types';
+import { site } from '../../config/site';
+import { two } from '../../lib/format';
+import Head from '../parts/Head.astro';
+import Panel from '../parts/Panel.astro';
+import Mark from '../parts/Mark.astro';
+import Tile from '../parts/Tile.astro';
+
+interface Props {
+  lang: Lang;
+}
+const t = getCopy(Astro.props.lang);
+const p = t.process;
+const ROLES: Role[] = ['you', 'me', 'get'];
+const N = p.phases.length;
+const { per } = site.packages.partner;
+
+type Cells = Record<Role, Pair | null>;
+type WeekPhase = Extract<Phase, { readonly week: number }>;
+const isWeek = (ph: Phase): ph is WeekPhase => 'week' in ph;
+const cells = (ph: Phase): Cells => (isWeek(ph) ? { you: p.week_you, me: p.week_me, get: p.week_get } : { you: ph.you, me: ph.me, get: ph.get });
+const weekCols = p.phases.map((ph, i) => (isWeek(ph) ? i : -1)).filter((i) => i >= 0);
+const firstWeek = weekCols[0] ?? 0;
+const tilesFor = (col: number) => Array.from({ length: per }, (_, k) => two((col - firstWeek) * per + k + 1));
+
+// The ledger groups the week stages into one item; the stages of a multi-stage group get "1 / 3".
+type LedgerItem = { when: string; small?: string | undefined; cells: Cells; weeks?: boolean };
+const ledger: LedgerItem[] = [];
+let col = 0;
+for (const [name, span] of p.groups) {
+  const group = p.phases.slice(col, col + span);
+  const first = group[0];
+  if (first && isWeek(first)) {
+    if (!ledger.some((l) => l.weeks)) ledger.push({ when: p.weeks_label, cells: { you: p.week_you, me: p.week_me, get: p.weeks_get }, weeks: true });
+  } else {
+    group.forEach((ph, k) => ledger.push({ when: name, small: span > 1 ? `${k + 1} / ${span}` : undefined, cells: cells(ph) }));
+  }
+  col += span;
+}
+const allTiles = Array.from({ length: weekCols.length * per }, (_, k) => two(k + 1));
+---
+<section class="sec" id="process">
+  <div class="shell">
+    <div class="sec-head"><Head text={p.h2} /><p class="lead">{p.lead}</p></div>
+    <Panel class="tl" data-tl>
+      <div class="tl-wide">
+        <div class="tl-grid">
+          <span></span>
+          {p.groups.map(([name, span]) => <span class="tl-when" style={`grid-column:span ${span}`}>{name}</span>)}
+          {ROLES.map((role) => (
+            <Fragment>
+              <span class="tl-head"><Mark role={role} />{p.tracks[role]}</span>
+              {p.phases.map((ph, i) => {
+                if (isWeek(ph)) {
+                  if (role === 'get') return <div class="clip reels" data-col={i}>{tilesFor(i).map((num) => <Tile n={num} />)}</div>;
+                  if (i !== firstWeek) return null;
+                  const span = weekCols.length;
+                  return role === 'you'
+                    ? <div class="clip ghost" data-col={i} data-span={span} style={`grid-column:span ${span}`}>{p.ghost}</div>
+                    : <div class="clip me" data-col={i} data-span={span} style={`grid-column:span ${span}`}>{p.week_me[0]}</div>;
+                }
+                const c = cells(ph)[role];
+                if (!c) return <span class="gap" data-col={i}></span>;
+                // The two shoot-day clips are one event with two sides: a short tick joins them.
+                const linked = role === 'me' && ph.you?.[0] === c[0];
+                return <div class:list={['clip', role, { linked }]} data-col={i}>{c[0]}</div>;
+              })}
+            </Fragment>
+          ))}
+          <i class="tl-ph" aria-hidden="true"></i>
+        </div>
+        <label class="sr" for="scrub">{p.scrub}</label>
+        <input class="tl-range" id="scrub" type="range" min="0" max={N - 1} step="1" value="0" />
+        <div class="tl-insp" aria-live="polite">
+          {p.phases.map((ph, i) => (
+            <div class="insp" data-insp={i} hidden={i !== 0}>
+              <p class="insp-when"><b>{ph.when}</b><small>{fmt(p.step_of, { n: i + 1, m: N })}</small></p>
+              {ROLES.map((role) => {
+                const c = cells(ph)[role];
+                return c ? <p class="insp-cell"><b><Mark role={role} />{c[0]}</b><span>{c[1]}</span></p> : <p class="insp-cell"></p>;
+              })}
+            </div>
+          ))}
+        </div>
+        <p class="tl-hint">{p.hint}</p>
+      </div>
+
+      <ol class="ledger">
+        {ledger.map((item) => (
+          <li>
+            <h3 class="when">{item.when}{item.small && <small>{item.small}</small>}</h3>
+            <dl>
+              {ROLES.map((role) => {
+                const c = item.cells[role];
+                return c && (
+                  <div class="row"><dt><Mark role={role} />{p.short[role]}</dt><dd><b>{c[0]}.</b> {c[1]}{item.weeks && role === 'get' && <span class="tiles8" aria-hidden="true">{allTiles.map((num) => <Tile n={num} />)}</span>}</dd></div>
+                );
+              })}
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </Panel>
+    <p class="note">{p.note}</p>
+  </div>
+</section>
+
+<script>
+  import { initTimeline } from '../../scripts/timeline';
+  initTimeline();
+</script>
+
+<style>
+  .sec :global(.tl) { container-type: inline-size; padding: 22px 24px 20px }
+  .tl-wide { display: none }
+  @container (min-width: 1000px) {
+    :global(.js) .tl-wide { display: block }
+    :global(.js) .ledger { display: none }
+  }
+  .tl-grid { position: relative; display: grid; grid-template-columns: 116px repeat(9, minmax(0, 1fr)); gap: 8px 6px; cursor: ew-resize; touch-action: pan-y }
+  .tl-when { display: flex; align-items: flex-end; min-height: 38px; padding: 0 0 4px 8px; border-left: 1px solid var(--line2); font: 500 13px/1.25 var(--ft); color: var(--dim) }
+  .tl-head { display: flex; align-items: center; padding-right: 8px; font: 600 15px/1.2 var(--fd) }
+  .clip { position: relative; display: flex; align-items: flex-end; min-height: 66px; padding: 9px 8px; border-radius: var(--r-clip); font: 600 13.5px/1.2 var(--fd); letter-spacing: -.01em; transition: box-shadow .25s }
+  .clip.you { background: var(--sand); color: var(--acc-ink) }
+  .clip.me { background: var(--deep); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(244, 236, 220, .06) }
+  .clip.get { background: var(--paper); color: var(--paper-ink) }
+  .clip.ghost { align-items: center; justify-content: center; text-align: center; color: var(--mute); font-weight: 500; border: 1px dashed var(--line2); background: repeating-linear-gradient(135deg, transparent 0 9px, rgba(244, 236, 220, .04) 9px 10px) }
+  .clip.reels { padding: 0; gap: 5px; align-items: stretch; background: none }
+  .clip.reels :global(.tile) { height: 66px }
+  .clip.linked::before { content: ""; position: absolute; left: 50%; top: -8px; width: 2px; height: 8px; margin-left: -1px; background: var(--ink); opacity: .55 }
+  .tl-grid:global(.live) .clip:global(.on) { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px rgba(244, 236, 220, .7) }
+  .tl-grid:global(.live) .clip.reels:global(.on) { box-shadow: none }
+  .tl-grid:global(.live) .clip.reels:global(.on) :global(.tile) { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px rgba(244, 236, 220, .7) }
+  .tl-ph { position: absolute; top: 44px; bottom: -6px; left: -1px; width: 2px; border-radius: 2px; background: var(--acc); box-shadow: 0 0 16px var(--glow); transform: translateX(var(--x, 0px)); transition: transform .45s var(--ease); pointer-events: none; opacity: 0 }
+  .tl-ph::before { content: ""; position: absolute; top: -6px; left: -5px; width: 12px; height: 10px; border-radius: 3px 3px 6px 6px; background: var(--acc) }
+  .tl-grid:global(.live) .tl-ph { opacity: 1 }
+  .tl-range { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+  .tl-wide:has(.tl-range:focus-visible) .tl-ph::before { outline: 2px solid var(--ink); outline-offset: 3px }
+  .tl-insp { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line2); min-height: 96px }
+  .insp { display: grid; grid-template-columns: 116px repeat(3, minmax(0, 1fr)); gap: 6px 22px }
+  .insp-when b { display: block; font: 600 17px/1.2 var(--fd); letter-spacing: -.01em }
+  .insp-when small { display: block; margin-top: 5px; font-size: 13px; color: var(--dim) }
+  .insp-cell b { display: flex; align-items: center; margin-bottom: 5px; font: 600 15px/1.25 var(--fd) }
+  .insp-cell span { display: block; font-size: 15px; line-height: 1.45; color: var(--mute) }
+  .tl-hint { margin-top: 14px; font-size: 14px; color: var(--dim) }
+
+  .ledger { list-style: none; margin: 0; padding: 0; display: grid }
+  .ledger > li { display: grid; gap: 12px; padding: 18px 0; border-top: 1px solid var(--line2) }
+  .ledger > li:first-child { border-top: 0; padding-top: 4px }
+  .ledger > li:last-child { padding-bottom: 4px }
+  .ledger .when { font: 600 17px/1.2 var(--fd); letter-spacing: -.01em }
+  .ledger .when small { margin-left: 10px; font: 500 13px/1 var(--ft); color: var(--dim); font-variant-numeric: tabular-nums }
+  .ledger dl { margin: 0; display: grid; gap: 9px }
+  .ledger .row { display: grid; grid-template-columns: 104px 1fr; gap: 10px }
+  .ledger dt { display: flex; align-items: center; align-self: start; font: 500 15px/1.45 var(--ft) }
+  .ledger dd { margin: 0; font-size: 15px; line-height: 1.45; color: var(--mute) }
+  .ledger dd b { font-weight: 600; color: var(--ink) }
+  .tiles8 { display: flex; gap: 5px; margin-top: 10px }
+  .tiles8 :global(.tile) { flex: 1 1 0; max-width: 26px; font-size: 0 }
+
+  @media (max-width: 600px) {
+    .sec :global(.tl) { padding: 16px 18px }
+    .ledger .row { grid-template-columns: 92px 1fr }
+  }
+</style>
