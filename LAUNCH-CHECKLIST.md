@@ -57,7 +57,5 @@ production build shows your direct contact links in place of the form (and the g
 ## Before the first production deploy
 
 - Your yes in the chat to merge into the production branch.
-- Tag the live version first, so it can always come back. On your computer, in the repository:
-  `git fetch origin`, then
-  `git tag -a v1-talking-head bd82c80 -m "Last deployed version of the talking head video editor site"`,
-  then `git push origin v1-talking-head`.
+- Done: the live version is tagged `v1-talking-head` (commit bd82c80, with a GitHub release
+  "Old site: talking head video editor"), so it can always come back.
