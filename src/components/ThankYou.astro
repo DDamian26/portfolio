@@ -1,0 +1,22 @@
+---
+/** Thank-you page body: the booking button when a booking link exists, otherwise the reply time. */
+import { getCopy, type Lang } from '../content';
+import { site } from '../config/site';
+import { routes } from '../lib/routes';
+import Head from './parts/Head.astro';
+import Btn from './parts/Btn.astro';
+import SmallPage from './SmallPage.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = getCopy(lang).small;
+---
+<SmallPage>
+  <Head text={s.thanks_h} as="h1" />
+  {site.bookingUrl
+    ? <Fragment><p class="lead">{s.thanks_booking}</p><p><Btn acc size="lg" href={site.bookingUrl}>{s.thanks_btn}</Btn></p></Fragment>
+    : <p class="lead">{s.thanks_nobooking}</p>}
+  <p><a class="tlink" href={routes.home[lang]}>{s.home}</a></p>
+</SmallPage>

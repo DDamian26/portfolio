@@ -1,0 +1,15 @@
+---
+/**
+ * The small pages (thank-you, privacy, 404): one column of text between the usual header and
+ * footer (brief 6.10). Not in the reference, so the spacing borrows the hero's top padding and the
+ * section's bottom padding, and the column keeps the body text measure.
+ */
+---
+<section class="small" id="top">
+  <div class="shell"><div class="col"><slot /></div></div>
+</section>
+
+<style>
+  .small { padding-block: clamp(48px, 7vw, 96px) clamp(72px, 10vw, 136px) }
+  .col { display: grid; gap: 22px; max-width: 720px }
+</style>

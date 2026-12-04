@@ -1,0 +1,31 @@
+---
+/**
+ * The 404 page. The host serves one 404 page for every address, so it speaks Polish first and
+ * repeats itself in English for visitors who came from the English page.
+ */
+import Base from '../layouts/Base.astro';
+import SmallPage from '../components/SmallPage.astro';
+import Head from '../components/parts/Head.astro';
+import { getCopy } from '../content';
+import { routes } from '../lib/routes';
+import { site } from '../config/site';
+
+const pl = getCopy('pl').small;
+const en = getCopy('en').small;
+---
+<Base lang="pl" title={`${pl.nf_h[0]} | ${site.name}`} description={pl.nf_p} altPath={routes.home.en} noindex>
+  <SmallPage>
+    <Head text={pl.nf_h} as="h1" />
+    <p class="lead">{pl.nf_p}</p>
+    <p><a class="tlink" href={routes.home.pl}>{pl.home}</a></p>
+    <div class="nf-en" lang="en">
+      <Head text={en.nf_h} as="h2" />
+      <p class="lead">{en.nf_p}</p>
+      <p><a class="tlink" href={routes.home.en}>{en.home}</a></p>
+    </div>
+  </SmallPage>
+</Base>
+
+<style>
+  .nf-en { display: grid; gap: 22px; margin-top: 26px; padding-top: 34px; border-top: 1px solid var(--line2) }
+</style>

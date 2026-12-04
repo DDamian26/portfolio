@@ -22,7 +22,7 @@ export function launchGuard() {
         const open = [];
         for (const file of htmlFiles(root)) {
           const text = readFileSync(file, 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
-          const found = text.match(/\[(?:[A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż][^\]<>"]{1,60})\]/g);
+          const found = text.match(/\[(?:[A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż][^\]<>"]{1,200})\]/g);
           if (found) open.push(`Bracketed stand-in in ${file.slice(root.length)}: ${[...new Set(found)].join(', ')}`);
         }
         if (!open.length) return logger.info('Launch guard: nothing open.');
