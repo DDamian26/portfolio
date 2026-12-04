@@ -1,0 +1,57 @@
+---
+/**
+ * 6.6 About: the portrait on the left with a forest ground, the text on the right.
+ * On a phone the portrait comes first. The portrait is a cut-out, so the ground shows around it.
+ */
+import { Picture } from 'astro:assets';
+import { getCopy, type Lang } from '../../content';
+import Head from '../parts/Head.astro';
+import Rows from '../parts/Rows.astro';
+import portrait from '../../assets/portrait.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const a = getCopy(lang).about;
+---
+<section class="sec" id="about">
+  <div class="shell about">
+    <figure class="portrait">
+      <Picture src={portrait} formats={['avif']} fallbackFormat="webp" alt={a.portrait_alt} />
+      <figcaption>{a.caption}</figcaption>
+    </figure>
+    <div class="about-t">
+      <p class="label">{a.label}</p>
+      <Head text={a.h2} />
+      <p class="lead">{a.p1}</p>
+      <Rows items={a.rows} class="about-rows" />
+      <p class="body">{a.p2}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 6vw, 88px); align-items: center }
+  .portrait { margin: 0 }
+  /* The reference fixes the frame at 560px tall (its img height attribute wins over the 4:5 in
+     site.css). Kept as the reference shows it until Damian decides (listed in the pull request). */
+  .portrait :global(img) {
+    width: 100%; height: 560px; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 12%; border-radius: var(--r); border: 1px solid var(--line);
+    background: radial-gradient(70% 55% at 50% 34%, color-mix(in srgb, var(--acc) 20%, transparent), transparent 72%), linear-gradient(180deg, var(--portrait-hi), var(--deep))
+  }
+  .portrait figcaption { margin-top: 12px; font-size: 14px; color: var(--dim) }
+  .about-t { display: grid; gap: 22px }
+  .about-t .label { margin-bottom: -8px }
+  .about-t :global(.about-rows .r) { grid-template-columns: 118px 1fr; padding: 13px 0 }
+  .about-t :global(.about-rows dd) { font-size: 16px }
+
+  @media (max-width: 960px) {
+    .about { grid-template-columns: minmax(0, 1fr) }
+    .portrait { max-width: 420px }
+  }
+  @media (max-width: 600px) {
+    .about-t :global(.about-rows .r) { grid-template-columns: 96px 1fr }
+    .portrait { max-width: min(420px, 82vw) }
+  }
+</style>
