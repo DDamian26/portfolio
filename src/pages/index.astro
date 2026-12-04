@@ -6,7 +6,8 @@ import Compare from '../components/home/Compare.astro';
 import Packages from '../components/home/Packages.astro';
 import Where from '../components/home/Where.astro';
 import About from '../components/home/About.astro';
-import { showWork } from '../lib/sections';
+import Voices from '../components/home/Voices.astro';
+import { showWork, showVoices } from '../lib/sections';
 import { getCopy } from '../content';
 import { routes } from '../lib/routes';
 
@@ -20,4 +21,5 @@ const t = getCopy(lang);
   <Packages lang={lang} />
   <Where lang={lang} />
   <About lang={lang} />
+  {showVoices && <Voices lang={lang} />}
 </Base>
