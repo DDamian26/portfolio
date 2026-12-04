@@ -1,6 +1,6 @@
 // Fails the build when a hex colour appears anywhere in the source outside src/styles/tokens.css.
 // Colours come only from tokens (brief, section 4). URL-encoded hex (%23...) counts too.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -8,7 +8,9 @@ const ALLOWED = new Set(['src/styles/tokens.css']);
 const EXT = /\.(astro|css|ts|tsx|js|mjs|svg|html)$/;
 const HEX = /(?:#|%23)(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z_-])/g;
 
+// A folder may be missing: git does not keep empty folders, so a fresh clone has no public/.
 function walk(dir) {
+  if (!existsSync(dir)) return [];
   return readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
     return statSync(p).isDirectory() ? walk(p) : EXT.test(name) ? [p] : [];
