@@ -20,7 +20,7 @@ export function launchState(): LaunchState {
     blockers.push('Company details are missing: fill in legal in src/config/site.ts (item 2).');
   }
   if (!site.flags.privacyReviewed) {
-    blockers.push('The privacy policy has not been reviewed: once it is, set flags.privacyReviewed to true in src/config/site.ts (item 2).');
+    blockers.push('Damian has not yet confirmed he has read both privacy pages: then set flags.privacyReviewed to true in src/config/site.ts and remove the draft line (item 2).');
   }
   if (!clearedSamples().length) {
     decisions.push(

@@ -58,13 +58,13 @@ export const site = {
    * The public contact address, shown in place of the form until form delivery works. Launch
    * checklist item 3. Audit requests are delivered to AUDIT_TO_EMAIL, set in Vercel, not here.
    */
-  contactEmail: null as string | null,
+  contactEmail: 'damkac26@icloud.com' as string | null,
   /** Booking page for the 15-minute audit, or null to arrange calls by reply. Item 4. */
   bookingUrl: null as string | null,
   /** The reply time I can promise, per language, e.g. { pl: '24 godzin', en: '24 hours' }. Item 4. */
   replyTime: { pl: '1 dnia roboczego', en: 'one working day' } as { pl: string; en: string } | null,
   /** Company details for the footer and the privacy policy. Item 2. */
-  legal: null as { pl: string; en: string } | null,
+  legal: { pl: 'Damian Kaczor, Warszawa', en: 'Damian Kaczor, Warsaw' } as { pl: string; en: string } | null,
 
   flags: {
     /**
@@ -75,7 +75,8 @@ export const site = {
     formDelivery: Boolean(process.env.RESEND_API_KEY && process.env.AUDIT_TO_EMAIL),
     /** Show the stand-in reels and feedback slot in production too (section 7 of the brief). */
     showStandIns: false,
-    /** The privacy policy has been reviewed by an accountant or lawyer. */
+    /** Damian has read both privacy pages and confirmed them (a lawyer or accountant checks them
+     * once the company is open: LAUNCH-CHECKLIST.md). */
     privacyReviewed: false,
   },
 } as const;

@@ -1,9 +1,10 @@
 /**
  * The privacy policy, in plain language, both languages (brief, section 10).
  *
- * A DRAFT: it needs review by Damian's accountant or lawyer before launch. Until
- * site.flags.privacyReviewed is true the page says so, and the launch guard stops a production
- * build. Facts not given yet are named gaps in square brackets, which the guard also catches.
+ * The controller is Damian as a private person until he opens a company (site.legal); a lawyer or
+ * accountant checks the policy then (LAUNCH-CHECKLIST.md). Until Damian confirms he has read both
+ * pages, site.flags.privacyReviewed is false: the page shows the draft line and the launch guard
+ * stops a production build. The "last updated" date is the build date.
  * Every string here is new (not in design-reference/content): listed in the pull request.
  */
 import { site } from '../config/site';
@@ -11,6 +12,11 @@ import type { Head, Lang } from './types';
 
 export type PolicyBlock = { h: string; p?: readonly string[]; list?: readonly string[] };
 export type Policy = { h1: Head; draft: string; updated: string; intro: string; blocks: readonly PolicyBlock[] };
+
+/** The build date, in Warsaw time, e.g. "4 grudnia 2026" and "4 December 2026". */
+const built = new Date();
+const date = (locale: string) =>
+  new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' }).format(built);
 
 const controller = {
   pl: site.legal?.pl ?? '[Administrator danych: imię i nazwisko lub nazwa firmy, adres, NIP]',
@@ -24,7 +30,7 @@ const email = {
 const pl: Policy = {
   h1: ['Polityka prywatności'],
   draft: 'Wersja robocza. Wymaga przeglądu przez mojego księgowego lub prawnika.',
-  updated: 'Ostatnia aktualizacja: [data publikacji]',
+  updated: `Ostatnia aktualizacja: ${date('pl-PL')}`,
   intro: 'Ta strona wyjaśnia, jakie dane zbieram przez formularz audytu, po co i jak długo je trzymam. Strona nie używa plików cookie i nie śledzi odwiedzających.',
   blocks: [
     {
@@ -55,16 +61,16 @@ const pl: Policy = {
       list: [
         'Vercel Inc. (USA): utrzymanie strony i obsługa formularza,',
         'Resend (USA): dostarczenie zgłoszenia na moją skrzynkę e-mail,',
-        '[dostawca mojej poczty e-mail]: przechowywanie korespondencji.',
+        'Apple iCloud Mail: przechowywanie korespondencji.',
       ],
     },
     {
       h: 'Przekazywanie danych poza Europę',
-      p: ['Vercel i Resend działają w USA. Dane trafiają tam na podstawie zabezpieczeń wymaganych przez RODO: [do potwierdzenia: certyfikacja w ramach EU-US Data Privacy Framework lub standardowe klauzule umowne].'],
+      p: ['Vercel i Resend działają w USA. Dane trafiają tam na podstawie zabezpieczeń wymaganych przez RODO: obie firmy są certyfikowane w ramach EU-US Data Privacy Framework, a Resend dodatkowo stosuje standardowe klauzule umowne.'],
     },
     {
       h: 'Jak długo przechowuję dane',
-      p: ['Jeśli nie zaczniemy współpracy, usuwam zgłoszenie po [okres do ustalenia]. Jeśli zaczniemy, dane przechowuję przez czas współpracy i tak długo, jak wymagają tego przepisy.'],
+      p: ['Jeśli nie zaczniemy współpracy, usuwam zgłoszenie po 12 miesiącach. Jeśli zaczniemy, dane przechowuję przez czas współpracy i tak długo, jak wymagają tego przepisy.'],
     },
     {
       h: 'Twoje prawa',
@@ -90,7 +96,7 @@ const pl: Policy = {
 const en: Policy = {
   h1: ['Privacy policy'],
   draft: 'Draft. Needs review by my accountant or lawyer.',
-  updated: 'Last updated: [publication date]',
+  updated: `Last updated: ${date('en-GB')}`,
   intro: 'This page explains what data I collect through the audit form, why, and how long I keep it. The site uses no cookies and does not track visitors.',
   blocks: [
     {
@@ -121,16 +127,16 @@ const en: Policy = {
       list: [
         'Vercel Inc. (USA): hosting the site and running the form,',
         'Resend (USA): delivering your request to my inbox,',
-        '[my email provider]: keeping our correspondence.',
+        'Apple iCloud Mail: keeping our correspondence.',
       ],
     },
     {
       h: 'Transfers outside Europe',
-      p: ['Vercel and Resend operate in the USA. Data goes there under the safeguards the GDPR requires: [to confirm: certification under the EU-US Data Privacy Framework, or standard contractual clauses].'],
+      p: ['Vercel and Resend operate in the USA. Data goes there under the safeguards the GDPR requires: both are certified under the EU-US Data Privacy Framework, and Resend also uses standard contractual clauses.'],
     },
     {
       h: 'How long I keep it',
-      p: ['If we do not start working together, I delete your request after [period to be decided]. If we do, I keep the data while we work together and for as long as the law requires.'],
+      p: ['If we do not start working together, I delete your request after 12 months. If we do, I keep the data while we work together and for as long as the law requires.'],
     },
     {
       h: 'Your rights',
