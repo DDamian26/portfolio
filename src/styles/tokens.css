@@ -1,0 +1,56 @@
+/* Tokens: the only place a colour or a font is defined (scripts/check-colors.mjs enforces it).
+   Copied from section 5.1 of design-reference/BRIEF.md. Do not restyle. */
+:root {
+  color-scheme: dark;
+
+  /* type. The families come from the Fonts API (astro.config.mjs): self-hosted subset WOFF2
+     with metric-matched fallbacks, so the swap does not shift the layout. */
+  --fd: var(--font-tight); /* Inter Tight: headlines, figures, names */
+  --ft: var(--font-inter); /* Inter: text, labels, buttons */
+
+  /* surfaces */
+  --bg: #040605;     /* page ground */
+  --card: #090d0a;   /* panel */
+  --card2: #0e1410;  /* inputs, quiet buttons, segmented controls */
+  --card3: #151c17;  /* hover, bar tracks, idle picker tiles */
+  --line: rgba(244, 236, 220, .07);   /* hairline */
+  --line2: rgba(244, 236, 220, .13);  /* stronger hairline */
+
+  /* text */
+  --ink: #f4ecdc;    /* Krem */
+  --mute: #b2ad9f;   /* supporting text */
+  --dim: #8c897e;    /* the faintest tone that may carry words */
+
+  /* brand */
+  --acc: #11c074;         /* Szmaragd: the light */
+  --acc-ink: #04140d;     /* text on Szmaragd and on sand */
+  --deep: #123a2c;        /* Leśna zieleń: my work, shadows, glows */
+  --deep-hi: #1a6247;     /* Leśna zieleń, lifted: the small role mark on dark ground */
+  --sand: #d9b77e;        /* the client's part */
+  --paper: #f4ecdc;       /* Krem as a surface: what the client receives */
+  --paper-ink: #123a2c;   /* text on Krem */
+  --paper-mute: #566f61;  /* supporting text on Krem */
+  --paper-acc: #0a7446;   /* green marks on Krem */
+  --red: #ff5a4e;         /* form errors only */
+
+  --soft: color-mix(in srgb, var(--acc) 12%, transparent);
+  --glow: color-mix(in srgb, var(--acc) 42%, transparent);
+
+  /* the phone frame, its screen and the stand-in slates (dark tones from site.css, named) */
+  --phone-hi: #151b17;    /* phone frame, top */
+  --phone-lo: #0a0e0b;    /* phone frame, bottom */
+  --screen: #0b0f0c;      /* phone screen behind the layers */
+  --slate-hi: #0f1713;    /* edit slate, top */
+  --slate-lo: #070a08;    /* edit slate, bottom */
+  --slate-raw: #1c1f1d;   /* raw slate, and the dark ground behind raw footage */
+  --portrait-hi: #16402f; /* portrait ground, top (fades into --deep) */
+
+  /* shape and motion */
+  --r: 22px;       /* panels, portrait */
+  --r-in: 14px;    /* blocks inside a panel */
+  --r-btn: 13px;   /* buttons, inputs */
+  --r-clip: 10px;  /* timeline clips */
+  --r-sm: 3px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --mast: 68px;    /* header height, also the scroll offset of every section */
+}
