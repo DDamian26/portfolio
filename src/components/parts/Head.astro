@@ -1,0 +1,18 @@
+---
+/**
+ * A headline: one or two short sentences, each on its own line.
+ * With two parts the second is lit (Szmaragd, soft glow and wash). With one part it stays Krem.
+ */
+import type { Head as HeadText } from '../../content/types';
+
+interface Props {
+  text: HeadText;
+  as?: 'h1' | 'h2' | 'h3';
+  xl?: boolean;
+  class?: string;
+  id?: string;
+}
+const { text, as: Tag = 'h2', xl = false, class: className, id } = Astro.props;
+const [plain, lit] = text;
+---
+<Tag class:list={['say', { 'say-xl': xl }, className]} id={id}><span>{plain}</span>{lit && <Fragment> <span class="lit">{lit}</span></Fragment>}</Tag>

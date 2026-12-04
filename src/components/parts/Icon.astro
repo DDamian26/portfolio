@@ -1,0 +1,14 @@
+---
+/**
+ * The three icons the site needs (5.5): inline SVG on a 24px grid, 1.6px stroke, round caps, currentColor.
+ * Always decorative: the control around an icon carries the words.
+ */
+interface Props {
+  name: 'menu' | 'plus' | 'chevron';
+  size?: number;
+  class?: string;
+}
+const PATHS = { menu: 'M3 8h18M3 16h18', plus: 'M5 12h14M12 5v14', chevron: 'm6 9 6 6 6-6' } as const;
+const { name, size = name === 'menu' ? 24 : 20, class: className } = Astro.props;
+---
+<svg class={className} viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin={name === 'chevron' ? 'round' : undefined} aria-hidden="true"><path d={PATHS[name]} /></svg>

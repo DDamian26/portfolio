@@ -1,0 +1,24 @@
+---
+/** Rows: a label column in Inter Tight 600, the value in --mute, split by hairlines. In place of a grid of cards. */
+interface Props {
+  items: readonly (readonly [string, string])[];
+  wide?: boolean;
+  class?: string;
+}
+const { items, wide = false, class: className } = Astro.props;
+---
+<dl class:list={['rows', { wide }, className]}>{items.map(([dt, dd]) => <div class="r"><dt>{dt}</dt><dd>{dd}</dd></div>)}<slot /></dl>
+
+<style>
+  .rows { margin: 0; display: grid }
+  .rows :global(.r) { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line2) }
+  .rows :global(dt) { font: 600 14.5px/1.45 var(--fd) }
+  .rows :global(dd) { margin: 0; font-size: 15px; line-height: 1.45; color: var(--mute) }
+  .rows.wide :global(.r) { grid-template-columns: 1fr auto; gap: 8px 24px; padding: 14px 0 }
+  .rows.wide :global(dt) { font: 500 16px/1.4 var(--ft) }
+  .rows.wide :global(dd) { color: var(--ink); font-weight: 500 }
+  @media (max-width: 600px) {
+    .rows :global(.r) { grid-template-columns: 96px 1fr }
+    .rows.wide :global(.r) { grid-template-columns: 1fr }
+  }
+</style>
