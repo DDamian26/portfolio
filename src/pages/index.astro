@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import { getCopy } from '../content';
+import { routes } from '../lib/routes';
+
+const lang = 'pl';
+const t = getCopy(lang);
+---
+<Base lang={lang} title={t.meta.title} description={t.meta.desc} altPath={routes.home.en} onHome>
+  <Hero lang={lang} />
+</Base>

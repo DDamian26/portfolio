@@ -1,0 +1,106 @@
+---
+/**
+ * 6.1 Hero and the month strip. Answers "is this for me" and "what do I get" before any scroll.
+ * The strip rests filled. When it comes into view a playhead sweeps once and each tile fills as
+ * the line passes it (scripts/strip.ts). Without JavaScript or with reduced motion: the finished strip.
+ */
+import { getCopy, type Lang } from '../../content';
+import { site } from '../../config/site';
+import { two } from '../../lib/format';
+import Head from '../parts/Head.astro';
+import Btn from '../parts/Btn.astro';
+import Panel from '../parts/Panel.astro';
+import Mark from '../parts/Mark.astro';
+import Tile from '../parts/Tile.astro';
+
+interface Props {
+  lang: Lang;
+}
+const t = getCopy(Astro.props.lang);
+const h = t.hero;
+const { n, per } = site.packages.partner;
+const weeks = Array.from({ length: n / per }, (_, w) => Array.from({ length: per }, (_, i) => two(w * per + i + 1)));
+// "8 rolek": the number is wrapped so the sweep can count up to it.
+const [, count = '', noun = ''] = h.fig2[0].match(/^(\d+)(.*)$/) ?? [];
+---
+<section class="hero" id="top">
+  <div class="shell">
+    <p class="hero-meta"><span>{h.who}</span><span>{h.where}</span></p>
+    <Head as="h1" xl text={h.h1} class="hero-h1" />
+    <div class="hero-row">
+      <div class="hero-copy">
+        <p class="lead">{h.promise}</p>
+        <div class="actions" data-hero-actions><Btn acc size="lg" href="#audit">{h.cta}</Btn><a class="tlink" href="#packages">{h.link}</a></div>
+        <p class="price-line">{h.price[0]} <b>{h.price[1]}</b></p>
+      </div>
+      <Panel class="strip" data-strip>
+        <div class="strip-grid" role="img" aria-label={h.strip_alt}>
+          <span class="strip-lab" aria-hidden="true">{h.shoot}</span>
+          {weeks.map((_, w) => <span class="strip-lab" aria-hidden="true">{h.week} {w + 1}</span>)}
+          <div class="shoot"></div>
+          {weeks.map((tiles) => <div class="wk">{tiles.map((num) => <Tile n={num} />)}</div>)}
+          <i class="ph"></i>
+        </div>
+        <div class="strip-figs">
+          <p class="fig"><b><Mark role="you" />{h.fig1[0]}</b><span>{h.fig1[1]}</span></p>
+          <p class="fig"><b><Mark role="get" /><span><span data-count={count}>{count}</span>{noun}</span></b><span>{h.fig2[1]}</span></p>
+        </div>
+      </Panel>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initStrip } from '../../scripts/strip';
+  initStrip();
+</script>
+
+<style>
+  .hero { padding-block: clamp(36px, 5.5vw, 72px) clamp(56px, 8vw, 104px) }
+  .hero-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; margin-bottom: clamp(20px, 3vw, 34px); font: 500 14px/1.4 var(--ft); color: var(--mute) }
+  .hero-row { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 72px); align-items: end; margin-top: clamp(28px, 4.4vw, 56px) }
+  .hero-copy { display: grid; gap: 26px }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px }
+  .price-line { font-size: 15px; color: var(--mute) }
+  .price-line b { font-weight: 600; color: var(--ink); white-space: nowrap }
+  /* Hero entrance: rise 14px and fade in, 80ms apart, once. */
+  .hero :global(.hero-h1),
+  .hero-meta,
+  .hero-copy,
+  .hero :global(.strip) { animation: rise .62s var(--ease) both }
+  .hero-copy { animation-delay: .08s }
+  .hero :global(.strip) { animation-delay: .16s }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+
+  .hero :global(.strip) { --th: 78px; padding: 20px 22px 18px }
+  .strip-grid { position: relative; display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); gap: 10px 16px }
+  .strip-lab { font: 500 13px/1.3 var(--ft); color: var(--dim); white-space: nowrap }
+  .shoot { height: var(--th); border-radius: var(--r-clip); background: var(--sand) }
+  .wk { display: flex; gap: 6px }
+  .wk :global(.tile) { height: var(--th) }
+  .ph { position: absolute; top: 24px; bottom: -4px; left: 0; width: 2px; border-radius: 2px; background: var(--acc); box-shadow: 0 0 16px var(--glow); opacity: 0; pointer-events: none; transition: opacity .3s }
+  .strip-figs { display: grid; grid-template-columns: 1.25fr 4fr; gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line2) }
+  .fig { display: grid; gap: 5px }
+  .fig b { display: flex; align-items: center; font: 600 clamp(24px, 2.6vw, 32px)/1 var(--fd); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap }
+  .fig b :global(.mk) { height: .62em; width: .34em; margin-right: .36em }
+  .fig > span { font-size: 14px; line-height: 1.35; color: var(--mute) }
+
+  @media (max-width: 960px) {
+    .hero-row { grid-template-columns: minmax(0, 1fr); align-items: start }
+  }
+  @media (max-width: 600px) {
+    .hero :global(.strip) { --th: 58px; padding: 16px }
+    .strip-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px }
+    .strip-lab:first-child { grid-column: 1/-1; order: 0 }
+    .shoot { grid-column: 1/-1; order: 1; height: 36px }
+    .strip-lab { order: 2 }
+    .wk { order: 3; gap: 5px }
+    .ph { display: none }
+    .strip-figs { grid-template-columns: 1fr 1fr }
+  }
+  @media (max-width: 380px) {
+    .hero :global(.strip) { --th: 44px; padding: 14px }
+    .strip-lab { overflow: hidden }
+    .wk { gap: 4px }
+  }
+</style>
