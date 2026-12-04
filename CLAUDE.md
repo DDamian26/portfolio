@@ -79,7 +79,7 @@ never part of the build.
 ## Add a showcase reel
 
 1. Put `raw.mp4` and `edit.mp4` (and `edit.pl.vtt` or `.srt` if there are checked captions) in
-   `media-src/samples/<id>/`. That folder is not committed.
+   `media-src/samples/<id>/`. It is not committed (`media-src/archive/` holds the old site's media).
 2. Add an entry to `src/content/samples.ts` with `cleared: false` (or run `npm run media -- <id>`
    first: it prints an entry to fill in). Three moments, the sync pairs at the cuts, a sentence in
    both languages, the transcript.

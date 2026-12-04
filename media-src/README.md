@@ -1,6 +1,7 @@
 # media-src
 
-The original video files. Never served, never committed: git ignores everything here but this note.
+The original video files. Never served. New originals are not committed: git ignores everything
+here except this note and `archive/`, which holds the old site's media as they were.
 
 For each showcase reel, make a folder named after the sample's id and put in:
 

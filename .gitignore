@@ -12,3 +12,4 @@ parity-out
 # Video originals stay out of git (media-src/README.md)
 media-src/*
 !media-src/README.md
+!media-src/archive/
