@@ -13,7 +13,7 @@ reports it but never stops a build.
 | 2 | The legal entity for the footer and the privacy policy | `legal` in `src/config/site.ts` | Done for now: "Damian Kaczor, Warszawa", "Damian Kaczor, Warsaw", you as a private person until you open a company (see After launch) |
 | 2 | Whether prices show "+ VAT" | `showVat` in `src/config/site.ts` | Open, prices show without it today |
 | 2 | Your own reading of both privacy pages, then `flags.privacyReviewed: true` and the draft line removed | `src/content/privacy.ts`, `src/config/site.ts` | **Blocker**, open: every gap is filled, waiting for your confirmation. The "last updated" date is the build date |
-| 3 | The email that receives audit requests, and the Resend account (steps below) | Vercel environment variables | **Blocker**, open. The receiving address is chosen; it goes into Vercel as `AUDIT_TO_EMAIL` |
+| 3 | The email that receives audit requests, and the Resend account (below) | Vercel environment variables | Done: set up and tested on 4 December 2026, requests arrive from your own domain |
 | 3 | The public email shown in place of the form and in the privacy policy | `contactEmail` in `src/config/site.ts` | Done: the same address that receives audit requests |
 | 4 | A booking link for the 15-minute audit, or your decision to arrange calls by reply | `bookingUrl` in `src/config/site.ts` | Your decision, open. Without it the thank-you page says you will reply to arrange a time |
 | 4 | The reply time you can promise, in both languages | `replyTime` in `src/config/site.ts` | Done: "w ciągu 1 dnia roboczego", "within one working day" |
@@ -27,29 +27,35 @@ reports it but never stops a build.
 | 12 | Your test of the preview on your own iPhone | the pull request has the list | Open |
 | 13 | Launch with or without the before and after and the feedback sections, if they are still empty | `flags.showStandIns` in `src/config/site.ts` | Your decision, open. Today they are left out of production |
 
-## Set up form delivery (item 3)
+## Form delivery (item 3): how it is set up
 
-The form sends each request by email through Resend, a sending service with a free plan. The key
-lives in Vercel, never in the code. About 10 minutes.
+The form sends each request by email through Resend (free plan). The key lives in Vercel, never in
+the code. Set up and tested on 4 December 2026.
 
-1. Go to resend.com and sign up **with the email address that should receive audit requests**.
-   Until you verify your own domain (step 7), Resend only delivers to the address the account
-   was opened with.
-2. In Resend, open **API Keys**, click **Create API Key**, name it `damiankaczor.com`, choose
-   **Sending access**, and click **Add**. Copy the key now: Resend shows it once.
-3. Open vercel.com, then the project of this site, then **Settings**, then **Environment Variables**.
-4. Add `RESEND_API_KEY` with the key as its value. Tick **Production** and **Preview**. Save.
-5. Add `AUDIT_TO_EMAIL` with the receiving address as its value. Tick **Production** and
-   **Preview**. Save.
-6. Open **Deployments**, find the newest deployment of `redesign-v2`, open its menu (the three
-   dots) and click **Redeploy**. The form only switches on in a build made after the keys exist.
-   Then send the form on the preview: the email arrives from `onboarding@resend.dev`, and Reply
-   writes to the visitor.
-7. Later, and only with your yes, because it changes DNS: in Resend, open **Domains**, add
-   `damiankaczor.com` and add the records it shows at your domain registrar. Once Resend says
-   **Verified**, add `AUDIT_FROM_EMAIL` in Vercel (for example `Damian Kaczor <audyt@damiankaczor.com>`)
-   and redeploy. Requests then come from your own domain, and once a booking link exists
-   (item 4), visitors also get a short confirmation with it.
+- **Resend**: the account is opened with the receiving address. The domain `damiankaczor.com` is
+  verified, sending from Ireland (eu-west-1), with receiving off. The key is named
+  `damiankaczor.com` and has sending access only.
+- **DNS at Porkbun** (the domain's nameservers are Porkbun's): four records for Resend. Keep them,
+  or sending stops. The exact values are on the domain's page in Resend.
+
+  | Type | Host | What it is |
+  |---|---|---|
+  | TXT | `resend._domainkey` | DKIM: the key that signs each email |
+  | CNAME | `rsend` | sending (SPF) |
+  | CNAME | `send` | sending (SPF) |
+  | TXT | `_dmarc` | `v=DMARC1; p=none;`, reporting only |
+
+- **Vercel**: in the portfolio project, **Environment Variables** in the left menu, **Project**
+  tab, three secrets for Production and Preview: `RESEND_API_KEY`, `AUDIT_TO_EMAIL` (the receiving
+  address) and `AUDIT_FROM_EMAIL` (`Damian Kaczor <audyt@damiankaczor.com>`, which needs no
+  mailbox). The internal email is in Polish, and Reply writes to the visitor.
+- **A variable only takes effect in a build made after it changed.** To apply a change to a
+  preview: **Deployments**, the newest `redesign-v2` Preview, its menu (the three dots),
+  **Redeploy**. Never use a Redeploy button that may rebuild Production.
+- **To replace the key**: create a new one in Resend, put it in `RESEND_API_KEY` in Vercel,
+  rebuild, send a test request, then delete the old key in Resend.
+- Once a booking link exists (item 4), visitors also get a short confirmation from
+  `AUDIT_FROM_EMAIL` with the link. Nothing else needs to change for that.
 
 Without the keys, dev and preview builds show the form with a line saying it is a demo, and a
 production build shows your direct contact links in place of the form (and the guard stops it).
