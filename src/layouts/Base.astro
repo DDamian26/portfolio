@@ -1,0 +1,45 @@
+---
+/** Every page: head, skip link, header, main, footer, and the phone bar on the home page. */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PhoneBar from '../components/PhoneBar.astro';
+import { getCopy, type Lang } from '../content';
+import { token } from '../lib/tokens';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** The path of this page in the other language. */
+  altPath: string;
+  onHome?: boolean;
+  noindex?: boolean;
+}
+const { lang, title, description, altPath, onHome = false, noindex = false } = Astro.props;
+const t = getCopy(lang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={token('bg')} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <Font cssVariable="--font-tight" preload={[{ weight: 700 }]} />
+    <Font cssVariable="--font-inter" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header lang={lang} altPath={altPath} onHome={onHome} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} bar={onHome} />
+    {onHome && <PhoneBar lang={lang} />}
+  </body>
+</html>
