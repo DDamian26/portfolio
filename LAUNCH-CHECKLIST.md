@@ -13,10 +13,10 @@ reports it but never stops a build.
 | 2 | The legal entity for the footer and the privacy policy, confirmed with your accountant | `legal` in `src/config/site.ts` | **Blocker**, open |
 | 2 | Whether prices show "+ VAT" | `showVat` in `src/config/site.ts` | Open, prices show without it today |
 | 2 | Review of the privacy policy by your accountant or lawyer, then `flags.privacyReviewed: true` | `src/content/privacy.ts`, `src/config/site.ts` | **Blocker**, open. Its gaps: the data controller, the contact email for data requests, your email provider, the legal basis for transfers to the USA (Data Privacy Framework or standard clauses), how long requests are kept, the publication date |
-| 3 | The email that receives audit requests, and the Resend account (steps below) | Vercel environment variables | **Blocker**, open |
+| 3 | The email that receives audit requests, and the Resend account (steps below) | Vercel environment variables | **Blocker**, open. The receiving address is chosen; it goes into Vercel as `AUDIT_TO_EMAIL` and stays out of this repository, which is public |
 | 3 | The public email shown in place of the form and in the privacy policy | `contactEmail` in `src/config/site.ts` | Open |
 | 4 | A booking link for the 15-minute audit, or your decision to arrange calls by reply | `bookingUrl` in `src/config/site.ts` | Your decision, open. Without it the thank-you page says you will reply to arrange a time |
-| 4 | The reply time you can promise, in both languages | `replyTime` in `src/config/site.ts` | **Blocker** (a bracket on the thank-you pages), open |
+| 4 | The reply time you can promise, in both languages | `replyTime` in `src/config/site.ts` | Done: "w ciągu 1 dnia roboczego", "within one working day" |
 | 5 | Showcase reels: the raw and finished file, a sentence, three moments, checked captions and permission from everyone shown | `media-src/`, `src/content/samples.ts` (CLAUDE.md has the steps) | Your decision, open. Until one is cleared, production leaves the section out |
 | 6 | Client feedback: real quotes with a name, a firm and permission | `src/content/voices.ts` | Your decision, open. Until one is cleared, production leaves the section out |
 | 7 | A better portrait, or your OK to keep the cut-out | `src/assets/portrait.png` | Open, the cut-out is in |

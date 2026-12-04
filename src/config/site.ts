@@ -62,7 +62,7 @@ export const site = {
   /** Booking page for the 15-minute audit, or null to arrange calls by reply. Item 4. */
   bookingUrl: null as string | null,
   /** The reply time I can promise, per language, e.g. { pl: '24 godzin', en: '24 hours' }. Item 4. */
-  replyTime: null as { pl: string; en: string } | null,
+  replyTime: { pl: '1 dnia roboczego', en: 'one working day' } as { pl: string; en: string } | null,
   /** Company details for the footer and the privacy policy. Item 2. */
   legal: null as { pl: string; en: string } | null,
 
