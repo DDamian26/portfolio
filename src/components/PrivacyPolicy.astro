@@ -1,11 +1,9 @@
 ---
-/** Privacy policy body, from src/content/privacy.ts. The draft note shows until Damian has confirmed it. */
+/** Privacy policy body, from src/content/privacy.ts. */
 import { privacy } from '../content/privacy';
-import { site } from '../config/site';
 import { typo } from '../lib/typo';
 import type { Lang } from '../content';
 import Head from './parts/Head.astro';
-import Example from './parts/Example.astro';
 import SmallPage from './SmallPage.astro';
 
 interface Props {
@@ -16,7 +14,6 @@ const p = privacy[lang];
 const ty = (s: string) => typo(s, lang);
 ---
 <SmallPage>
-  {!site.flags.privacyReviewed && <Example as="p" text={ty(p.draft)} />}
   <Head text={p.h1} as="h1" />
   <p class="lead">{ty(p.intro)}</p>
   {p.blocks.map((b) => (

@@ -77,7 +77,7 @@ export const site = {
     showStandIns: false,
     /** Damian has read both privacy pages and confirmed them (a lawyer or accountant checks them
      * once the company is open: LAUNCH-CHECKLIST.md). */
-    privacyReviewed: false,
+    privacyReviewed: true,
   },
 } as const;
 

@@ -2,16 +2,16 @@
  * The privacy policy, in plain language, both languages (brief, section 10).
  *
  * The controller is Damian as a private person until he opens a company (site.legal); a lawyer or
- * accountant checks the policy then (LAUNCH-CHECKLIST.md). Until Damian confirms he has read both
- * pages, site.flags.privacyReviewed is false: the page shows the draft line and the launch guard
- * stops a production build. The "last updated" date is the build date.
+ * accountant checks the policy then (LAUNCH-CHECKLIST.md). Damian confirmed both pages on
+ * 4 December 2026 (site.flags.privacyReviewed); without that flag the launch guard stops a
+ * production build. The "last updated" date is the build date.
  * Every string here is new (not in design-reference/content): listed in the pull request.
  */
 import { site } from '../config/site';
 import type { Head, Lang } from './types';
 
 export type PolicyBlock = { h: string; p?: readonly string[]; list?: readonly string[] };
-export type Policy = { h1: Head; draft: string; updated: string; intro: string; blocks: readonly PolicyBlock[] };
+export type Policy = { h1: Head; updated: string; intro: string; blocks: readonly PolicyBlock[] };
 
 /** The build date, in Warsaw time, e.g. "4 grudnia 2026" and "4 December 2026". */
 const built = new Date();
@@ -29,7 +29,6 @@ const email = {
 
 const pl: Policy = {
   h1: ['Polityka prywatności'],
-  draft: 'Wersja robocza. Wymaga przeglądu przez mojego księgowego lub prawnika.',
   updated: `Ostatnia aktualizacja: ${date('pl-PL')}`,
   intro: 'Ta strona wyjaśnia, jakie dane zbieram przez formularz audytu, po co i jak długo je trzymam. Strona nie używa plików cookie i nie śledzi odwiedzających.',
   blocks: [
@@ -95,7 +94,6 @@ const pl: Policy = {
 
 const en: Policy = {
   h1: ['Privacy policy'],
-  draft: 'Draft. Needs review by my accountant or lawyer.',
   updated: `Last updated: ${date('en-GB')}`,
   intro: 'This page explains what data I collect through the audit form, why, and how long I keep it. The site uses no cookies and does not track visitors.',
   blocks: [
