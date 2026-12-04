@@ -1,0 +1,22 @@
+/**
+ * Showcase reels for "To samo nagranie. Dwie wersje." (brief, section 7).
+ * Add one entry per reel and run `npm run media`. A sample with cleared: false is treated as absent
+ * everywhere except /styleguide/. Until one is cleared, dev and preview builds show the three
+ * stand-in slates and the production build leaves the section out (unless site.flags.showStandIns).
+ */
+export type Sample = {
+  id: string; // "lazienka-mokotow"
+  niche: 'agency' | 'renovation' | 'other';
+  cleared: boolean; // written permission from everyone shown or named
+  edit: { src: string; poster: string; seconds: number };
+  raw: { src: string; poster: string; seconds: number };
+  sync?: [number, number][]; // [edit seconds, raw seconds] at the cuts
+  sentence: { pl: string; en: string };
+  moments: { at: number; title: { pl: string; en: string }; text: { pl: string; en: string } }[]; // three
+  captions: { pl?: string; en?: string }; // VTT files for the edit
+  transcript: { pl?: string; en?: string };
+};
+
+export const samples: Sample[] = []; // empty today
+
+export const clearedSamples = (): Sample[] => samples.filter((s) => s.cleared);
