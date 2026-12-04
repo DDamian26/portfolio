@@ -1,0 +1,161 @@
+---
+/**
+ * /styleguide/: every token, every part from section 5.5 of the brief, and the section states that
+ * the home page does not show by itself. Built in dev and preview only: in production
+ * getStaticPaths returns nothing, so the page does not exist there. Carries noindex.
+ *
+ * The page text is for whoever maintains the site, so it is plain English. The fixture quotes
+ * below are layout checks, not client words: they never appear outside this page.
+ */
+import Base from '../layouts/Base.astro';
+import Head from '../components/parts/Head.astro';
+import Panel from '../components/parts/Panel.astro';
+import Btn from '../components/parts/Btn.astro';
+import Seg from '../components/parts/Seg.astro';
+import Mark from '../components/parts/Mark.astro';
+import Example from '../components/parts/Example.astro';
+import Rows from '../components/parts/Rows.astro';
+import Tile from '../components/parts/Tile.astro';
+import Steps from '../components/parts/Steps.astro';
+import Icon from '../components/parts/Icon.astro';
+import Voices from '../components/home/Voices.astro';
+import Audit from '../components/home/Audit.astro';
+import type { Voice } from '../content/voices';
+import { isProduction } from '../config/site';
+import tokensCss from '../styles/tokens.css?raw';
+
+export function getStaticPaths() {
+  return isProduction ? [] : [{ params: { styleguide: 'styleguide' } }];
+}
+
+type Token = { name: string; value: string; note: string };
+const tokens: Token[] = [...tokensCss.matchAll(/(--[\w-]+):\s*([^;]+);[ \t]*(?:\/\*\s*(.*?)\s*\*\/)?/g)].map((m) => ({
+  name: m[1] ?? '',
+  value: (m[2] ?? '').trim(),
+  note: m[3] ?? '',
+}));
+const isColour = (t: Token) => /^(#|rgba?\(|color-mix\()/.test(t.value);
+const colours = tokens.filter(isColour);
+const other = tokens.filter((t) => !isColour(t));
+
+const fixture = (n: number): Voice[] =>
+  Array.from({ length: n }, (_, i) => ({
+    quote: { pl: `Zdanie testowe numer ${i + 1} do sprawdzenia układu opinii.` },
+    name: 'Imię Nazwisko',
+    firm: 'Nazwa firmy',
+    cleared: false,
+  }));
+---
+<Base lang="pl" title="Styleguide" description="Tokens and parts of damiankaczor.com" altPath="/styleguide/" noindex>
+  <section class="sec">
+    <div class="shell sg">
+      <Head text={['Styleguide', 'dev and preview only.']} />
+      <p class="lead">Every token and every part from section 5.5 of the brief. The home page shows every section with its stand-ins; the states it cannot show at once are at the end of this page.</p>
+
+      <h2 class="sg-h">Colour tokens</h2>
+      <ul class="sw">
+        {colours.map((t) => (
+          <li><i style={`background:var(${t.name})`}></i><b>{t.name}</b><span>{t.value}</span>{t.note && <span>{t.note}</span>}</li>
+        ))}
+      </ul>
+
+      <h2 class="sg-h">Other tokens</h2>
+      <Rows items={other.map((t) => [t.name, t.note ? `${t.value}, ${t.note}` : t.value] as const)} wide />
+
+      <h2 class="sg-h">Type</h2>
+      <div class="sg-col">
+        <Head text={['Headline xl', 'lit part.']} xl as="h3" />
+        <Head text={['Headline', 'lit part.']} as="h3" />
+        <Head text={['Headline with one part stays Krem.']} as="h3" />
+        <p class="lead">Lead: one or two sentences next to or under a headline.</p>
+        <p class="body">Body: supporting text in --mute, up to 60 characters a line.</p>
+        <p class="label">Label: small text above a headline</p>
+        <p class="note">Note: a quiet line under a block.</p>
+        <p class="mini">Mini: the smallest text, never under 13px.</p>
+        <p><a class="tlink" href="#top">Text link</a></p>
+        <p><span class="dk">DK</span></p>
+      </div>
+
+      <h2 class="sg-h">Panel</h2>
+      <Panel class="sg-panel"><p class="body">A panel: --card with a forest wash in its top right corner. At most one per section.</p></Panel>
+
+      <h2 class="sg-h">Buttons</h2>
+      <div class="sg-row">
+        <Btn>Quiet</Btn>
+        <Btn acc>Szmaragd</Btn>
+        <Btn size="sm">Small</Btn>
+        <Btn acc size="sm">Small Szmaragd</Btn>
+        <Btn acc size="lg">Large Szmaragd</Btn>
+        <Btn acc disabled>Disabled (sending)</Btn>
+      </div>
+
+      <h2 class="sg-h">Segmented control</h2>
+      <div class="sg-row">
+        <Seg>
+          <label><input type="radio" name="sg-seg" value="a" checked /><span><b>4</b>Radio, chosen</span></label>
+          <label><input type="radio" name="sg-seg" value="b" /><span><b>8</b>Radio</span></label>
+        </Seg>
+        <Seg>
+          <button type="button" aria-pressed="true">Toggle, pressed</button>
+          <button type="button" aria-pressed="false">Toggle</button>
+        </Seg>
+      </div>
+
+      <h2 class="sg-h">Role marks</h2>
+      <div class="sg-row">
+        <span class="mk-l"><Mark role="you" />you: the client's part</span>
+        <span class="mk-l"><Mark role="me" />me: my work</span>
+        <span class="mk-l"><Mark role="get" />get: what the client receives</span>
+        <span class="mk-l"><Mark role="acc" />acc: the recommended package</span>
+        <Example text="Przykład" />
+      </div>
+
+      <h2 class="sg-h">Rows</h2>
+      <Rows items={[['Label', 'Value in --mute, split by hairlines.'], ['Second', 'Rows go where a grid of cards would.']]} />
+      <Rows items={[['Wide row', 'value'], ['Used for add-ons', 'value']]} wide />
+
+      <h2 class="sg-h">Tiles</h2>
+      <div class="sg-row tiles"><Tile n="01" /><Tile n="02" /><Tile n="03" /><Tile off /></div>
+
+      <h2 class="sg-h">Steps</h2>
+      <Steps items={[['First', 'Only for things that happen in order.'], ['Second', 'The numeral is Inter Tight 600 Szmaragd.'], ['Third', 'Hairline above each step.']]} />
+
+      <h2 class="sg-h">Focus and selection</h2>
+      <p class="body">Press Tab to see the focus ring: 2px Szmaragd, 2px offset. Select this sentence to see the selection colour: forest with Krem text.</p>
+
+      <h2 class="sg-h">Icons</h2>
+      <div class="sg-row icons"><span><Icon name="menu" />menu</span><span><Icon name="plus" />plus (FAQ)</span><span><Icon name="chevron" />chevron (select)</span></div>
+
+      <h2 class="sg-h">Layout</h2>
+      <Rows items={[
+        ['Content', 'up to 1200px, side padding clamp(20px, 4vw, 48px), 16px at 380px and below'],
+        ['Sections', 'spacing clamp(72px, 10vw, 136px), one --line hairline on top'],
+        ['960px', 'two columns become one, links fold into the menu'],
+        ['820px', 'phone bar on, header button off, package weeks become rows'],
+        ['600px', 'phone type and padding'],
+        ['380px', 'small phones'],
+        ['Timeline', 'switches on its own panel width at 1000px (container query)'],
+      ]} />
+    </div>
+  </section>
+
+  <Voices lang="pl" id="sg-voices-1" voices={fixture(1)} />
+  <Voices lang="pl" id="sg-voices-2" voices={fixture(2)} />
+  <Voices lang="pl" id="sg-voices-3" voices={fixture(3)} />
+  <Audit lang="pl" id="sg-audit-direct" direct />
+</Base>
+
+<style>
+  .sg { display: grid; gap: 22px }
+  .sg-h { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font: 600 20px/1.2 var(--fd) }
+  .sg-col { display: grid; gap: 18px }
+  .sg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px }
+  .sg-panel { padding: 28px }
+  .sw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px }
+  .sw li { display: grid; gap: 4px; font-size: 14px; color: var(--mute) }
+  .sw i { height: 56px; margin-bottom: 6px; border-radius: var(--r-in); box-shadow: inset 0 0 0 1px var(--line2) }
+  .sw b { font: 600 14.5px/1.4 var(--fd); color: var(--ink) }
+  .mk-l { display: inline-flex; align-items: center; font-size: 15px; color: var(--mute) }
+  .tiles :global(.tile) { width: 44px }
+  .icons span { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--mute) }
+</style>
