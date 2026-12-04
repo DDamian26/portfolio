@@ -1,0 +1,50 @@
+---
+/**
+ * Structured data for the home pages (brief, section 10): the person and the service.
+ * The service name is the first half of the page title; the area served is Warsaw and the radius
+ * from src/config/site.ts, in the page's language. Nothing here is shown on the page.
+ */
+import { getCopy, type Lang } from '../content';
+import { site } from '../config/site';
+import { routes } from '../lib/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const home = new URL(routes.home[lang], site.url).href;
+const person = `${new URL('/', site.url).href}#person`;
+const area = {
+  pl: { city: 'Warszawa', around: `Do ${site.radiusKm} km od granic Warszawy` },
+  en: { city: 'Warsaw', around: `Up to ${site.radiusKm} km beyond the Warsaw city limits` },
+}[lang];
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': person,
+      name: site.name,
+      jobTitle: 'Content Partner',
+      url: home,
+      knowsLanguage: ['pl', 'en'],
+      sameAs: [site.instagram.url],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${home}#service`,
+      name: t.meta.title.split(' | ')[0],
+      description: t.meta.desc,
+      url: home,
+      inLanguage: lang,
+      provider: { '@id': person },
+      areaServed: [
+        { '@type': 'City', name: area.city },
+        { '@type': 'Place', name: area.around },
+      ],
+    },
+  ],
+};
+---
+<script type="application/ld+json" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />

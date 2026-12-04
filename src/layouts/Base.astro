@@ -1,5 +1,10 @@
 ---
-/** Every page: head, skip link, header, main, footer, and the phone bar on the home page. */
+/**
+ * Every page: head, skip link, header, main, footer, and the phone bar on the home page.
+ * Search tags (brief, section 10): canonical URLs on https://www.damiankaczor.com, hreflang for pl,
+ * en and x-default (the Polish page), Open Graph with one image per language (public/og/, made by
+ * npm run brand), and the favicon from the DK mark. Pages with noindex get no canonical or hreflang.
+ */
 import '../styles/tokens.css';
 import '../styles/base.css';
 import { Font } from 'astro:assets';
@@ -8,6 +13,8 @@ import Footer from '../components/Footer.astro';
 import PhoneBar from '../components/PhoneBar.astro';
 import { getCopy, type Lang } from '../content';
 import { token } from '../lib/tokens';
+import { other } from '../lib/routes';
+import { site } from '../config/site';
 
 interface Props {
   lang: Lang;
@@ -20,6 +27,9 @@ interface Props {
 }
 const { lang, title, description, altPath, onHome = false, noindex = false } = Astro.props;
 const t = getCopy(lang);
+const abs = (path: string) => new URL(path, site.url).href;
+const url = { [lang]: abs(Astro.url.pathname), [other(lang)]: abs(altPath) } as Record<Lang, string>;
+const locale = { pl: 'pl_PL', en: 'en_GB' } as const;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -29,7 +39,30 @@ const t = getCopy(lang);
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content={token('bg')} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={url[lang]} />
+        <link rel="alternate" hreflang="pl" href={url.pl} />
+        <link rel="alternate" hreflang="en" href={url.en} />
+        <link rel="alternate" hreflang="x-default" href={url.pl} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url[lang]} />
+    <meta property="og:image" content={abs(`/og/${lang}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.hero.h1.join(' ')} />
+    <meta property="og:locale" content={locale[lang]} />
+    <meta property="og:locale:alternate" content={locale[other(lang)]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <Font cssVariable="--font-tight" preload={[{ weight: 700 }]} />
     <Font cssVariable="--font-inter" />

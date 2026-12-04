@@ -14,7 +14,8 @@
     "preview": "node scripts/serve.mjs",
     "parity": "node scripts/parity.mjs",
     "fonts": "python3 scripts/fonts.py",
-    "media": "node scripts/media.mjs"
+    "media": "node scripts/media.mjs",
+    "brand": "node scripts/brand.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "12.0.0",

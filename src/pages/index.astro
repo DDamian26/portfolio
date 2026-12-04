@@ -8,6 +8,7 @@ import Where from '../components/home/Where.astro';
 import About from '../components/home/About.astro';
 import Voices from '../components/home/Voices.astro';
 import Faq from '../components/home/Faq.astro';
+import JsonLd from '../components/JsonLd.astro';
 import Audit from '../components/home/Audit.astro';
 import { showWork, showVoices } from '../lib/sections';
 import { getCopy } from '../content';
@@ -17,6 +18,7 @@ const lang = 'pl';
 const t = getCopy(lang);
 ---
 <Base lang={lang} title={t.meta.title} description={t.meta.desc} altPath={routes.home.en} onHome>
+  <JsonLd lang={lang} slot="head" />
   <Hero lang={lang} />
   <Timeline lang={lang} />
   {showWork && <Compare lang={lang} />}
