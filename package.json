@@ -1,22 +1,26 @@
 {
-  "name": "video-editor-portfolio",
+  "name": "damiankaczor-com",
   "private": true,
-  "version": "0.1.0",
+  "version": "2.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "check": "astro check && node scripts/check-colors.mjs",
+    "build": "npm run check && astro build",
+    "build:preview": "SITE_ENV=preview npm run build",
+    "preview": "astro preview",
+    "parity": "node scripts/parity.mjs",
+    "fonts": "python3 scripts/fonts.py"
   },
   "dependencies": {
-    "framer-motion": "^11.18.2",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "astro": "7.4.14"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.4",
-    "@vitejs/plugin-react": "^4.4.1",
-    "tailwindcss": "^4.1.4",
-    "vite": "^6.3.2"
+    "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.7",
+    "typescript": "6.0.3"
   }
 }
