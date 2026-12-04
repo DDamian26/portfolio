@@ -1,0 +1,253 @@
+---
+/**
+ * 6.3 Before and after: hold to compare.
+ * With no samples this shows the three stand-in slates from the content files (dev and preview
+ * builds only, see src/lib/sections.ts). Given samples (the cleared ones from
+ * src/content/samples.ts by default, or the styleguide's fixture) it shows real video: the edit and
+ * the raw footage stacked in the screen, nothing loaded but the posters until the visitor presses
+ * play (src/scripts/compare.ts).
+ * Switching versions uses `visibility` only: no opacity, transform, filter, mask or clip-path on or
+ * around the layers. That rule exists for iOS video.
+ */
+import { getCopy, fmt, type Lang } from '../../content';
+import { clearedSamples, type Sample } from '../../content/samples';
+import { clock, two } from '../../lib/format';
+import { typo } from '../../lib/typo';
+import { inLang, small, PHONE_MAX } from '../../lib/media';
+import { posterSize } from '../../lib/poster';
+import Head from '../parts/Head.astro';
+import Seg from '../parts/Seg.astro';
+import Example from '../parts/Example.astro';
+import Icon from '../parts/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  samples?: Sample[];
+  id?: string;
+}
+const { lang, samples: given = clearedSamples(), id = 'work' } = Astro.props;
+const t = getCopy(lang);
+const w = t.work;
+const slates = w.samples;
+const real = given.length > 0;
+
+const reels = await Promise.all(
+  given.map(async (s) => ({
+    ...s,
+    sentence: typo(s.sentence[lang], lang),
+    moments: s.moments.map((m) => ({ at: m.at, title: typo(m.title[lang], lang), text: typo(m.text[lang], lang) })),
+    captions: inLang(s.captions, lang),
+    transcript: inLang(s.transcript, lang),
+    editPoster: await posterSize(s.edit.poster, { width: 540, height: 960 }),
+    rawPoster: await posterSize(s.raw.poster, { width: 960, height: 540 }),
+    timing: JSON.stringify({ edit: { seconds: s.edit.seconds }, raw: { seconds: s.raw.seconds }, sync: s.sync ?? null }),
+  })),
+);
+const count = real ? reels.length : slates.length;
+const total = two(count);
+const tracks = { pl: 'Polski', en: 'English' } as const;
+---
+<section class="sec" id={id}>
+  <div class="shell">
+    <div class="sec-head"><Head text={w.h2} /><p class="lead">{w.lead}</p></div>
+    <div
+      class="cmp"
+      data-cmp
+      data-raw={w.raw}
+      data-edit={w.edit}
+      data-video={real ? '' : undefined}
+      data-play={w.play}
+      data-pause={w.pause}
+      data-sound-on={w.sound_on}
+      data-sound-off={w.sound_off}
+      data-phone={PHONE_MAX}
+    >
+      <div class="phone">
+        <div class="screen" data-screen>
+          {real ? (
+            reels.map((s, i) => (
+              <div class="reel" data-reel={i} data-timing={s.timing} hidden={i !== 0}>
+                <div class="layer v edit" aria-hidden="true">
+                  <img class="poster" src={s.edit.poster} width={s.editPoster.width} height={s.editPoster.height} alt="" loading="lazy" decoding="async" />
+                  <video data-v="edit" data-src={s.edit.src} data-src-small={small(s.edit.src)} playsinline muted preload="none">
+                    {s.captions && <track kind="captions" src={s.captions.value} srclang={s.captions.lang} label={tracks[s.captions.lang]} />}
+                  </video>
+                </div>
+                <div class="layer v raw" aria-hidden="true">
+                  <img class="poster" src={s.raw.poster} width={s.rawPoster.width} height={s.rawPoster.height} alt="" loading="lazy" decoding="async" />
+                  <video data-v="raw" data-src={s.raw.src} playsinline muted preload="none"></video>
+                </div>
+              </div>
+            ))
+          ) : (
+            <>
+              <div class="layer edit">
+                <span class="slate-n" data-slate-n>01</span>
+                <span class="slate-t">{w.slate}</span>
+                <span class="slate-cap">{w.slate_cap[0]} <em>{w.slate_cap[1]}</em></span>
+              </div>
+              <div class="layer raw">
+                <span class="slate-n" data-slate-n>01</span>
+                <span class="slate-t">{w.slate_raw}</span>
+              </div>
+            </>
+          )}
+          <span class="cmp-tag" data-tag>{w.edit}</span>
+          {real && (
+            <>
+              <span class="cmp-big js-only" aria-hidden="true"><Icon name="play" size={30} /></span>
+              <div class="cmp-btns js-only">
+                <button type="button" class="cb" data-play aria-label={w.play}><Icon name="play" class="i-play" /><Icon name="pause" class="i-pause" /></button>
+                <button type="button" class="cb" data-sound aria-label={w.sound_on}><Icon name="muted" class="i-muted" /><Icon name="sound" class="i-sound" /></button>
+              </div>
+            </>
+          )}
+          <span class="cmp-prog" aria-hidden="true"><i data-prog></i></span>
+        </div>
+      </div>
+      <div class="cmp-info">
+        <p class="cmp-count"><span data-idx>01</span> / {total}{!real && <Example text={w.example} />}</p>
+        {real
+          ? reels.map((s, i) => (
+              <div class="cmp-sample" data-sample={i} hidden={i !== 0}>
+                <h3>{s.sentence}</h3>
+                <div class="len">
+                  <p class="len-row"><span>{w.raw}</span><span class="len-bar"><i style="width:100%"></i></span><time>{clock(s.raw.seconds)}</time></p>
+                  <p class="len-row edit"><span>{w.edit}</span><span class="len-bar"><i style={`width:${((100 * s.edit.seconds) / s.raw.seconds).toFixed(1)}%`}></i></span><time>{clock(s.edit.seconds)}</time></p>
+                  <p class="len-diff">{fmt(w.shorter, { n: Math.round(s.raw.seconds - s.edit.seconds) })}</p>
+                </div>
+                <h4 class="mini">{w.moments}</h4>
+                <ol class="moments">
+                  {s.moments.map((m) => (
+                    <li class="has-jump">
+                      <button type="button" class="jump" data-at={m.at}><span class="sr">{w.jump} </span><time>{clock(m.at)}</time><b>{m.title}</b><span>{m.text}</span></button>
+                    </li>
+                  ))}
+                </ol>
+                {s.transcript && (
+                  <details class="tr">
+                    <summary>{w.transcript}<Icon name="plus" size={18} /></summary>
+                    <p lang={s.transcript.lang === lang ? undefined : s.transcript.lang}>{typo(s.transcript.value, s.transcript.lang)}</p>
+                  </details>
+                )}
+              </div>
+            ))
+          : slates.map((s, i) => (
+              <div class="cmp-sample" data-sample={i} hidden={i !== 0}>
+                <h3>{s.sentence}</h3>
+                <div class="len">
+                  <p class="len-row"><span>{w.raw}</span><span class="len-bar"><i style="width:100%"></i></span><time>{clock(s.raw_len)}</time></p>
+                  <p class="len-row edit"><span>{w.edit}</span><span class="len-bar"><i style={`width:${((100 * s.edit_len) / s.raw_len).toFixed(1)}%`}></i></span><time>{clock(s.edit_len)}</time></p>
+                  <p class="len-diff">{fmt(w.shorter, { n: s.raw_len - s.edit_len })}</p>
+                </div>
+                <h4 class="mini">{w.moments}</h4>
+                <ol class="moments">{s.moments.map(([at, title, text]) => <li><time>{at}</time><b>{title}</b><span>{text}</span></li>)}</ol>
+              </div>
+            ))}
+        <div class="cmp-ctrl js-only">
+          <Seg role="group" aria-label={w.switch}><button type="button" aria-pressed="false" data-ver="raw">{w.raw}</button><button type="button" aria-pressed="true" data-ver="edit">{w.edit}</button></Seg>
+          <p class="hint">{w.hold}</p>
+        </div>
+        <div class="picker js-only" role="group" aria-label={w.pick} data-many={count > 3 ? '' : undefined}>
+          {Array.from({ length: count }, (_, i) => <button type="button" class="pick" aria-pressed={i === 0 ? 'true' : 'false'} data-pick={i}><span class="sr">{w.reel} </span>{two(i + 1)}</button>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCompare } from '../../scripts/compare';
+  initCompare();
+</script>
+
+<style>
+  .cmp { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center }
+  .phone {
+    position: relative; width: min(300px, 74vw); padding: 10px; border-radius: 44px; background: linear-gradient(180deg, var(--phone-hi), var(--phone-lo));
+    box-shadow: 0 0 0 1px var(--line2), 0 60px 110px -60px var(--deep), 0 0 90px -30px color-mix(in srgb, var(--acc) 22%, transparent)
+  }
+  .screen { position: relative; aspect-ratio: 9/16; border-radius: 34px; overflow: hidden; background: var(--screen); cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+  .layer { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 22px; text-align: center }
+  .layer.edit { background: radial-gradient(120% 70% at 85% 0%, color-mix(in srgb, var(--deep) 90%, transparent), transparent 70%), linear-gradient(180deg, var(--slate-hi), var(--slate-lo)) }
+  .layer.raw { visibility: hidden; background: var(--slate-raw); color: var(--mute) }
+  .cmp:global(.is-raw) .layer.raw { visibility: visible }
+  .cmp:global(.is-raw) .layer.edit { visibility: hidden }
+  .slate-n { font: 700 96px/1 var(--fd); letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--ink); opacity: .13 }
+  .slate-t { max-width: 13ch; font: 600 18px/1.25 var(--fd) }
+  .slate-cap { position: absolute; left: 18px; right: 18px; bottom: 21%; font: 700 27px/1.08 var(--fd); letter-spacing: -.02em; text-shadow: 0 2px 14px rgba(0, 0, 0, .6) }
+  .slate-cap em { font-style: normal; color: var(--acc); text-shadow: 0 0 22px var(--glow) }
+  .cmp-tag { position: absolute; left: 14px; top: 14px; padding: 8px 11px; border-radius: 9px; background: rgba(4, 6, 5, .72); font: 600 13px/1 var(--ft) }
+  .cmp:global(.is-raw) .cmp-tag { background: var(--paper); color: var(--paper-ink) }
+  .cmp-prog { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 3px; border-radius: 2px; background: rgba(244, 236, 220, .18) }
+  .cmp-prog i { display: block; width: 38%; height: 100%; border-radius: 2px; background: var(--ink); animation: prog 14s linear infinite }
+  @keyframes prog { from { width: 0 } to { width: 100% } }
+
+  /* Real video. The layers keep the same visibility switch as the slates. */
+  .reel { position: absolute; inset: 0 }
+  .layer.v { padding: 0; display: block; background: var(--screen) }
+  .layer.v.edit { background: var(--screen) }
+  .v img, .v video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+  .v.raw img, .v.raw video { object-fit: contain }
+  .v video:not([data-ready]) { visibility: hidden }
+  .cmp[data-video] .cmp-prog i { width: 0; animation: none }
+  .cmp-big {
+    position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%;
+    background: rgba(4, 6, 5, .72); color: var(--ink); pointer-events: none
+  }
+  .cmp-big :global(svg) { margin-left: 3px }
+  .cmp:global(.is-playing) .cmp-big { visibility: hidden }
+  .cmp-btns { position: absolute; left: 12px; right: 12px; bottom: 28px; display: flex; justify-content: space-between; pointer-events: none }
+  .cb { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(4, 6, 5, .72); color: var(--ink); cursor: pointer; pointer-events: auto }
+  .cb :global(svg) { grid-area: 1 / 1 }
+  .cb :global(.i-pause), .cb :global(.i-sound) { visibility: hidden }
+  .cmp:global(.is-playing) .cb :global(.i-play), .cmp:global(.has-sound) .cb :global(.i-muted) { visibility: hidden }
+  .cmp:global(.is-playing) .cb :global(.i-pause), .cmp:global(.has-sound) .cb :global(.i-sound) { visibility: visible }
+
+  .cmp-info { display: grid; gap: 24px; max-width: 560px }
+  .cmp-count { display: flex; align-items: center; gap: 18px; font: 500 14px/1 var(--ft); color: var(--dim); font-variant-numeric: tabular-nums }
+  .cmp-count span[data-idx] { color: var(--ink); margin-right: -12px }
+  .cmp-sample { display: grid; gap: 18px }
+  .cmp-sample h3 { font: 600 clamp(22px, 2.5vw, 30px)/1.16 var(--fd); letter-spacing: -.02em }
+  .len { display: grid; gap: 8px }
+  .len-row { display: grid; grid-template-columns: 104px 1fr 44px; align-items: center; gap: 12px; font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums }
+  .len-row time { text-align: right }
+  .len-bar { position: relative; height: 6px; border-radius: 3px; background: var(--card3) }
+  .len-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--dim) }
+  .len-row.edit { color: var(--ink) }
+  .len-row.edit .len-bar i { background: var(--paper) }
+  .len-diff { font: 600 15px/1.3 var(--fd) }
+  .moments { list-style: none; margin: -8px 0 0; padding: 0; display: grid }
+  .moments li { display: grid; grid-template-columns: 52px 104px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line2); font-size: 15px; line-height: 1.45 }
+  .moments time { color: var(--dim); font-variant-numeric: tabular-nums }
+  .moments b { font: 600 15px/1.45 var(--fd) }
+  .moments span { color: var(--mute) }
+  .moments li.has-jump { display: block; padding: 0 }
+  .jump {
+    display: grid; grid-template-columns: 52px 104px 1fr; gap: 12px; width: 100%; padding: 11px 0; border: 0; background: none; color: inherit;
+    font: inherit; text-align: left; cursor: pointer
+  }
+  .jump:hover b, .jump:hover time { color: var(--acc) }
+  .tr { border-top: 1px solid var(--line2); margin-top: -18px }
+  .tr summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font: 600 15px/1.45 var(--fd); cursor: pointer; list-style: none }
+  .tr summary::-webkit-details-marker { display: none }
+  .tr summary :global(svg) { flex: none; color: var(--mute); transition: transform .25s var(--ease), color .2s }
+  .tr[open] summary :global(svg) { transform: rotate(45deg); color: var(--acc) }
+  .tr p { padding-bottom: 12px; font-size: 15px; line-height: 1.55; color: var(--mute) }
+  .cmp-ctrl { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px }
+  .hint { font-size: 14px; color: var(--dim) }
+  .picker { display: flex; gap: 10px }
+  .picker[data-many] { overflow-x: auto; margin: -4px; padding: 4px; scrollbar-width: thin }
+  .pick { flex: none; width: 44px; aspect-ratio: 9/16; border: 0; border-radius: 8px; background: var(--card3); color: var(--mute); font: 600 13px/1 var(--fd); font-variant-numeric: tabular-nums; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line2); transition: background .18s, color .18s, box-shadow .18s }
+  .pick:hover { color: var(--ink) }
+  .pick[aria-pressed=true] { background: var(--paper); color: var(--paper-ink); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--acc) }
+
+  @media (max-width: 960px) {
+    .cmp { grid-template-columns: 1fr; justify-items: center }
+    .cmp-info { max-width: none; width: 100% }
+  }
+  @media (max-width: 600px) {
+    .moments li, .jump { grid-template-columns: 48px 1fr; gap: 4px 12px }
+    .moments span, .jump span:not(.sr) { grid-column: 2 }
+  }
+</style>

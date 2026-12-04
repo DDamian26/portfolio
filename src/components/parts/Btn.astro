@@ -1,0 +1,29 @@
+---
+/**
+ * Buttons. The quiet one by default; `acc` is the Szmaragd button: at most once per section.
+ * Renders a link when href is given, otherwise a button.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = (HTMLAttributes<'a'> & HTMLAttributes<'button'>) & {
+  acc?: boolean;
+  size?: 'sm' | 'lg';
+};
+const { acc = false, size, class: className, href, type, ...rest } = Astro.props;
+const cls = ['btn', { 'btn-acc': acc, 'btn-sm': size === 'sm', 'btn-lg': size === 'lg' }, className];
+---
+{href ? <a class:list={cls} href={href} {...rest}><slot /></a> : <button class:list={cls} type={type ?? 'button'} {...rest}><slot /></button>}
+
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--r-btn); border: 1px solid var(--line2); background: var(--card2); color: var(--ink); font: 500 16px/1 var(--ft); text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: background .18s, border-color .18s, color .18s, transform .12s, box-shadow .25s, filter .18s
+  }
+  .btn:hover { background: var(--card3); border-color: rgba(255, 255, 255, .2) }
+  .btn:active { transform: scale(.97) }
+  .btn-acc { background: var(--acc); color: var(--acc-ink); border-color: transparent; font-weight: 600; box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 30%, transparent), 0 8px 26px -10px var(--glow) }
+  .btn-acc:hover { background: var(--acc); filter: brightness(1.06) }
+  .btn-sm { min-height: 44px; padding: 0 16px; font-size: 15px }
+  .btn-lg { min-height: 54px; padding: 0 26px; font-size: 17px }
+  .btn[disabled] { cursor: default; filter: saturate(.6) brightness(.85) }
+</style>

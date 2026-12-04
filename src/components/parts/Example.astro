@@ -1,0 +1,16 @@
+---
+/** The sand mark flagging a stand-in: "Przykład" / "Example". Never ships in production. */
+import Mark from './Mark.astro';
+
+interface Props {
+  text: string;
+  as?: 'p' | 'span';
+  class?: string;
+}
+const { text, as: Tag = 'span', class: className } = Astro.props;
+---
+<Tag class:list={['ex', className]}><Mark role="you" />{text}</Tag>
+
+<style>
+  .ex { display: inline-flex; align-items: center; font: 500 14px/1 var(--ft); color: var(--mute) }
+</style>

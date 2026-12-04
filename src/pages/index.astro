@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Timeline from '../components/home/Timeline.astro';
+import Compare from '../components/home/Compare.astro';
+import Packages from '../components/home/Packages.astro';
+import Where from '../components/home/Where.astro';
+import About from '../components/home/About.astro';
+import Voices from '../components/home/Voices.astro';
+import Faq from '../components/home/Faq.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Audit from '../components/home/Audit.astro';
+import { showWork, showVoices } from '../lib/sections';
+import { getCopy } from '../content';
+import { routes } from '../lib/routes';
+
+const lang = 'pl';
+const t = getCopy(lang);
+---
+<Base lang={lang} title={t.meta.title} description={t.meta.desc} altPath={routes.home.en} onHome>
+  <JsonLd lang={lang} slot="head" />
+  <Hero lang={lang} />
+  <Timeline lang={lang} />
+  {showWork && <Compare lang={lang} />}
+  <Packages lang={lang} />
+  <Where lang={lang} />
+  <About lang={lang} />
+  {showVoices && <Voices lang={lang} />}
+  <Faq lang={lang} />
+  <Audit lang={lang} />
+</Base>

@@ -1,5 +1,15 @@
 node_modules
 dist
+.astro
 .DS_Store
 *.local
 npm-debug.log*
+parity-out
+.env
+.env.*
+.vercel
+
+# Video originals stay out of git (media-src/README.md)
+media-src/*
+!media-src/README.md
+!media-src/archive/

@@ -1,0 +1,31 @@
+---
+/**
+ * Phone bar: under 820px a floating bar with the audit button. It appears once the hero's
+ * buttons have left the screen and hides while the audit section is on screen.
+ */
+import { getCopy, type Lang } from '../content';
+import Btn from './parts/Btn.astro';
+
+interface Props {
+  lang: Lang;
+}
+const t = getCopy(Astro.props.lang);
+---
+<div class="bar" data-bar><span>{t.bar}</span><Btn acc size="sm" href="#audit">{t.cta}</Btn></div>
+
+<script>
+  import { initBar } from '../scripts/bar';
+  initBar();
+</script>
+
+<style>
+  .bar {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 18px; background: color-mix(in srgb, var(--card2) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line2); box-shadow: 0 24px 60px rgba(0, 0, 0, .6); font-size: 14px; color: var(--mute);
+    transform: translateY(calc(120% + env(safe-area-inset-bottom, 0px))); transition: transform .3s var(--ease), visibility 0s linear .3s;
+    visibility: hidden /* out of the tab order while it is off screen */
+  }
+  .bar.show { transform: none; visibility: visible; transition: transform .3s var(--ease) }
+  @media (max-width: 820px) {
+    .bar { display: flex }
+  }
+</style>

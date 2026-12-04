@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PrivacyPolicy from '../components/PrivacyPolicy.astro';
+import { privacy } from '../content/privacy';
+import { routes } from '../lib/routes';
+import { site } from '../config/site';
+
+const lang = 'pl';
+---
+<Base lang={lang} title={`${privacy[lang].h1[0]} | ${site.name}`} description={privacy[lang].intro} altPath={routes.privacy.en}>
+  <PrivacyPolicy lang={lang} />
+</Base>

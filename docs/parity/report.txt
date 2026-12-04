@@ -1,0 +1,44 @@
+pl-390-01-header.png: 0.00% pixels differ
+pl-390-02-hero.png: 0.00% pixels differ
+pl-390-03-process.png: 0.63% pixels differ
+pl-390-04-work.png: 0.50% pixels differ
+pl-390-05-packages.png: 4.92% pixels differ, height 2449px vs 2448px
+pl-390-06-where.png: 0.88% pixels differ
+pl-390-07-about.png: 20.22% pixels differ, height 1412px vs 1252px
+pl-390-08-voices.png: 3.79% pixels differ
+pl-390-09-faq.png: 2.16% pixels differ
+pl-390-10-audit.png: 2.60% pixels differ
+pl-390-11-footer.png: 1.43% pixels differ
+pl-1440-01-header.png: 0.00% pixels differ
+pl-1440-02-hero.png: 0.00% pixels differ
+pl-1440-03-process.png: 0.00% pixels differ
+pl-1440-04-work.png: 0.42% pixels differ
+pl-1440-05-packages.png: 5.68% pixels differ, height 1505px vs 1594px
+pl-1440-06-where.png: 2.48% pixels differ
+pl-1440-07-about.png: 5.95% pixels differ
+pl-1440-08-voices.png: 1.35% pixels differ
+pl-1440-09-faq.png: 1.92% pixels differ
+pl-1440-10-audit.png: 2.55% pixels differ
+pl-1440-11-footer.png: 0.69% pixels differ, height 152px vs 151px
+en-390-01-header.png: 0.00% pixels differ
+en-390-02-hero.png: 0.00% pixels differ
+en-390-03-process.png: 0.00% pixels differ
+en-390-04-work.png: 0.00% pixels differ
+en-390-05-packages.png: 4.55% pixels differ, height 2446px vs 2445px
+en-390-06-where.png: 0.00% pixels differ
+en-390-07-about.png: 20.29% pixels differ, height 1435px vs 1275px
+en-390-08-voices.png: 1.35% pixels differ
+en-390-09-faq.png: 1.22% pixels differ
+en-390-10-audit.png: 2.86% pixels differ
+en-390-11-footer.png: 0.80% pixels differ
+en-1440-01-header.png: 0.00% pixels differ
+en-1440-02-hero.png: 0.00% pixels differ
+en-1440-03-process.png: 0.00% pixels differ
+en-1440-04-work.png: 0.00% pixels differ
+en-1440-05-packages.png: 5.48% pixels differ, height 1463px vs 1575px
+en-1440-06-where.png: 0.19% pixels differ
+en-1440-07-about.png: 5.02% pixels differ
+en-1440-08-voices.png: 1.55% pixels differ
+en-1440-09-faq.png: 0.70% pixels differ
+en-1440-10-audit.png: 1.62% pixels differ
+en-1440-11-footer.png: 1.48% pixels differ, height 152px vs 151px

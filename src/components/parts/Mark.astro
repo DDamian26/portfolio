@@ -1,0 +1,17 @@
+---
+/** Role mark: a block 8 by 13px in the role colour. Sand = the client's part, forest = my work, Krem = what the client gets. */
+interface Props {
+  role: 'you' | 'me' | 'get' | 'acc';
+  class?: string;
+}
+const { role, class: className } = Astro.props;
+---
+<i class:list={['mk', role, className]}></i>
+
+<style>
+  .mk { display: inline-block; flex: none; width: 8px; height: 13px; border-radius: 2.5px; margin-right: 9px; vertical-align: -1px }
+  .mk.you { background: var(--sand) }
+  .mk.me { background: var(--deep-hi) }
+  .mk.get { background: var(--paper) }
+  .mk.acc { background: var(--acc) }
+</style>

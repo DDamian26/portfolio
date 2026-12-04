@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import ThankYou from '../../components/ThankYou.astro';
+import { getCopy } from '../../content';
+import { routes } from '../../lib/routes';
+import { site } from '../../config/site';
+
+const lang = 'en';
+const t = getCopy(lang);
+---
+<Base lang={lang} title={`${t.small.thanks_h.join(' ')} | ${site.name}`} description={t.small.thanks_h.join(' ')} altPath={routes.thanks.pl} noindex>
+  <ThankYou lang={lang} />
+</Base>

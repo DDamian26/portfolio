@@ -1,0 +1,24 @@
+---
+/**
+ * Segmented control: a row of options styled as one control. The options come in the slot:
+ * <label><input type="radio"><span>…</span></label> for a choice, or <button aria-pressed> for a toggle.
+ * The chosen option is Krem with forest text, never Szmaragd.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'div'>;
+const { class: className, ...rest } = Astro.props;
+---
+<div class:list={['seg', className]} {...rest}><slot /></div>
+
+<style>
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--card2); box-shadow: inset 0 0 0 1px var(--line2) }
+  .seg :global(button),
+  .seg :global(label > span) { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--mute); font: 500 15px/1 var(--ft); cursor: pointer; white-space: nowrap; transition: background .18s, color .18s }
+  .seg :global(label) { position: relative }
+  .seg :global(input) { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer }
+  .seg :global(label b) { font: 600 15px/1 var(--fd); font-variant-numeric: tabular-nums }
+  .seg :global(button[aria-pressed=true]),
+  .seg :global(input:checked + span) { background: var(--paper); color: var(--paper-ink); font-weight: 600 }
+  .seg :global(input:focus-visible + span) { outline: 2px solid var(--acc); outline-offset: 2px }
+</style>

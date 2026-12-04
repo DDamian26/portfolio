@@ -1,0 +1,61 @@
+---
+/**
+ * 6.7 Client feedback: up to three quotes side by side, split by hairlines.
+ * Real quotes come from src/content/voices.ts (cleared only). With none, dev and preview builds show
+ * the stand-in slot with the sand "Przykład" mark; production leaves the section out (see
+ * src/lib/sections.ts). With one quote it is set wide and larger, with two in two columns.
+ */
+import { getCopy, type Lang } from '../../content';
+import { clearedVoices, type Voice } from '../../content/voices';
+import { typo } from '../../lib/typo';
+import Head from '../parts/Head.astro';
+import Example from '../parts/Example.astro';
+
+interface Props {
+  lang: Lang;
+  /** The styleguide passes its own list, cleared or not, and its own id for each copy. */
+  voices?: Voice[];
+  id?: string;
+}
+const { lang, voices = clearedVoices(), id = 'voices' } = Astro.props;
+const t = getCopy(lang);
+const real = voices.flatMap((v) => (v.quote[lang] ? [{ quote: typo(v.quote[lang], lang), name: v.name, firm: v.firm }] : [])).slice(0, 3);
+const standIn = real.length === 0;
+---
+<section class="sec voices" id={id} data-placeholder={standIn ? '' : undefined}>
+  <div class="shell">
+    <div class="sec-head"><Head text={t.voices.h2} />{standIn && <Example as="p" text={t.work.example} />}</div>
+    <div class="voice-grid" data-count={standIn ? 3 : real.length}>
+      {standIn
+        ? [0, 1, 2].map(() => <blockquote class="voice"><p>{t.voices.slot}</p></blockquote>)
+        : real.map((v) => (
+            <figure class="voice">
+              <blockquote><p>{v.quote}</p></blockquote>
+              <figcaption>{v.name}, {v.firm}</figcaption>
+            </figure>
+          ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr) }
+  .voice { margin: 0; padding: 6px 28px; border-left: 1px solid var(--line2); font: 500 clamp(18px, 1.7vw, 21px)/1.38 var(--fd); letter-spacing: -.01em; color: var(--mute) }
+  .voice:first-child { padding-left: 0; border-left: 0 }
+  .voices .sec-head { align-items: center }
+  .voices .sec-head :global(.ex) { justify-self: end }
+
+  /* Real quotes. Not in the reference, which only has the slot: the quote in Krem, the name in the small-text style. */
+  .voice blockquote { margin: 0; color: var(--ink) }
+  .voice figcaption { margin-top: 14px; font: 500 14px/1.4 var(--ft); letter-spacing: 0; color: var(--mute) }
+  .voice-grid[data-count="2"] { grid-template-columns: repeat(2, 1fr) }
+  .voice-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr) }
+  .voice-grid[data-count="1"] .voice { max-width: 34ch; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.3 }
+
+  @media (max-width: 960px) {
+    .voice-grid,
+    .voice-grid[data-count="2"] { grid-template-columns: 1fr; gap: 18px }
+    .voice { padding: 0 0 18px; border-left: 0; border-bottom: 1px solid var(--line2) }
+    .voices .sec-head :global(.ex) { justify-self: start }
+  }
+</style>

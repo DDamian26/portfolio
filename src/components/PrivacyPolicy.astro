@@ -1,0 +1,33 @@
+---
+/** Privacy policy body, from src/content/privacy.ts. */
+import { privacy } from '../content/privacy';
+import { typo } from '../lib/typo';
+import type { Lang } from '../content';
+import Head from './parts/Head.astro';
+import SmallPage from './SmallPage.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = privacy[lang];
+const ty = (s: string) => typo(s, lang);
+---
+<SmallPage>
+  <Head text={p.h1} as="h1" />
+  <p class="lead">{ty(p.intro)}</p>
+  {p.blocks.map((b) => (
+    <section class="pp">
+      <h2>{ty(b.h)}</h2>
+      {b.p?.map((text) => <p class="body">{ty(text)}</p>)}
+      {b.list && <ul class="body">{b.list.map((li) => <li>{ty(li)}</li>)}</ul>}
+    </section>
+  ))}
+  <p class="mini">{ty(p.updated)}</p>
+</SmallPage>
+
+<style>
+  .pp { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line2) }
+  .pp h2 { font: 600 20px/1.2 var(--fd); letter-spacing: -.015em }
+  .pp ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px }
+</style>
