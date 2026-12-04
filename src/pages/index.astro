@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import Timeline from '../components/home/Timeline.astro';
+import Compare from '../components/home/Compare.astro';
+import { showWork } from '../lib/sections';
 import { getCopy } from '../content';
 import { routes } from '../lib/routes';
 
@@ -11,4 +13,5 @@ const t = getCopy(lang);
 <Base lang={lang} title={t.meta.title} description={t.meta.desc} altPath={routes.home.en} onHome>
   <Hero lang={lang} />
   <Timeline lang={lang} />
+  {showWork && <Compare lang={lang} />}
 </Base>
