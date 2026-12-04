@@ -3,6 +3,7 @@
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
+import { createBrotliCompress } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -10,7 +11,12 @@ export const builtPages = existsSync(join(root, 'dist', 'client')) ? join(root, 
 
 export const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.webmanifest': 'application/manifest+json' };
 
-/** Serves files from `base`, with directory index.html, the 404 page and byte ranges (video seeking needs them). */
+const COMPRESS = /^(text\/|application\/(json|xml|manifest)|image\/svg)/;
+
+/**
+ * Serves files from `base`, with directory index.html, the 404 page, byte ranges (video seeking
+ * needs them) and brotli for text, as Vercel does, so speed checks see what visitors get.
+ */
 export function serveFrom(base, req, res) {
   const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
   let p = normalize(join(base, url));
@@ -31,6 +37,10 @@ export function serveFrom(base, req, res) {
     if (start > end || start >= size) return res.writeHead(416, { 'content-range': `bytes */${size}` }).end();
     res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${start}-${end}/${size}`, 'content-length': end - start + 1 });
     return createReadStream(p, { start, end }).pipe(res);
+  }
+  if (COMPRESS.test(type) && /\bbr\b/.test(String(req.headers['accept-encoding'] ?? ''))) {
+    res.writeHead(status, { 'content-type': type, 'content-encoding': 'br', vary: 'accept-encoding' });
+    return createReadStream(p).pipe(createBrotliCompress()).pipe(res);
   }
   res.writeHead(status, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': size });
   createReadStream(p).pipe(res);

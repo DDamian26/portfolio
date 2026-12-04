@@ -43,6 +43,9 @@ html:not(.js) .js-only { display: none }
 .mini { font: 500 14px/1.4 var(--ft); color: var(--dim) }
 .tlink { color: var(--mute); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 5px; transition: color .18s, text-decoration-color .18s }
 .tlink:hover { color: var(--ink); text-decoration-color: var(--ink) }
+/* Not in the reference: an invisible layer makes each text link at least 44px tall to a finger (brief, section 10). The look is unchanged. */
+.tlink { position: relative }
+.tlink::after { content: ""; position: absolute; inset: -11px 0 }
 
 /* section layouts shared by several sections */
 .sec-head { display: grid; grid-template-columns: 7fr 5fr; gap: 20px clamp(24px, 5vw, 72px); align-items: end; margin-bottom: clamp(30px, 4.6vw, 56px) }

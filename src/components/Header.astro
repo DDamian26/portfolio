@@ -26,11 +26,11 @@ const langLink = (l: Lang) => (l === lang ? Astro.url.pathname : altPath);
 ---
 <header class="mast">
   <div class="shell mast-in">
-    <a class="brand" href={home} aria-label={`Damian Kaczor, ${t.role}`}><span class="dk" aria-hidden="true">DK</span><span class="brand-t"><b>Damian Kaczor</b><small>{t.role}</small></span></a>
+    <a class="brand" href={home}><span class="dk" aria-hidden="true">DK</span><span class="brand-t"><b>Damian Kaczor</b><small>{t.role}</small></span></a>
     <nav class="nav" aria-label={t.menu}>{links.map(([id, label]) => <a href={at(id)}>{label}</a>)}</nav>
     <nav class="langs" aria-label="PL / EN">
-      <a href={langLink('pl')} lang="pl" hreflang="pl" aria-label="Polski" aria-current={lang === 'pl' ? 'page' : undefined}>PL</a>
-      <a href={langLink('en')} lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      <a href={langLink('pl')} lang="pl" hreflang="pl" aria-current={lang === 'pl' ? 'page' : undefined}>PL<span class="sr"> Polski</span></a>
+      <a href={langLink('en')} lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN<span class="sr"> English</span></a>
     </nav>
     <Btn acc size="sm" class="mast-cta" href={at('audit')}>{t.cta}</Btn>
     <details class="menu" data-menu>
@@ -49,7 +49,9 @@ const langLink = (l: Lang) => (l === lang ? Astro.url.pathname : altPath);
 <style>
   .mast { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line) }
   .mast-in { display: flex; align-items: center; gap: 24px; height: var(--mast) }
-  .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none }
+  .brand { position: relative; display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none }
+  /* Not in the reference: a 44px tall target for a finger, invisible. */
+  .brand::after { content: ""; position: absolute; inset: -5px 0 }
   .brand-t { display: grid }
   .brand-t b { font: 600 16px/1.2 var(--fd); letter-spacing: -.01em; white-space: nowrap }
   .brand-t small { font-size: 13px; line-height: 1.2; color: var(--mute) }
