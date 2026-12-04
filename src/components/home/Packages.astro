@@ -4,7 +4,9 @@
  * what the next level adds. Prices and reel counts come from src/config/site.ts.
  * Without JavaScript the control bar is hidden and all three packages are shown one under another.
  * With JavaScript the three levels share one grid cell, so the panel keeps the height of the
- * tallest and the page does not jump when the level changes.
+ * tallest and the page does not jump when the level changes. Only where the four weeks sit side by
+ * side (above 820px): on a phone the reserved height left empty space under every week, so there
+ * the panel takes the height of the level on show.
  */
 import { getCopy, type Lang } from '../../content';
 import { site, type PackageKey } from '../../config/site';
@@ -149,6 +151,8 @@ const firstNiche = niches[0]?.[0] ?? 'agency';
     .week h4 { grid-column: 1/-1 }
     .slots :global(.tile) { max-width: 26px }
     .topics { margin-top: 0 }
+    /* No reserved height here: the levels not on show take no space. */
+    :global(.js) .pk-item[data-off] { display: none }
   }
   @media (max-width: 600px) {
     .pk-top,
