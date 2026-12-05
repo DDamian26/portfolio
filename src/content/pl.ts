@@ -8,7 +8,7 @@ export const pl: Copy = {
   "lang": "pl",
   "meta": {
     "title": "Rolki dla biur nieruchomości i firm remontowych w Warszawie | Damian Kaczor",
-    "desc": "Nagrywanie rolek w Warszawie i do {km} km od granic miasta albo zdalnie. Plan, scenariusze, nagrania, montaż, publikacja i raport. Partner: {n:partner|rolka|rolki|rolek} za {price:partner} netto. Bezpłatny audyt, {min} minut."
+    "desc": "Nagrywanie rolek w Warszawie i do {km} km od granic miasta albo zdalnie. Plan, scenariusze, nagrania, montaż, publikacja i raport. Partner: {n:partner|rolka|rolki|rolek} miesięcznie za {price:partner} netto. Bezpłatny audyt, {min} minut."
   },
   "skip": "Przejdź do treści",
   "role": "Content Partner",
@@ -183,7 +183,7 @@ export const pl: Copy = {
         "when": "Koniec miesiąca",
         "you": [
           "Przegląd",
-          "Sprawdzamy wspólny cel."
+          "Sprawdzamy, jak blisko jesteśmy celu."
         ],
         "me": [
           "Raport",
@@ -318,7 +318,7 @@ export const pl: Copy = {
     "h2": [
       "Zaplanuj miesiąc."
     ],
-    "lead": "Wybierz, ile rolek ma wychodzić co tydzień. Jedna kratka to jedna rolka.",
+    "lead": "Wybierz, ile rolek chcesz w miesiącu. Jedna kratka to jedna rolka.",
     "control": "Ile rolek miesięcznie?",
     "badge": "Polecany",
     "niche_label": "Przykładowe tematy dla:",
@@ -333,7 +333,7 @@ export const pl: Copy = {
       ]
     ],
     "week": "Tydzień",
-    "publish": "Publikuję na",
+    "publish": "Kanały",
     "row_labels": [
       "Nagrania",
       "Plan",
@@ -364,7 +364,7 @@ export const pl: Copy = {
         "rows": [
           "Jeden dzień nagrań",
           "Rozmowa co miesiąc, wspólny cel i scenariusze",
-          "Jak w pakiecie Start, plus 1 lub 2 animowane grafiki na rolkę",
+          "Wszystko z pakietu Start i 1 lub 2 animowane grafiki w każdej rolce",
           "Raport co miesiąc"
         ],
         "channels": "Instagram, Facebook"
@@ -377,8 +377,8 @@ export const pl: Copy = {
         "cta": "Zapytaj o pakiet Partner+",
         "rows": [
           "Jeden dzień nagrań",
-          "Jak w pakiecie Partner, plus kwartalny przegląd strategii",
-          "Jak w pakiecie Partner, plus od 2 do 4 rolek z historią i animowanymi grafikami",
+          "Wszystko z pakietu Partner i kwartalny przegląd strategii",
+          "Wszystko z pakietu Partner i od 2 do 4 rolek opowiadających historię, z animowanymi grafikami",
           "Raport, relacje z dnia nagrań i przegląd profilu"
         ],
         "channels": "Instagram, Facebook, TikTok, YouTube Shorts"
@@ -503,7 +503,7 @@ export const pl: Copy = {
         "MSc, King's College London"
       ]
     ],
-    "p2": "Wiem, jaka jest różnica między pustym pokojem na rzucie a pokojem, w którym pracują trzy ekipy. Pomagam Ci ubrać Twoje doświadczenie w słowa i pokazać je tak, żeby zrozumiał je kolejny klient.",
+    "p2": "Wiem, jaka jest różnica między pustym pokojem na rzucie a pokojem, w którym pracują trzy ekipy. Pomagam Ci ubrać doświadczenie w słowa i pokazać je tak, żeby zrozumiał je kolejny klient.",
     "caption": "Damian Kaczor, Warszawa i Londyn",
     "portrait_alt": "Damian Kaczor",
     "portrait_ph": "Miejsce na portret"
@@ -533,7 +533,7 @@ export const pl: Copy = {
       ],
       [
         "Czy gwarantujesz wyświetlenia?",
-        "Nie. Co miesiąc sprawdzamy wspólnie ustalony cel. Liczba wyświetleń, zapytań czy sprzedaży zależy także od czynników poza rolką."
+        "Nie. Co miesiąc sprawdzamy, jak blisko jesteśmy celu, który razem ustaliliśmy. Wyświetlenia, zapytania i sprzedaż zależą też od rzeczy, na które rolka nie ma wpływu."
       ],
       [
         "Jak się rozliczamy?",
@@ -549,15 +549,15 @@ export const pl: Copy = {
       ],
       [
         "A muzyka?",
-        "Dobieram utwory z licencją na publikację na uzgodnionych kanałach. Użycie rolki w płatnej reklamie może wymagać osobnych praw."
+        "Dobieram utwory z licencją na uzgodnione kanały. Użycie rolki w płatnej reklamie może wymagać osobnych praw."
       ],
       [
         "Jestem dalej niż {km} km od Warszawy. Co wtedy?",
         "Możemy ustalić dopłatę za dojazd albo pracować zdalnie: Ty nagrywasz, a ja Cię prowadzę."
       ],
       [
-        "Czy współpraca może być po angielsku?",
-        "Tak. Od pierwszej rozmowy po gotową rolkę pracuję po polsku lub po angielsku, w obu językach na poziomie ojczystym."
+        "Czy możemy pracować po angielsku?",
+        "Tak. Od pierwszej rozmowy po gotową rolkę pracuję po polsku albo po angielsku. Oba to moje języki ojczyste."
       ]
     ]
   },
@@ -567,8 +567,8 @@ export const pl: Copy = {
       "Spójrzmy na",
       "Twój profil."
     ],
-    "lead": "Opisz swoją firmę i jeden cel, który chcesz osiągnąć dzięki rolkom. Po wysłaniu formularza wybierzesz termin rozmowy online. Jeśli zdecydujemy się na współpracę, otrzymasz pisemną ofertę.",
-    "lead_nobooking": "Opisz swoją firmę i jeden cel, który chcesz osiągnąć dzięki rolkom. Po wysłaniu formularza odezwę się i ustalimy termin rozmowy online. Jeśli zdecydujemy się na współpracę, otrzymasz pisemną ofertę.",
+    "lead": "Opisz firmę i jeden cel, który chcesz osiągnąć dzięki rolkom. Po wysłaniu formularza wybierzesz termin rozmowy online. Jeśli zdecydujemy się na współpracę, dostaniesz pisemną ofertę.",
+    "lead_nobooking": "Opisz firmę i jeden cel, który chcesz osiągnąć dzięki rolkom. Po wysłaniu formularza odezwę się i ustalimy termin rozmowy online. Jeśli zdecydujemy się na współpracę, dostaniesz pisemną ofertę.",
     "steps": [
       [
         "Twój profil",
