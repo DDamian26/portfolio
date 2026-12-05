@@ -43,7 +43,7 @@ export const en: Copy = {
       "One shoot day.",
       "Reels every week."
     ],
-    "promise": "I plan the month, write the scripts, film and edit. Then I publish the reels, and at the end of the month we look at what your clients came to you about.",
+    "promise": "I plan the month, write the scripts, film and edit. Then I publish the reels, and at the end of the month we look at what your clients got in touch about.",
     "cta": "Book a free audit",
     "link": "See packages",
     "price": [
@@ -117,7 +117,7 @@ export const en: Copy = {
         ],
         "me": [
           "I study your profile",
-          "And work out who the reels should reach."
+          "I work out who the reels should reach."
         ],
         "get": [
           "Direction",
@@ -159,7 +159,7 @@ export const en: Copy = {
         ],
         "me": [
           "Shoot day",
-          "I bring the kit and the lights, and direct."
+          "I bring the kit and lights and run the shoot."
         ],
         "get": null
       },
@@ -183,7 +183,7 @@ export const en: Copy = {
         "when": "End of the month",
         "you": [
           "Review",
-          "We check the goal we agreed."
+          "We see how close we are to the goal."
         ],
         "me": [
           "Report",
@@ -318,7 +318,7 @@ export const en: Copy = {
     "h2": [
       "Plan your month."
     ],
-    "lead": "Choose how many reels go out each week. One tile is one reel.",
+    "lead": "Choose how many reels you want a month. One tile is one reel.",
     "control": "How many reels a month?",
     "badge": "Recommended",
     "niche_label": "Example topics for:",
@@ -379,7 +379,7 @@ export const en: Copy = {
           "One shoot day",
           "Everything in Partner, plus a quarterly strategy review",
           "Everything in Partner, plus 2 to 4 story-led reels with animated graphics",
-          "A report, stories from the shoot day and a profile review"
+          "A report, Instagram Stories from the shoot day and a profile review"
         ],
         "channels": "Instagram, Facebook, TikTok, YouTube Shorts"
       }
@@ -414,7 +414,7 @@ export const en: Copy = {
         "What to have ready for a first quote"
       ]
     },
-    "terms": "We settle monthly, with no long-term contract. Travel up to {km} km beyond Warsaw's city limits is included.",
+    "terms": "You pay monthly, with no long-term contract. Travel up to {km} km beyond Warsaw's city limits is included.",
     "addons_h": "Add-ons",
     "addons": [
       [
@@ -423,19 +423,19 @@ export const en: Copy = {
       ],
       [
         "An extra reel from the same shoot day",
-        "Custom quote"
+        "Priced individually"
       ],
       [
         "An extra agent, four reels in the same session",
-        "Custom quote"
+        "Priced individually"
       ],
       [
         "A gimbal walk-through of a property, 60 to 90 seconds",
-        "Custom quote"
+        "Priced individually"
       ],
       [
         "An extra shoot day for more than {n:plus} reels",
-        "Custom quote"
+        "Priced individually"
       ],
       [
         "Travel more than {km} km beyond Warsaw's city limits",
@@ -443,7 +443,7 @@ export const en: Copy = {
       ]
     ],
     "price_note": "net / month",
-    "quote": "Custom quote",
+    "quote": "Priced individually",
     "quote_note": "agreed before we film"
   },
   "where": {
@@ -503,7 +503,7 @@ export const en: Copy = {
         "MSc, King's College London"
       ]
     ],
-    "p2": "I know the difference between an empty room on a floor plan and a room with three crews working in it. I help you put your experience into words and show it so that your next client understands it.",
+    "p2": "I know the difference between an empty room on a floor plan and a room with three crews working in it. I help you put your experience into words and show it in a way your next client will understand.",
     "caption": "Damian Kaczor, Warsaw and London",
     "portrait_alt": "Damian Kaczor",
     "portrait_ph": "Space for a portrait"
@@ -533,10 +533,10 @@ export const en: Copy = {
       ],
       [
         "Do you guarantee views?",
-        "No. Each month we check the one goal we agreed together. Views, enquiries and sales also depend on things outside the reel."
+        "No. Each month we check how close we are to the one goal we agreed. Views, enquiries and sales also depend on things outside the reel."
       ],
       [
-        "How do we settle up?",
+        "How does payment work?",
         "Monthly, with no long-term contract. The notice period, the payment schedule and the invoice details are in the written offer you get before signing."
       ],
       [
@@ -567,8 +567,8 @@ export const en: Copy = {
       "Let's look at",
       "your profile."
     ],
-    "lead": "Tell me about your firm and the one goal you want reels to reach. After you send the form you pick a time for an online call. If we decide to work together, you get a written offer.",
-    "lead_nobooking": "Tell me about your firm and the one goal you want reels to reach. After you send the form I will get in touch to set up an online call. If we decide to work together, you get a written offer.",
+    "lead": "Tell me about your firm and the one goal you want reels to help you reach. After you send the form, you pick a time for an online call. If we decide to work together, you get a written offer.",
+    "lead_nobooking": "Tell me about your firm and the one goal you want reels to help you reach. After you send the form, I'll get in touch to set up an online call. If we decide to work together, you get a written offer.",
     "steps": [
       [
         "Your profile",
