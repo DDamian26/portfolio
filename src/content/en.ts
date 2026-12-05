@@ -467,7 +467,7 @@ export const en: Copy = {
         "remote",
         "Remote",
         "You film, I guide you",
-        "You get a filming guide, a 15-minute setup call and notes on your first take. Footage reaches me through a shared folder. Planning, editing, publishing and the report stay with me. This is how I work with real estate, renovation and construction firms in the UK, USA, Canada, Australia and New Zealand."
+        "You get a filming guide, a 15-minute setup call and notes on your first take. Footage reaches me through a shared folder. Planning, editing, publishing and the report stay with me. The same set-up works for real estate, renovation and construction firms in the UK, the US, Canada, Australia and New Zealand."
       ]
     ],
     "map": {
