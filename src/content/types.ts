@@ -33,7 +33,8 @@ export type PackageCopy = {
   readonly rhythm: string;
   readonly total: string;
   readonly cta: string;
-  readonly rows: readonly [string, string, string, string];
+  /** One fact per label in `row_labels`, in the same order. */
+  readonly rows: readonly [string, string, string, string, string];
   readonly channels: string;
 };
 
@@ -111,7 +112,7 @@ export type Copy = {
     readonly niches: readonly (readonly ['agency' | 'renovation', string])[];
     readonly week: string;
     readonly publish: string;
-    readonly row_labels: readonly [string, string, string, string];
+    readonly row_labels: readonly [string, string, string, string, string];
     /** Shown under a published price, e.g. "netto / miesiąc". */
     readonly price_note: string;
     /** Shown in place of a price that is not published (null in site.ts). */
@@ -132,6 +133,14 @@ export type Copy = {
       readonly far: string;
       readonly remote: string;
       readonly alt: string;
+      /** The label of the list of towns, which also says that the map can be pointed at. */
+      readonly pick: string;
+      readonly choose: string;
+      /** The note at the marker: the answer, then where it is. */
+      readonly included: string;
+      readonly extra: string;
+      readonly inside: string;
+      readonly away: string;
     };
   };
   readonly about: {

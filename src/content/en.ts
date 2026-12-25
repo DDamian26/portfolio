@@ -1,6 +1,6 @@
 // English copy. Generated once from design-reference/content/en.json, now the source: edit here.
 // Facts in braces come from src/config/site.ts: {km}, {min}, {ig}, {domain}, {reply}, {booking},
-// {price:<key>}, {n:<package>} and {per:<package>}. A count with word forms, such as
+// {price:<key>}, {n:<package>}, {per:<package>} and {carousels:<package>}. A count with word forms, such as
 // {n:partner|reel|reels}, picks the right form for the number.
 import type { Copy } from './types';
 
@@ -216,7 +216,7 @@ export const en: Copy = {
     "scrub": "Stage of the month",
     "hint": "Move the marker to see each stage.",
     "step_of": "Stage {n} of {m}",
-    "note": "Partner: {n:partner|reel|reels} a month, {per:partner} a week. On Start, filming takes up to 3 hours."
+    "note": "Partner: {n:partner|reel|reels} a month, {per:partner} a week, plus {carousels:partner|carousel|carousels}. On Start, filming takes up to 3 hours."
   },
   "work": {
     "h2": [
@@ -264,7 +264,7 @@ export const en: Copy = {
         ]
       },
       {
-        "sentence": "A second space for a reel, ideally from real estate.",
+        "sentence": "A reel from real estate will go here.",
         "raw_len": 52,
         "edit_len": 34,
         "moments": [
@@ -286,7 +286,7 @@ export const en: Copy = {
         ]
       },
       {
-        "sentence": "A third space for a reel, ideally from a renovation.",
+        "sentence": "A reel from a renovation will go here.",
         "raw_len": 38,
         "edit_len": 27,
         "moments": [
@@ -338,6 +338,7 @@ export const en: Copy = {
       "Filming",
       "Planning",
       "Editing",
+      "Carousels",
       "Report"
     ],
     "items": [
@@ -351,6 +352,7 @@ export const en: Copy = {
           "A short session, up to 3 hours",
           "Opening lines and short scripts",
           "Captions, sound effects, music and colour",
+          "As an add-on, {price:carousel} net per carousel",
           "Agreed in the offer"
         ],
         "channels": "Instagram"
@@ -359,12 +361,13 @@ export const en: Copy = {
         "key": "partner",
         "name": "Partner",
         "rhythm": "{per:partner|reel|reels} a week",
-        "total": "{n:partner|reel|reels} a month",
+        "total": "{n:partner|reel|reels} and {carousels:partner|carousel|carousels} a month",
         "cta": "Ask about Partner",
         "rows": [
           "One shoot day",
           "A monthly conversation, one shared goal and scripts",
           "Everything in Start, plus 1 or 2 animated graphics per reel",
+          "{carousels:partner} a month, included",
           "A report every month"
         ],
         "channels": "Instagram, Facebook"
@@ -373,12 +376,13 @@ export const en: Copy = {
         "key": "plus",
         "name": "Partner+",
         "rhythm": "{per:plus|reel|reels} a week",
-        "total": "{n:plus|reel|reels} a month",
+        "total": "{n:plus|reel|reels} and {carousels:plus|carousel|carousels} a month",
         "cta": "Ask about Partner+",
         "rows": [
           "One shoot day",
           "Everything in Partner, plus a quarterly strategy review",
           "Everything in Partner, plus 2 to 4 story-led reels with animated graphics",
+          "{carousels:plus} a month, included",
           "A report, Instagram Stories from the shoot day and a profile review"
         ],
         "channels": "Instagram, Facebook, TikTok, YouTube Shorts"
@@ -420,6 +424,10 @@ export const en: Copy = {
       [
         "Editing a reel from your own footage",
         "{price:editOwnFootage} net per reel"
+      ],
+      [
+        "A carousel, one post with several slides",
+        "{price:carousel} net per carousel"
       ],
       [
         "An extra reel from the same shoot day",
@@ -475,7 +483,13 @@ export const en: Copy = {
       "ring": "{km} km beyond the city limits, travel included",
       "far": "further: a per-kilometre rate",
       "remote": "remote: from anywhere",
-      "alt": "Diagram: Warsaw in the middle, a ring {km} km beyond the city limits with travel included, a per-kilometre rate beyond it, and remote work everywhere else."
+      "alt": "Map: Warsaw in the middle, around it the area up to {km} km beyond the city limits with travel included, a per-kilometre rate beyond that, and remote work everywhere else.",
+      "pick": "Point to a place on the map or choose a town.",
+      "choose": "Choose a town",
+      "included": "Travel included",
+      "extra": "Travel costs extra",
+      "inside": "Within the city limits",
+      "away": "About {n} km beyond the city limits"
     }
   },
   "about": {

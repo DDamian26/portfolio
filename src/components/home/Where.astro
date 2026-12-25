@@ -1,12 +1,18 @@
 ---
 /**
- * 6.5 Where we film: three rows on the left, a diagram (not a map) on the right.
- * Hovering or tapping a row lights its zone. The rows are not controls and take no tab stop:
- * the diagram only illustrates what the text already says. "Na miejscu" is lit on load.
- * The radius comes from src/config/site.ts.
+ * 6.5 Where we film: three rows on the left, a map drawn to scale on the right.
+ * Point at the map, tap it or pick a town, and a note says whether travel is included or charged
+ * extra. Changed on 25 December 2026 at Damian's request: the reference has a still diagram here.
+ * The drawing is our own (src/lib/area.ts), with nothing loaded from a map service. The zone comes
+ * from `radiusKm` in src/config/site.ts. The rows still light their zone and take no tab stop: the
+ * list of towns is the way to the same answer without a pointer. "Na miejscu" is lit on load.
  */
 import { getCopy, type Lang } from '../../content';
+import { site } from '../../config/site';
+import { travelMap } from '../../lib/area';
 import Head from '../parts/Head.astro';
+import Icon from '../parts/Icon.astro';
+import Mark from '../parts/Mark.astro';
 
 interface Props {
   lang: Lang;
@@ -15,21 +21,16 @@ const { lang } = Astro.props;
 const t = getCopy(lang);
 const w = t.where;
 const m = w.map;
+const a = travelMap(site.radiusKm);
+const [cx, cy] = a.centre;
 
-/** Schematic positions, by compass direction. The label sits above, right or left of its dot. */
-const TOWNS: readonly (readonly [name: string, x: number, y: number, side: 'top' | 'right' | 'left'])[] = [
-  ['Legionowo', 213.0, 120.2, 'top'],
-  ['Marki', 271.4, 143.7, 'right'],
-  ['Wołomin', 289.3, 180.0, 'right'],
-  ['Otwock', 293.6, 301.7, 'right'],
-  ['Piaseczno', 181.0, 307.7, 'left'],
-  ['Pruszków', 143.3, 254.2, 'left'],
-  ['Łomianki', 167.1, 152.2, 'left'],
-];
-const label = (x: number, y: number, side: 'top' | 'right' | 'left') =>
-  side === 'top'
-    ? { x: x.toFixed(1), y: (y - 9).toFixed(1), anchor: 'middle' }
-    : { x: (side === 'right' ? x + 8 : x - 8).toFixed(1), y: (y + 5).toFixed(1), anchor: side === 'right' ? 'start' : 'end' };
+/** The label stands above, below, right or left of its dot. The distances grow with the type. */
+const PLACE = {
+  top: { dy: '-.8em', 'text-anchor': 'middle' },
+  bottom: { dy: '1.55em', 'text-anchor': 'middle' },
+  right: { dx: '.85em', dy: '.35em' },
+  left: { dx: '-.85em', dy: '.35em', 'text-anchor': 'end' },
+} as const;
 ---
 <section class="sec" id="where">
   <div class="shell where" data-where>
@@ -41,25 +42,49 @@ const label = (x: number, y: number, side: 'top' | 'right' | 'left') =>
         ))}
       </div>
     </div>
-    <figure class="map" data-active="site">
-      <svg viewBox="0 0 440 440" role="img" aria-label={m.alt}>
-        <defs>
-          <path id="arc-ring" d="M 48 220 A 172 172 0 0 1 392 220" />
-          <path id="arc-far" d="M 30 220 A 190 190 0 0 0 410 220" />
-        </defs>
-        <circle class="m-remote" cx="220" cy="220" r="214" />
-        <circle class="m-far" cx="220" cy="220" r="190" />
-        <circle class="m-ring" cx="220" cy="220" r="165" />
-        <circle class="m-city" cx="220" cy="220" r="56" />
-        <text class="m-city-t" x="220" y="225" text-anchor="middle">{m.city}</text>
-        <text class="m-ring-t" dy="-3"><textPath href="#arc-ring" startOffset="50%" text-anchor="middle">{m.ring}</textPath></text>
-        <text class="m-far-t" dy="16"><textPath href="#arc-far" startOffset="50%" text-anchor="middle">{m.far}</textPath></text>
-        {TOWNS.map(([name, x, y, side]) => {
-          const l = label(x, y, side);
-          return <g class="m-town"><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.5" /><text x={l.x} y={l.y} text-anchor={l.anchor}>{name}</text></g>;
-        })}
-      </svg>
+    <figure class="map" data-active="site" data-unit={a.unit} data-km={site.radiusKm} data-included={m.included} data-extra={m.extra} data-inside={m.inside} data-away={m.away}>
+      <div class="m-box" data-box>
+        <svg viewBox={`0 0 ${a.size} ${a.size}`} role="img" aria-label={m.alt}>
+          <defs>
+            <path id="m-over" d={a.over} />
+            <path id="m-under" d={a.under} />
+          </defs>
+          <path class="m-ring" d={a.zone} />
+          <path class="m-city" d={a.city} />
+          <path class="m-river thin" d={a.streams} />
+          <path class="m-river" d={a.river} />
+          <text class="m-ring-t" dy="-.2em"><textPath href="#m-over" startOffset="50%" text-anchor="middle">{m.ring}</textPath></text>
+          <text class="m-far-t" dy=".8em"><textPath href="#m-under" startOffset="50%" text-anchor="middle">{m.far}</textPath></text>
+          <text class="m-city-t" x={cx} y={cy} text-anchor="middle">{m.city}</text>
+          {a.places.map(({ name, x, y, label }) => (
+            <g class:list={['m-town', { plain: !label, wide: !label || label.wide, tight: label?.tight }]} data-place>
+              <path d={`M${x} ${y}h.1`} />
+              {label && <text class:list={{ wide: label.narrow }} x={x} y={y} {...PLACE[label.side]}>{label.text ?? name}</text>}
+              {label?.narrow && <text class="narrow" x={x} y={y} {...PLACE[label.narrow]}>{label.text ?? name}</text>}
+            </g>
+          ))}
+          <line class="m-line" data-line />
+        </svg>
+        <span class="m-dot"></span>
+        <div class="tip" aria-hidden="true">
+          <p class="tip-n" data-tip></p>
+          <p class="tip-v"><Mark role="acc" /><span data-tip></span></p>
+          <p class="tip-a" data-tip></p>
+        </div>
+      </div>
       <figcaption>{m.remote}</figcaption>
+      <div class="ask js-only">
+        <label for="where-town">{m.pick}</label>
+        <span class="sel">
+          <select id="where-town" data-town>
+            <option value="">{m.choose}</option>
+            <option value={m.city} data-x={cx} data-y={cy}>{m.city}</option>
+            {a.places.map(({ name, x, y }) => <option value={name} data-x={x} data-y={y}>{name}</option>)}
+          </select>
+          <Icon name="chevron" />
+        </span>
+        <output class="sr" for="where-town" data-said></output>
+      </div>
     </figure>
   </div>
 </section>
@@ -72,56 +97,87 @@ const label = (x: number, y: number, side: 'top' | 'right' | 'left') =>
   .zone h3 { font: 600 20px/1.2 var(--fd); letter-spacing: -.015em; transition: color .2s }
   .zone p:not(.zone-k) { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--mute) }
   .zone.on h3 { color: var(--acc) }
-  .map { margin: 0; width: 100%; max-width: 480px; justify-self: center }
-  .map svg { width: 100%; height: auto; overflow: visible }
-  .map figcaption { margin-top: 6px; text-align: center; font-size: 14px; color: var(--dim); transition: color .2s }
-  .m-remote { fill: none; stroke: var(--line2); stroke-width: 1; stroke-dasharray: 1 7; stroke-linecap: round; transition: stroke .25s }
-  .m-far { fill: none; stroke: var(--line2); stroke-width: 1; stroke-dasharray: 5 6; transition: stroke .25s }
-  .m-ring { fill: color-mix(in srgb, var(--deep) 30%, transparent); stroke: var(--line2); stroke-width: 1.5; transition: stroke .25s, fill .25s }
-  .m-city { fill: var(--deep); stroke: color-mix(in srgb, var(--ink) 16%, transparent) }
-  .m-city-t { font: 600 16px var(--fd); fill: var(--ink) }
+  /* Travel is the part the client pays for: sand, here and on the map. */
+  .zone.on[data-zone=travel] h3 { color: var(--sand) }
+
+  .map { margin: 0; width: 100%; max-width: 508px; justify-self: center }
+  .m-box { position: relative; container-type: inline-size; cursor: crosshair; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+  /* The ground beyond the zone: a dot every few kilometres, fading out towards the edge. */
+  .m-box::before {
+    --dot: var(--line2);
+    content: ""; position: absolute; inset: 0; background: radial-gradient(circle, var(--dot) 1px, transparent 1.6px) 0 0 / calc(100% / 23) calc(100% / 23);
+    -webkit-mask-image: radial-gradient(closest-side, var(--bg) 78%, transparent); mask-image: radial-gradient(closest-side, var(--bg) 78%, transparent)
+  }
+  .map[data-active=travel] .m-box::before { --dot: color-mix(in srgb, var(--sand) 46%, transparent) }
+  /* One size of type for every word on the map. The drawing is 1000 units wide, so this comes to 13 to 14px on screen at every width. */
+  .m-box > svg { --t: max(80.6px - 12.07cqw, 58.7px - 6.33cqw); position: relative; width: 100%; height: auto; overflow: visible }
+  .m-ring { fill: color-mix(in srgb, var(--deep) 26%, var(--bg)); stroke: var(--line2); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke .25s, fill .25s }
+  .m-city { fill: var(--deep); stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-linejoin: round; vector-effect: non-scaling-stroke }
+  .m-river { fill: none; stroke: color-mix(in srgb, var(--ink) 15%, transparent); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke }
+  .m-river.thin { stroke-width: 1.5 }
+  .m-city-t { font: 600 calc(1.2 * var(--t)) var(--fd); fill: var(--ink) }
   .m-ring-t,
-  .m-far-t { font: 500 13.5px var(--ft); fill: var(--dim); transition: fill .25s }
-  .m-town circle { fill: var(--mute) }
-  .m-town text { font: 500 13.5px var(--ft); fill: var(--mute) }
-  .map[data-active=site] .m-ring { stroke: var(--acc); fill: color-mix(in srgb, var(--deep) 55%, transparent); filter: drop-shadow(0 0 14px color-mix(in srgb, var(--acc) 30%, transparent)) }
+  .m-far-t { font: 500 var(--t) var(--ft); fill: var(--dim); transition: fill .25s }
+  .m-town path { stroke: var(--mute); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke }
+  .m-town.plain path { stroke: color-mix(in srgb, var(--mute) 46%, transparent); stroke-width: 4 }
+  .m-town text { font: 500 var(--t) var(--ft); fill: var(--mute) }
+  .m-town:global(.on) path { stroke: var(--ink); stroke-width: 6 }
+  .m-town:global(.on) text { fill: var(--ink) }
+  .map[data-active=site] .m-ring { stroke: var(--acc); fill: color-mix(in srgb, var(--deep) 55%, var(--bg)); filter: drop-shadow(0 0 30px color-mix(in srgb, var(--acc) 30%, transparent)) }
   .map[data-active=site] .m-ring-t { fill: var(--acc) }
-  .map[data-active=travel] .m-far { stroke: var(--acc) }
-  .map[data-active=travel] .m-far-t { fill: var(--acc) }
-  .map[data-active=remote] .m-remote { stroke: var(--acc) }
+  .map[data-active=travel] .m-far-t { fill: var(--sand) }
+  .map figcaption { margin-top: 6px; text-align: center; font-size: 14px; color: var(--dim); transition: color .2s }
   .map[data-active=remote] figcaption { color: var(--acc) }
 
-  /* The diagram's words are SVG text, so they shrink with the diagram. Where the reference sizes
-     would land under 13px on screen, the size steps up so every label stays at 13px or more (6.5).
-     The diagram is 440 units wide: on screen, size x width / 440. */
-  @media (min-width: 961px) and (max-width: 1000px) {
-    /* Two columns, the diagram about 413 to 430px wide. */
-    .m-town text,
-    .m-ring-t,
-    .m-far-t { font-size: 14px }
+  /* The marker, its line to the city limits and the note. They follow the pointer, so nothing here eases. */
+  .m-box { --pin: var(--acc) }
+  .m-box:global(.extra) { --pin: var(--sand) }
+  .m-line,
+  .m-dot,
+  .tip { visibility: hidden; pointer-events: none }
+  .m-box:global(.live) :is(.m-line, .m-dot, .tip) { visibility: visible }
+  .m-line { stroke: var(--pin); stroke-width: 1.5; vector-effect: non-scaling-stroke }
+  .m-dot { position: absolute; left: var(--x); top: var(--y); width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--pin); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--pin) }
+  /* The note slides along as the marker nears an edge, so it never leaves the map. */
+  .tip {
+    position: absolute; left: var(--x); top: var(--y); transform: translate(calc(var(--x) * -1), calc(-100% - 18px)); width: max-content;
+    padding: 11px 15px 12px; border: 1px solid var(--line2); border-radius: var(--r-clip); background: var(--card2); font-size: 14px; line-height: 1.4; color: var(--mute); font-variant-numeric: tabular-nums
+  }
+  .m-box:global(.low) .tip { transform: translate(calc(var(--x) * -1), 18px) }
+  .tip-v { font: 600 16px/1.4 var(--fd); color: var(--ink) }
+  .m-box:global(.extra) .tip :global(.mk) { background: var(--sand) }
+  @media (pointer: coarse) {
+    /* Clear of the finger. */
+    .tip { transform: translate(calc(var(--x) * -1), calc(-100% - 34px)) }
+    .m-box:global(.low) .tip { transform: translate(calc(var(--x) * -1), 34px) }
+  }
+
+  .ask { display: grid; justify-items: center; gap: 10px; margin-top: 22px }
+  .ask label { font: 500 14px/1.4 var(--ft); color: var(--mute); text-align: center; text-wrap: balance }
+  .sel { position: relative; display: block; width: 100%; max-width: 300px }
+  .sel :global(svg) { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--mute); pointer-events: none }
+  .sel select { width: 100%; height: 50px; padding: 0 40px 0 14px; border-radius: var(--r-btn); border: 1px solid var(--line2); background: var(--card2); color: var(--ink); font: 400 16px/1 var(--ft); appearance: none; -webkit-appearance: none; transition: border-color .18s, background .18s }
+  .sel select:hover { border-color: rgba(255, 255, 255, .22) }
+  .sel select:focus-visible { outline: 0; border-color: var(--acc); box-shadow: 0 0 0 3px var(--soft) }
+
+  .narrow { display: none }
+  @container (max-width: 430px) {
+    .wide { display: none }
+    .narrow { display: inline }
+  }
+  @container (max-width: 310px) {
+    .tight { display: none }
   }
   @media (max-width: 960px) {
     .where { grid-template-columns: minmax(0, 1fr) }
-    .map { max-width: 440px; justify-self: center; width: 100% }
   }
   @media (max-width: 600px) {
     .zone { grid-template-columns: 1fr; gap: 4px }
-    .map { max-width: none }
-    .m-town text,
-    .m-ring-t,
-    .m-far-t { font-size: 16.5px }
-    .m-city-t { font-size: 19px }
-  }
-  @media (max-width: 386px) {
-    /* Down to 320px the diagram is 288px wide. */
-    .m-town text,
-    .m-ring-t,
-    .m-far-t { font-size: 20px }
-    .m-city-t { font-size: 21px }
+    .sel { max-width: none }
   }
 </style>
 
 <script>
-  import { initRadius } from '../../scripts/radius';
-  initRadius();
+  import { initMap } from '../../scripts/map';
+  initMap();
 </script>

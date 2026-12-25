@@ -1,6 +1,6 @@
 // Polish copy. Generated once from design-reference/content/pl.json, now the source: edit here.
 // Facts in braces come from src/config/site.ts: {km}, {min}, {ig}, {domain}, {reply}, {booking},
-// {price:<key>}, {n:<package>} and {per:<package>}. A count with word forms, such as
+// {price:<key>}, {n:<package>}, {per:<package>} and {carousels:<package>}. A count with word forms, such as
 // {n:partner|rolka|rolki|rolek}, picks the right form for the number.
 import type { Copy } from './types';
 
@@ -216,7 +216,7 @@ export const pl: Copy = {
     "scrub": "Etap miesiąca",
     "hint": "Przesuń znacznik, żeby zobaczyć każdy etap.",
     "step_of": "Etap {n} z {m}",
-    "note": "Partner: {n:partner|rolka|rolki|rolek} w miesiącu, {per:partner} tygodniowo. W pakiecie Start nagrania trwają do 3 godzin."
+    "note": "Partner: {n:partner|rolka|rolki|rolek} w miesiącu, {per:partner} tygodniowo, do tego {carousels:partner|karuzela|karuzele|karuzel}. W pakiecie Start nagrania trwają do 3 godzin."
   },
   "work": {
     "h2": [
@@ -264,7 +264,7 @@ export const pl: Copy = {
         ]
       },
       {
-        "sentence": "Drugie miejsce na rolkę: najlepiej z branży nieruchomości.",
+        "sentence": "Tutaj pojawi się rolka z branży nieruchomości.",
         "raw_len": 52,
         "edit_len": 34,
         "moments": [
@@ -286,7 +286,7 @@ export const pl: Copy = {
         ]
       },
       {
-        "sentence": "Trzecie miejsce na rolkę: najlepiej z remontu.",
+        "sentence": "Tutaj pojawi się rolka z remontu.",
         "raw_len": 38,
         "edit_len": 27,
         "moments": [
@@ -338,6 +338,7 @@ export const pl: Copy = {
       "Nagrania",
       "Plan",
       "Montaż",
+      "Karuzele",
       "Raport"
     ],
     "items": [
@@ -351,6 +352,7 @@ export const pl: Copy = {
           "Krótka sesja, do 3 godzin",
           "Pierwsze zdania i krótkie scenariusze",
           "Napisy, efekty dźwiękowe, muzyka i kolor",
+          "Jako dodatek, {price:carousel} netto za karuzelę",
           "Ustalamy w ofercie"
         ],
         "channels": "Instagram"
@@ -359,12 +361,13 @@ export const pl: Copy = {
         "key": "partner",
         "name": "Partner",
         "rhythm": "{per:partner|rolka|rolki|rolek} tygodniowo",
-        "total": "{n:partner|rolka|rolki|rolek} w miesiącu",
+        "total": "{n:partner|rolka|rolki|rolek} i {carousels:partner|karuzela|karuzele|karuzel} w miesiącu",
         "cta": "Zapytaj o pakiet Partner",
         "rows": [
           "Jeden dzień nagrań",
           "Rozmowa co miesiąc, wspólny cel i scenariusze",
           "Wszystko z pakietu Start i 1 lub 2 animowane grafiki w każdej rolce",
+          "{carousels:partner} w miesiącu, w cenie",
           "Raport co miesiąc"
         ],
         "channels": "Instagram, Facebook"
@@ -373,12 +376,13 @@ export const pl: Copy = {
         "key": "plus",
         "name": "Partner+",
         "rhythm": "{per:plus|rolka|rolki|rolek} tygodniowo",
-        "total": "{n:plus|rolka|rolki|rolek} w miesiącu",
+        "total": "{n:plus|rolka|rolki|rolek} i {carousels:plus|karuzela|karuzele|karuzel} w miesiącu",
         "cta": "Zapytaj o pakiet Partner+",
         "rows": [
           "Jeden dzień nagrań",
           "Wszystko z pakietu Partner i kwartalny przegląd strategii",
           "Wszystko z pakietu Partner i od 2 do 4 rolek opowiadających historię, z animowanymi grafikami",
+          "{carousels:plus} w miesiącu, w cenie",
           "Raport, relacje z dnia nagrań i przegląd profilu"
         ],
         "channels": "Instagram, Facebook, TikTok, YouTube Shorts"
@@ -420,6 +424,10 @@ export const pl: Copy = {
       [
         "Montaż rolki z Twoich nagrań",
         "{price:editOwnFootage} netto za rolkę"
+      ],
+      [
+        "Karuzela, czyli kilka slajdów w jednym poście",
+        "{price:carousel} netto za karuzelę"
       ],
       [
         "Dodatkowa rolka z tego samego dnia nagrań",
@@ -475,7 +483,13 @@ export const pl: Copy = {
       "ring": "{km} km od granic miasta, dojazd w cenie",
       "far": "dalej: stawka za kilometr",
       "remote": "zdalnie: z dowolnego miejsca",
-      "alt": "Schemat: Warszawa w środku, pierścień {km} km od granic miasta z dojazdem w cenie, dalej stawka za kilometr, poza tym współpraca zdalna."
+      "alt": "Mapa: Warszawa w środku, wokół niej obszar do {km} km od granic miasta z dojazdem w cenie, dalej stawka za kilometr, poza tym współpraca zdalna.",
+      "pick": "Wskaż miejsce na mapie albo wybierz miejscowość.",
+      "choose": "Wybierz miejscowość",
+      "included": "Dojazd w cenie",
+      "extra": "Dopłata za dojazd",
+      "inside": "W granicach Warszawy",
+      "away": "Ok. {n} km od granic miasta"
     }
   },
   "about": {
