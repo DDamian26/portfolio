@@ -7,6 +7,15 @@ Astro, static pages plus one server route, on Vercel. Polish at `/`, English at 
 reference pages, the content files) is the source of truth for how the site looks and reads. It is
 never part of the build.
 
+Damian changed four things on 25 December 2026, so the site differs from the reference there on
+purpose. Do not port them back:
+
+- The playhead of the month follows the pointer one to one, as in editing software.
+- "Gdzie nagrywamy?" has a map to scale that says whether travel is included, not a still diagram.
+- Partner costs 4 000 zł net. It includes 2 carousels a month, Partner+ includes 4, and one more
+  costs 100 zł net.
+- Production shows the before and after section and the feedback slot with their marked stand-ins.
+
 ## Hard rules
 
 - Never push to `claude/video-editor-portfolio-0btgix` (production), never deploy, never change
@@ -37,6 +46,8 @@ never part of the build.
 
 - **Facts** (prices, counts, radius, handle, email, booking link, reply time, company details, flags):
   `src/config/site.ts`. The copy refers to them in braces, such as `{price:partner}` or `{km}`.
+- **Map**: `src/lib/area.ts` has the city limits, the rivers and the places. The zone is worked out
+  from `radiusKm`, so that one number redraws the map and changes every answer on it.
 - **Copy**: `src/content/pl.ts` and `src/content/en.ts`, typed by `src/content/types.ts`. Edit there.
   `getCopy(lang)` fills the facts and applies Polish typography. The privacy policy is
   `src/content/privacy.ts`.
@@ -92,5 +103,5 @@ never part of the build.
 ## Add a client quote
 
 Add `{ quote: { pl, en }, name, firm, cleared }` to `src/content/voices.ts`. Write only real words,
-with permission (`cleared: true`). One to three quotes fill the section; with none it is left out
-of production.
+with permission (`cleared: true`). One to three quotes fill the section; with none it shows the
+marked stand-in slot, or is left out of production if `flags.showStandIns` is off.
