@@ -264,7 +264,7 @@ export const en: Copy = {
         ]
       },
       {
-        "sentence": "A second space for a reel, ideally from real estate.",
+        "sentence": "A reel from real estate will go here.",
         "raw_len": 52,
         "edit_len": 34,
         "moments": [
@@ -286,7 +286,7 @@ export const en: Copy = {
         ]
       },
       {
-        "sentence": "A third space for a reel, ideally from a renovation.",
+        "sentence": "A reel from a renovation will go here.",
         "raw_len": 38,
         "edit_len": 27,
         "moments": [

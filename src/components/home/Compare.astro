@@ -1,8 +1,8 @@
 ---
 /**
  * 6.3 Before and after: hold to compare.
- * With no samples this shows the three stand-in slates from the content files (dev and preview
- * builds only, see src/lib/sections.ts). Given samples (the cleared ones from
+ * With no samples this shows the three stand-in slates from the content files (src/lib/sections.ts
+ * decides where; search engines are told not to quote them). Given samples (the cleared ones from
  * src/content/samples.ts by default, or the styleguide's fixture) it shows real video: the edit and
  * the raw footage stacked in the screen, nothing loaded but the posters until the visitor presses
  * play (src/scripts/compare.ts).
@@ -47,7 +47,7 @@ const count = real ? reels.length : slates.length;
 const total = two(count);
 const tracks = { pl: 'Polski', en: 'English' } as const;
 ---
-<section class="sec" id={id}>
+<section class="sec" id={id} data-nosnippet={real ? undefined : ''}>
   <div class="shell">
     <div class="sec-head"><Head text={w.h2} /><p class="lead">{w.lead}</p></div>
     <div

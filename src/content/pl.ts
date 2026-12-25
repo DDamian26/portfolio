@@ -264,7 +264,7 @@ export const pl: Copy = {
         ]
       },
       {
-        "sentence": "Drugie miejsce na rolkę: najlepiej z branży nieruchomości.",
+        "sentence": "Tutaj pojawi się rolka z branży nieruchomości.",
         "raw_len": 52,
         "edit_len": 34,
         "moments": [
@@ -286,7 +286,7 @@ export const pl: Copy = {
         ]
       },
       {
-        "sentence": "Trzecie miejsce na rolkę: najlepiej z remontu.",
+        "sentence": "Tutaj pojawi się rolka z remontu.",
         "raw_len": 38,
         "edit_len": 27,
         "moments": [

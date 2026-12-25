@@ -78,8 +78,12 @@ export const site = {
      * and production shows direct links in place of the form.
      */
     formDelivery: Boolean(process.env.RESEND_API_KEY && process.env.AUDIT_TO_EMAIL),
-    /** Show the stand-in reels and feedback slot in production too (section 7 of the brief). */
-    showStandIns: false,
+    /**
+     * Show the stand-in reels and the feedback slot in production too (section 7 of the brief).
+     * On since 25 December 2026, on Damian's word: the live site shows every section. Each stand-in
+     * gives way by itself once a real reel or quote is cleared.
+     */
+    showStandIns: true,
     /** Damian has read both privacy pages and confirmed them (a lawyer or accountant checks them
      * once the company is open: LAUNCH-CHECKLIST.md). */
     privacyReviewed: true,

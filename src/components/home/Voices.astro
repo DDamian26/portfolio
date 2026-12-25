@@ -1,9 +1,9 @@
 ---
 /**
  * 6.7 Client feedback: up to three quotes side by side, split by hairlines.
- * Real quotes come from src/content/voices.ts (cleared only). With none, dev and preview builds show
- * the stand-in slot with the sand "Przykład" mark; production leaves the section out (see
- * src/lib/sections.ts). With one quote it is set wide and larger, with two in two columns.
+ * Real quotes come from src/content/voices.ts (cleared only). With none it shows the stand-in slot
+ * with the sand "Przykład" mark (src/lib/sections.ts decides where; search engines are told not to
+ * quote it). With one quote it is set wide and larger, with two in two columns.
  */
 import { getCopy, type Lang } from '../../content';
 import { clearedVoices, type Voice } from '../../content/voices';
@@ -22,7 +22,7 @@ const t = getCopy(lang);
 const real = voices.flatMap((v) => (v.quote[lang] ? [{ quote: typo(v.quote[lang], lang), name: v.name, firm: v.firm }] : [])).slice(0, 3);
 const standIn = real.length === 0;
 ---
-<section class="sec voices" id={id} data-placeholder={standIn ? '' : undefined}>
+<section class="sec voices" id={id} data-placeholder={standIn ? '' : undefined} data-nosnippet={standIn ? '' : undefined}>
   <div class="shell">
     <div class="sec-head"><Head text={t.voices.h2} />{standIn && <Example as="p" text={t.work.example} />}</div>
     <div class="voice-grid" data-count={standIn ? 3 : real.length}>
