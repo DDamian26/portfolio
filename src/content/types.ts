@@ -33,7 +33,8 @@ export type PackageCopy = {
   readonly rhythm: string;
   readonly total: string;
   readonly cta: string;
-  readonly rows: readonly [string, string, string, string];
+  /** One fact per label in `row_labels`, in the same order. */
+  readonly rows: readonly [string, string, string, string, string];
   readonly channels: string;
 };
 
@@ -111,7 +112,7 @@ export type Copy = {
     readonly niches: readonly (readonly ['agency' | 'renovation', string])[];
     readonly week: string;
     readonly publish: string;
-    readonly row_labels: readonly [string, string, string, string];
+    readonly row_labels: readonly [string, string, string, string, string];
     /** Shown under a published price, e.g. "netto / miesiąc". */
     readonly price_note: string;
     /** Shown in place of a price that is not published (null in site.ts). */

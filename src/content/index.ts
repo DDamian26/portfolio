@@ -48,7 +48,8 @@ function fact(lang: Lang, token: string): string {
       return formatPrice(value, lang);
     }
     case 'n':
-    case 'per': {
+    case 'per':
+    case 'carousels': {
       if (!isPackage(arg)) throw new Error(`Unknown package "${arg}" in copy`);
       const count = site.packages[arg][name];
       return forms.length ? `${count} ${plural(count, forms, lang)}` : String(count);

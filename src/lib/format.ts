@@ -2,11 +2,11 @@ import type { Lang } from '../content/types';
 
 const NBSP = ' ';
 
-/** 3000 -> "3 000 zł" in Polish (non-breaking spaces), "3,000 PLN" in English. */
+/** 4000 -> "4 000 zł" in Polish (non-breaking spaces), "4,000 PLN" in English. */
 export function formatPrice(value: number, lang: Lang): string {
   const digits = Math.round(value).toString();
   if (lang === 'pl') {
-    // Polish groups thousands with a space even in four-digit numbers here: "3 000 zł".
+    // Polish groups thousands with a space even in four-digit numbers here: "4 000 zł".
     const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
     return `${grouped}${NBSP}zł`;
   }

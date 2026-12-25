@@ -72,7 +72,7 @@ never part of the build.
 - Say "rolki", never "filmy"; "nagrania" and "dzień nagrań"; "opis", "okładka", "napisy";
   "pierwsze zdanie" for hook; "animowane grafiki" for motion graphics.
 - Never promise views, leads or revenue.
-- Ranges in words: "od 2 do 4", "2 to 4". "3 000 zł netto", "3,000 PLN net". Polish quotes „ ”.
+- Ranges in words: "od 2 do 4", "2 to 4". "4 000 zł netto", "4,000 PLN net". Polish quotes „ ”.
 - English is British English, written natively. Do not align it with the Polish page.
 - Bracketed text marks a fact Damian still owes. It is filled from the config and never ships.
 

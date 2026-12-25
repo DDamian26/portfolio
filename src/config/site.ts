@@ -25,21 +25,26 @@ export const site = {
   domain: 'www.damiankaczor.com',
   name: 'Damian Kaczor',
 
-  /** Reels per month and per week for each package. Partner is the one chosen on load. */
+  /**
+   * For each package: reels a month (n), reels a week (per) and carousels included each month.
+   * Partner is the one chosen on load.
+   */
   packages: {
-    start: { n: 4, per: 1 },
-    partner: { n: 8, per: 2 },
-    plus: { n: 12, per: 3 },
-  } satisfies Record<PackageKey, { n: number; per: number }>,
+    start: { n: 4, per: 1, carousels: 0 },
+    partner: { n: 8, per: 2, carousels: 2 },
+    plus: { n: 12, per: 3, carousels: 4 },
+  } satisfies Record<PackageKey, { n: number; per: number; carousels: number }>,
   defaultPackage: 'partner' as PackageKey,
 
   /** Net monthly prices in PLN. null means "Wycena indywidualna" / "Priced individually". */
   prices: {
     start: null as number | null,
-    partner: 3000 as number | null,
+    partner: 4000 as number | null,
     plus: null as number | null,
     /** Add-on: editing one reel from the client's own footage. */
     editOwnFootage: 200 as number | null,
+    /** Add-on: one carousel, beyond the ones a package includes. */
+    carousel: 100 as number | null,
   },
   /** Whether prices are shown with "+ VAT". Open question: launch checklist item 2. */
   showVat: false,
