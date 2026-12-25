@@ -216,7 +216,7 @@ export const en: Copy = {
     "scrub": "Stage of the month",
     "hint": "Move the marker to see each stage.",
     "step_of": "Stage {n} of {m}",
-    "note": "Partner: {n:partner|reel|reels} a month, {per:partner} a week, and {carousels:partner|carousel|carousels}. On Start, filming takes up to 3 hours."
+    "note": "Partner: {n:partner|reel|reels} a month, {per:partner} a week, plus {carousels:partner|carousel|carousels}. On Start, filming takes up to 3 hours."
   },
   "work": {
     "h2": [
@@ -483,7 +483,13 @@ export const en: Copy = {
       "ring": "{km} km beyond the city limits, travel included",
       "far": "further: a per-kilometre rate",
       "remote": "remote: from anywhere",
-      "alt": "Diagram: Warsaw in the middle, a ring {km} km beyond the city limits with travel included, a per-kilometre rate beyond it, and remote work everywhere else."
+      "alt": "Map: Warsaw in the middle, around it the area up to {km} km beyond the city limits with travel included, a per-kilometre rate beyond that, and remote work everywhere else.",
+      "pick": "Point to a place on the map or choose a town.",
+      "choose": "Choose a town",
+      "included": "Travel included",
+      "extra": "Travel costs extra",
+      "inside": "Within the city limits",
+      "away": "About {n} km beyond the city limits"
     }
   },
   "about": {

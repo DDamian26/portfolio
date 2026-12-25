@@ -133,6 +133,14 @@ export type Copy = {
       readonly far: string;
       readonly remote: string;
       readonly alt: string;
+      /** The label of the list of towns, which also says that the map can be pointed at. */
+      readonly pick: string;
+      readonly choose: string;
+      /** The note at the marker: the answer, then where it is. */
+      readonly included: string;
+      readonly extra: string;
+      readonly inside: string;
+      readonly away: string;
     };
   };
   readonly about: {

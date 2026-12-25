@@ -216,7 +216,7 @@ export const pl: Copy = {
     "scrub": "Etap miesiąca",
     "hint": "Przesuń znacznik, żeby zobaczyć każdy etap.",
     "step_of": "Etap {n} z {m}",
-    "note": "Partner: {n:partner|rolka|rolki|rolek} w miesiącu, {per:partner} tygodniowo, i {carousels:partner|karuzela|karuzele|karuzel}. W pakiecie Start nagrania trwają do 3 godzin."
+    "note": "Partner: {n:partner|rolka|rolki|rolek} w miesiącu, {per:partner} tygodniowo, do tego {carousels:partner|karuzela|karuzele|karuzel}. W pakiecie Start nagrania trwają do 3 godzin."
   },
   "work": {
     "h2": [
@@ -483,7 +483,13 @@ export const pl: Copy = {
       "ring": "{km} km od granic miasta, dojazd w cenie",
       "far": "dalej: stawka za kilometr",
       "remote": "zdalnie: z dowolnego miejsca",
-      "alt": "Schemat: Warszawa w środku, pierścień {km} km od granic miasta z dojazdem w cenie, dalej stawka za kilometr, poza tym współpraca zdalna."
+      "alt": "Mapa: Warszawa w środku, wokół niej obszar do {km} km od granic miasta z dojazdem w cenie, dalej stawka za kilometr, poza tym współpraca zdalna.",
+      "pick": "Wskaż miejsce na mapie albo wybierz miejscowość.",
+      "choose": "Wybierz miejscowość",
+      "included": "Dojazd w cenie",
+      "extra": "Dopłata za dojazd",
+      "inside": "W granicach Warszawy",
+      "away": "Ok. {n} km od granic miasta"
     }
   },
   "about": {
