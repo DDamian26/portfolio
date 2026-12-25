@@ -1,8 +1,10 @@
 import { onView, reducedMotion } from './util';
 
 /**
- * Month timeline: one playhead, nine stages. A mouse moves it by hovering, a finger by pressing or
- * dragging sideways (vertical scroll stays free), the keyboard through a visually hidden range input.
+ * Month timeline: one playhead, nine stages. As in editing software, the playhead is where the
+ * pointer is, with nothing easing in between: a mouse moves it by hovering or dragging, a finger by
+ * pressing or dragging sideways (vertical scroll stays free). The stage it stands on shows in the
+ * inspector. The keyboard moves it stage by stage through a visually hidden range input.
  * One tour of the stages when the panel is 55% in view; any input stops it for good.
  */
 export function initTimeline(): void {
@@ -16,22 +18,34 @@ export function initTimeline(): void {
   const insps = [...tl.querySelectorAll<HTMLElement>('.insp')];
   const clips = [...grid.querySelectorAll<HTMLElement>('[data-col]')];
   const N = insps.length;
+  /** Where the playhead stands, in stages from the start: 3.5 is halfway through the fourth. */
+  let pos = 0;
   let col = -1;
   let touched = false;
   let timer = 0;
 
-  const geo = () => {
-    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+  // The tracks on screen, in px. Two stages meet in the middle of the gap between their clips.
+  let left = 0;
+  let start = 0;
+  let step = 1;
+  const measure = () => {
+    const r = grid.getBoundingClientRect();
     const h = head.getBoundingClientRect().width;
-    return { gap, h, w: (grid.clientWidth - h - N * gap) / N };
+    left = r.left;
+    start = h + (parseFloat(getComputedStyle(grid).columnGap) || 0) / 2;
+    step = (r.width - h) / N;
   };
-  // The playhead sits in the gap before the stage in hand, so it never crosses a clip's words.
-  const place = () => {
-    const q = geo();
-    ph.style.setProperty('--x', `${q.h + q.gap / 2 + col * (q.w + q.gap)}px`);
+  const place = () => ph.style.setProperty('--x', `${start + pos * step}px`);
+  const refit = () => {
+    measure();
+    place();
   };
-  const set = (next: number) => {
-    const c = Math.max(0, Math.min(N - 1, next));
+  /** Puts the playhead at `next` and shows the stage under it. `follow`: a pointer is moving it. */
+  const move = (next: number, follow = false) => {
+    pos = Math.max(0, Math.min(N, next));
+    grid.classList.toggle('scrub', follow);
+    place();
+    const c = Math.min(N - 1, Math.floor(pos));
     if (c === col) return;
     col = c;
     range.value = String(c);
@@ -44,35 +58,33 @@ export function initTimeline(): void {
       const s = Number(el.dataset.span ?? 1);
       el.classList.toggle('on', c >= a && c < a + s);
     });
-    place();
-  };
-  const fromX = (x: number) => {
-    const q = geo();
-    return Math.floor((x - grid.getBoundingClientRect().left - q.h - q.gap / 2) / (q.w + q.gap));
   };
   const stop = () => {
     touched = true;
     clearInterval(timer);
   };
+  const follow = (e: PointerEvent) => {
+    stop();
+    move((e.clientX - left - start) / step, true);
+  };
 
   grid.classList.add('live');
-  set(0);
+  measure();
+  move(0);
   range.addEventListener('input', () => {
     stop();
-    set(Number(range.value));
+    move(Number(range.value));
   });
+  grid.addEventListener('pointerenter', measure);
   grid.addEventListener('pointerdown', (e) => {
-    stop();
-    set(fromX(e.clientX));
+    grid.setPointerCapture(e.pointerId); // held down, it keeps following outside the tracks
+    follow(e);
   });
   grid.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'mouse' || e.buttons) {
-      stop();
-      set(fromX(e.clientX));
-    }
+    if (e.pointerType === 'mouse' || e.buttons) follow(e);
   });
-  addEventListener('resize', place);
-  if ('ResizeObserver' in window) new ResizeObserver(place).observe(grid);
+  addEventListener('resize', refit);
+  if ('ResizeObserver' in window) new ResizeObserver(refit).observe(grid);
   if (!reducedMotion())
     onView(
       tl,
@@ -83,8 +95,8 @@ export function initTimeline(): void {
           c++;
           if (c >= N) {
             clearInterval(timer);
-            set(0);
-          } else set(c);
+            move(0);
+          } else move(c);
         }, 850);
       },
       0.55,

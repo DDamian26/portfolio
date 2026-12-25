@@ -125,7 +125,7 @@ const allTiles = Array.from({ length: weekCols.length * per }, (_, k) => two(k +
     :global(.js) .tl-wide { display: block }
     :global(.js) .ledger { display: none }
   }
-  .tl-grid { position: relative; display: grid; grid-template-columns: 116px repeat(9, minmax(0, 1fr)); gap: 8px 6px; cursor: ew-resize; touch-action: pan-y }
+  .tl-grid { position: relative; display: grid; grid-template-columns: 116px repeat(9, minmax(0, 1fr)); gap: 8px 6px; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none }
   .tl-when { display: flex; align-items: flex-end; min-height: 38px; padding: 0 0 4px 8px; border-left: 1px solid var(--line2); font: 500 13px/1.25 var(--ft); color: var(--dim) }
   .tl-head { display: flex; align-items: center; padding-right: 8px; font: 600 15px/1.2 var(--fd) }
   .clip { position: relative; display: flex; align-items: flex-end; min-height: 66px; padding: 9px 8px; border-radius: var(--r-clip); font: 600 13.5px/1.2 var(--fd); letter-spacing: -.01em; transition: box-shadow .25s }
@@ -142,6 +142,10 @@ const allTiles = Array.from({ length: weekCols.length * per }, (_, k) => two(k +
   .tl-ph { position: absolute; top: 44px; bottom: -6px; left: -1px; width: 2px; border-radius: 2px; background: var(--acc); box-shadow: 0 0 16px var(--glow); transform: translateX(var(--x, 0px)); transition: transform .45s var(--ease); pointer-events: none; opacity: 0 }
   .tl-ph::before { content: ""; position: absolute; top: -6px; left: -5px; width: 12px; height: 10px; border-radius: 3px 3px 6px 6px; background: var(--acc) }
   .tl-grid:global(.live) .tl-ph { opacity: 1 }
+  /* Under a pointer nothing eases: the playhead is where the pointer is and the stage changes at once. */
+  .tl-grid:global(.scrub) .tl-ph,
+  .tl-grid:global(.scrub) .clip,
+  .tl-grid:global(.scrub) .clip :global(.tile) { transition: none }
   .tl-range { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
   .tl-wide:has(.tl-range:focus-visible) .tl-ph::before { outline: 2px solid var(--ink); outline-offset: 3px }
   .tl-insp { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line2); min-height: 96px }
