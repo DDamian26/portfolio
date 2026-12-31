@@ -429,29 +429,20 @@ export const pl: Copy = {
     ],
     "rows": [
       [
-        "site",
-        "Na miejscu",
-        "Warszawa + {km} km",
-        "Przywożę sprzęt i prowadzę nagranie. Dojazd do {km} km od granic Warszawy jest w cenie."
-      ],
-      [
         "travel",
-        "Z dojazdem",
         "Dalej niż {km} km",
-        "Podaj lokalizację. Przed rezerwacją potwierdzę w ofercie stawkę za kilometr."
+        "Przed rezerwacją potwierdzę w ofercie stawkę za kilometr."
       ],
       [
         "remote",
         "Zdalnie",
-        "Nagrywasz z moją pomocą",
-        "Dostajesz instrukcję nagrań, 15 minut konsultacji i uwagi do pierwszej próby. Pliki przesyłasz przez wspólny folder. Plan, montaż, publikacja i raport zostają po mojej stronie."
+        "Nagrywasz z moją pomocą. Dostajesz instrukcję nagrań, 15 minut konsultacji i uwagi do pierwszej próby. Plan, montaż, publikacja i raport zostają po mojej stronie."
       ]
     ],
     "map": {
       "city": "Warszawa",
       "ring": "{km} km od granic miasta, dojazd w cenie",
       "far": "dalej: stawka za kilometr",
-      "remote": "zdalnie: z dowolnego miejsca",
       "alt": "Mapa: Warszawa w środku, wokół niej obszar do {km} km od granic miasta z dojazdem w cenie, dalej stawka za kilometr, poza tym współpraca zdalna.",
       "pick": "Wskaż miejsce na mapie albo wybierz miejscowość.",
       "choose": "Wybierz miejscowość",

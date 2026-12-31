@@ -1,11 +1,11 @@
 ---
 /**
- * 6.5 Where we film: three rows on the left, a map drawn to scale on the right.
+ * 6.5 Where we film: the list of towns with its answer on the left, a map drawn to scale on the right.
  * Point at the map, tap it or pick a town, and a note says whether travel is included or charged
  * extra. Changed on 25 December 2026 at Damian's request: the reference has a still diagram here.
- * The drawing is our own (src/lib/area.ts), with nothing loaded from a map service. The zone comes
- * from `radiusKm` in src/config/site.ts. The rows still light their zone and take no tab stop: the
- * list of towns is the way to the same answer without a pointer. "Na miejscu" is lit on load.
+ * Changed on 31 December 2026: the list comes first and answers in words, and the town goes with the
+ * visitor to the form. The drawing is our own (src/lib/area.ts), with nothing loaded from a map
+ * service. The zone comes from `radiusKm` in src/config/site.ts.
  */
 import { getCopy, type Lang } from '../../content';
 import { site } from '../../config/site';
@@ -36,10 +36,20 @@ const PLACE = {
   <div class="shell where" data-where>
     <div>
       <Head text={w.h2} />
+      <div class="ask js-only">
+        <label for="where-town">{m.pick}</label>
+        <span class="sel">
+          <select id="where-town" data-town>
+            <option value="">{m.choose}</option>
+            <option value={m.city} data-x={cx} data-y={cy}>{m.city}</option>
+            {a.places.map(({ name, x, y }) => <option value={name} data-x={x} data-y={y}>{name}</option>)}
+          </select>
+          <Icon name="chevron" />
+        </span>
+        <output class="said" for="where-town" data-said></output>
+      </div>
       <div class="zones">
-        {w.rows.map(([zone, k, title, text]) => (
-          <div class:list={['zone', { on: zone === 'site' }]} data-zone={zone}><p class="zone-k">{k}</p><div><h3>{title}</h3><p>{text}</p></div></div>
-        ))}
+        {w.rows.map(([, title, text]) => <div class="zone"><h3>{title}</h3><p>{text}</p></div>)}
       </div>
     </div>
     <figure class="map" data-active="site" data-unit={a.unit} data-km={site.radiusKm} data-included={m.included} data-extra={m.extra} data-inside={m.inside} data-away={m.away}>
@@ -72,33 +82,16 @@ const PLACE = {
           <p class="tip-a" data-tip></p>
         </div>
       </div>
-      <figcaption>{m.remote}</figcaption>
-      <div class="ask js-only">
-        <label for="where-town">{m.pick}</label>
-        <span class="sel">
-          <select id="where-town" data-town>
-            <option value="">{m.choose}</option>
-            <option value={m.city} data-x={cx} data-y={cy}>{m.city}</option>
-            {a.places.map(({ name, x, y }) => <option value={name} data-x={x} data-y={y}>{name}</option>)}
-          </select>
-          <Icon name="chevron" />
-        </span>
-        <output class="sr" for="where-town" data-said></output>
-      </div>
     </figure>
   </div>
 </section>
 
 <style>
   .where { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 88px); align-items: center }
-  .zones { margin-top: clamp(24px, 3.4vw, 40px); display: grid }
-  .zone { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line2); outline-offset: 6px }
-  .zone-k { padding-top: 3px; font: 500 14px/1.4 var(--ft); color: var(--dim) }
-  .zone h3 { font: 600 20px/1.2 var(--fd); letter-spacing: -.015em; transition: color .2s }
-  .zone p:not(.zone-k) { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--mute) }
-  .zone.on h3 { color: var(--acc) }
-  /* Travel is the part the client pays for: sand, here and on the map. */
-  .zone.on[data-zone=travel] h3 { color: var(--sand) }
+  .zones { margin-top: clamp(18px, 2.4vw, 30px); display: grid }
+  .zone { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line2) }
+  .zone h3 { font: 600 18px/1.35 var(--fd); letter-spacing: -.01em }
+  .zone p { line-height: 1.5; color: var(--mute) }
 
   .map { margin: 0; width: 100%; max-width: 508px; justify-self: center }
   .m-box { position: relative; container-type: inline-size; cursor: crosshair; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
@@ -126,8 +119,6 @@ const PLACE = {
   .map[data-active=site] .m-ring { stroke: var(--acc); fill: color-mix(in srgb, var(--deep) 55%, var(--bg)); filter: drop-shadow(0 0 30px color-mix(in srgb, var(--acc) 30%, transparent)) }
   .map[data-active=site] .m-ring-t { fill: var(--acc) }
   .map[data-active=travel] .m-far-t { fill: var(--sand) }
-  .map figcaption { margin-top: 6px; text-align: center; font-size: 14px; color: var(--dim); transition: color .2s }
-  .map[data-active=remote] figcaption { color: var(--acc) }
 
   /* The marker, its line to the city limits and the note. They follow the pointer, so nothing here eases. */
   .m-box { --pin: var(--acc) }
@@ -152,9 +143,15 @@ const PLACE = {
     .m-box:global(.low) .tip { transform: translate(calc(var(--x) * -1), 34px) }
   }
 
-  .ask { display: grid; justify-items: center; gap: 10px; margin-top: 22px }
-  .ask label { font: 500 14px/1.4 var(--ft); color: var(--mute); text-align: center; text-wrap: balance }
-  .sel { position: relative; display: block; width: 100%; max-width: 300px }
+  .ask { display: grid; gap: 10px; margin-top: clamp(20px, 2.4vw, 30px) }
+  .ask label { font: 500 16px/1.4 var(--ft); color: var(--mute) }
+  /* The answer in words. Green: travel is included. Sand: the part the client pays for, as on the map. */
+  .said { display: block; padding: 2px 0 2px 16px; border-left: 3px solid var(--acc); font: 600 20px/1.35 var(--fd) }
+  .said:global(.extra) { border-color: var(--sand) }
+  /* Empty, it takes no room, and a screen reader still hears what is written into it. */
+  .said:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .said :global(small) { display: block; font: 400 16px/1.45 var(--ft); color: var(--mute) }
+  .sel { position: relative; display: block; width: 100%; max-width: 360px }
   .sel :global(svg) { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--mute); pointer-events: none }
   .sel select { width: 100%; height: 50px; padding: 0 40px 0 14px; border-radius: var(--r-btn); border: 1px solid var(--line2); background: var(--card2); color: var(--ink); font: 400 16px/1 var(--ft); appearance: none; -webkit-appearance: none; transition: border-color .18s, background .18s }
   .sel select:hover { border-color: rgba(255, 255, 255, .22) }
@@ -171,8 +168,12 @@ const PLACE = {
   @media (max-width: 960px) {
     .where { grid-template-columns: minmax(0, 1fr) }
   }
+  @media (min-width: 961px) {
+    /* The furthest name on the right, Mińsk Maz., runs past the map's edge. */
+    .map { padding-right: 28px }
+  }
   @media (max-width: 600px) {
-    .zone { grid-template-columns: 1fr; gap: 4px }
+    .zone { grid-template-columns: 1fr; gap: 6px }
     .sel { max-width: none }
   }
 </style>

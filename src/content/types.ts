@@ -124,12 +124,11 @@ export type Copy = {
   };
   readonly where: {
     readonly h2: Head;
-    readonly rows: readonly (readonly ['site' | 'travel' | 'remote', string, string, string])[];
+    readonly rows: readonly (readonly ['travel' | 'remote', string, string])[];
     readonly map: {
       readonly city: string;
       readonly ring: string;
       readonly far: string;
-      readonly remote: string;
       readonly alt: string;
       /** The label of the list of towns, which also says that the map can be pointed at. */
       readonly pick: string;

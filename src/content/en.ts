@@ -429,29 +429,20 @@ export const en: Copy = {
     ],
     "rows": [
       [
-        "site",
-        "On site",
-        "Warsaw + {km} km",
-        "I bring the kit and run the shoot. Travel up to {km} km beyond the city limits is included."
-      ],
-      [
         "travel",
-        "With travel",
         "Further than {km} km",
-        "Tell me where you are. I confirm the per-kilometre rate in the offer before you book."
+        "I confirm the per-kilometre rate in the offer before you book."
       ],
       [
         "remote",
         "Remote",
-        "You film, I guide you",
-        "You get a filming guide, a 15-minute setup call and notes on your first take. Footage reaches me through a shared folder. Planning, editing, publishing and the report stay with me. The same set-up works for real estate, renovation and construction firms in the UK, the US, Canada, Australia and New Zealand."
+        "You film, I guide you. You get a filming guide, a 15-minute setup call and notes on your first take. Planning, editing, publishing and the report stay with me. The same set-up works for real estate, renovation and construction firms in the UK, the US, Canada, Australia and New Zealand."
       ]
     ],
     "map": {
       "city": "Warsaw",
       "ring": "{km} km beyond the city limits, travel included",
       "far": "further: a per-kilometre rate",
-      "remote": "remote: from anywhere",
       "alt": "Map: Warsaw in the middle, around it the area up to {km} km beyond the city limits with travel included, a per-kilometre rate beyond that, and remote work everywhere else.",
       "pick": "Point to a place on the map or choose a town.",
       "choose": "Choose a town",
