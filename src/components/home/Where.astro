@@ -87,7 +87,8 @@ const PLACE = {
 </section>
 
 <style>
-  .where { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 88px); align-items: center }
+  /* Both columns start at the top, so the map stays where it is when the answer opens beside it. */
+  .where { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 88px); align-items: start }
   .zones { margin-top: clamp(18px, 2.4vw, 30px); display: grid }
   .zone { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line2) }
   .zone h3 { font: 600 18px/1.35 var(--fd); letter-spacing: -.01em }

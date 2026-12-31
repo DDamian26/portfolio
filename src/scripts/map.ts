@@ -88,7 +88,10 @@ export function initMap(): void {
   const settle = () => {
     town = named?.name ?? (inCity ? (pick.options[1]?.value ?? '') : '');
     pick.value = town;
+    // On a phone the answer opens above the map. The page moves with it, so the map stays under the finger.
+    const top = box.getBoundingClientRect().top;
     answer();
+    scrollBy({ top: box.getBoundingClientRect().top - top, behavior: 'instant' });
   };
 
   const at = (e: MouseEvent): Pt => {
