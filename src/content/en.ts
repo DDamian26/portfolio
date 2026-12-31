@@ -212,10 +212,9 @@ export const en: Copy = {
       "The same footage.",
       "Two versions."
     ],
-    "lead": "Press and hold a reel to see the original. Let go and my edit comes back.",
     "raw": "Original",
     "edit": "My edit",
-    "hold": "Hold to see the original",
+    "hold": "Press and hold a reel to see the original.",
     "switch": "Which version",
     "shorter": "{n} s shorter",
     "moments": "What changed",

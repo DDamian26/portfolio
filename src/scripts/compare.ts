@@ -33,8 +33,7 @@ export function initCompare(): void {
 function init(cmp: HTMLElement): void {
   const screen = cmp.querySelector<HTMLElement>('[data-screen]');
   const tag = cmp.querySelector<HTMLElement>('[data-tag]');
-  const idx = cmp.querySelector<HTMLElement>('[data-idx]');
-  if (!screen || !tag || !idx) return;
+  if (!screen || !tag) return;
   const vers = [...cmp.querySelectorAll<HTMLButtonElement>('[data-ver]')];
   const infos = [...cmp.querySelectorAll<HTMLElement>('[data-sample]')];
   const picks = [...cmp.querySelectorAll<HTMLButtonElement>('[data-pick]')];
@@ -114,7 +113,6 @@ function init(cmp: HTMLElement): void {
         s.hidden = k !== i;
       });
       picks.forEach((p) => p.setAttribute('aria-pressed', String(p === b)));
-      idx.textContent = n;
       nums.forEach((el) => {
         el.textContent = n;
       });

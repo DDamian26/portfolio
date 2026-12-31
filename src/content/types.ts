@@ -76,7 +76,6 @@ export type Copy = {
   };
   readonly work: {
     readonly h2: Head;
-    readonly lead: string;
     readonly raw: string;
     readonly edit: string;
     readonly hold: string;

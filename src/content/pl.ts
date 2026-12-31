@@ -212,10 +212,9 @@ export const pl: Copy = {
       "To samo nagranie.",
       "Dwie wersje."
     ],
-    "lead": "Przytrzymaj rolkę, żeby zobaczyć oryginał. Puść, a wróci mój montaż.",
     "raw": "Oryginał",
     "edit": "Mój montaż",
-    "hold": "Przytrzymaj, żeby zobaczyć oryginał",
+    "hold": "Przytrzymaj rolkę, żeby zobaczyć oryginał.",
     "switch": "Która wersja",
     "shorter": "Krócej o {n} s",
     "moments": "Co się zmieniło",

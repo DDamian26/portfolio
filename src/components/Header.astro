@@ -7,7 +7,7 @@
  */
 import { getCopy, type Lang } from '../content';
 import { routes } from '../lib/routes';
-import { onPage } from '../lib/sections';
+import { inOrder, onPage } from '../lib/sections';
 import Btn from './parts/Btn.astro';
 import Icon from './parts/Icon.astro';
 
@@ -24,7 +24,7 @@ const { lang, altPath, onHome, cta = true } = Astro.props;
 const t = getCopy(lang);
 const home = routes.home[lang];
 const at = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
-const links = t.nav.filter(([id]) => onPage(id));
+const links = inOrder(t.nav).filter(([id]) => onPage(id));
 const langLink = (l: Lang) => (l === lang ? Astro.url.pathname : altPath);
 ---
 <header class="mast">
