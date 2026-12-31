@@ -1,24 +1,31 @@
 ---
 /**
- * 6.9 Audit: the one conversion. Left, the steps. Right, the form in a panel.
+ * 6.9 Audit: the one conversion. Left, the steps. Right, the form in a panel; on a phone the form
+ * comes straight after the headline.
  *
- * - Every field has a visible label. Optional ones say so, required ones are not starred.
+ * - Changed on 31 December 2026 at Damian's request: four fields. The trade, the town and the package
+ *   come from what the visitor pressed higher up the page (scripts/util.ts, tell). One line says what
+ *   is known, "Zmień" opens the three fields behind it, and an unknown trade is asked for with two
+ *   buttons. Without JavaScript the three stand in the form as optional fields.
  * - Checks run on submit in the page language (src/scripts/form.ts). Each wrong field gets its own
  *   message under it, tied with aria-describedby. Without JavaScript the browser's own checks run.
  * - Until form delivery exists (site.flags.formDelivery), production shows direct links in place of
  *   the form. Dev and preview builds show the form with the reference's demo line, and it sends nothing.
- * - Option values are keys, so the package buttons can preselect the package in either language.
+ * - Option values are keys, so the rest of the page can fill them in either language.
  */
+import { Picture } from 'astro:assets';
 import { getCopy, type Lang } from '../../content';
 import { site, isProduction } from '../../config/site';
 import { routes } from '../../lib/routes';
-import { INDUSTRY, LOCATION, PACKAGE } from '../../lib/audit';
+import { INDUSTRY, PACKAGE } from '../../lib/audit';
 import Head from '../parts/Head.astro';
 import Panel from '../parts/Panel.astro';
 import Btn from '../parts/Btn.astro';
 import Mark from '../parts/Mark.astro';
 import Steps from '../parts/Steps.astro';
 import Icon from '../parts/Icon.astro';
+import Seg from '../parts/Seg.astro';
+import portrait from '../../assets/portrait.png';
 
 interface Props {
   lang: Lang;
@@ -27,7 +34,8 @@ interface Props {
   id?: string;
 }
 const { lang, direct = false, id = 'audit' } = Astro.props;
-const a = getCopy(lang).audit;
+const t = getCopy(lang);
+const a = t.audit;
 const f = a.f;
 const booking = Boolean(site.bookingUrl);
 const delivers = site.flags.formDelivery;
@@ -40,36 +48,43 @@ const msg = (id: string) => `${id}-msg`;
 <section class="sec audit" id={id}>
   <div class="shell split">
     <div class="audit-t">
-      <p class="label">{a.label}</p>
-      <Head text={a.h2} />
-      <p class="lead">{booking ? a.lead : a.lead_nobooking}</p>
+      <div class="audit-h">
+        <p class="label">{a.label}</p>
+        <Head text={a.h2} />
+      </div>
       <Steps items={steps} />
+      <div class="host">
+        <Picture src={portrait} width={144} formats={['avif']} fallbackFormat="webp" alt="" />
+        <p><b>{site.name}</b>{a.host}</p>
+      </div>
     </div>
     {showForm ? (
       <Panel as="form" class="form" data-form data-demo={delivers ? undefined : ''} data-thanks={routes.thanks[lang]} action={delivers ? '/api/audit/' : undefined} method="post">
         {!delivers && <p class="demo"><Mark role="you" />{f.demo}</p>}
         <input type="hidden" name="lang" value={lang} />
+        <div class="known js-only" data-known data-package-name={f.package_name} hidden><p>{f.known} <span data-known-line></span></p><button type="button" class="tlink" data-known-change>{f.change}</button></div>
+        <div class="fld js-only" data-ask>
+          <span class="fld-l" id="ask-trade">{f.industry}</span>
+          <Seg role="group" aria-labelledby="ask-trade">{[1, 2].map((i) => <button type="button" data-ask-trade={INDUSTRY[i]} aria-pressed="false">{f.industry_opts[i]}</button>)}</Seg>
+        </div>
+        <div class="f3" data-known-fields>
+          <div class="fld"><label for="f-industry">{f.industry} <i>{f.optional}</i></label><span class="sel"><select id="f-industry" name="industry">{opts(INDUSTRY, f.industry_opts).map((o) => <option value={o.value}>{o.label}</option>)}</select><Icon name="chevron" /></span></div>
+          <div class="fld"><label for="f-town">{f.town} <i>{f.optional}</i></label><input id="f-town" name="town" type="text" autocomplete="off" /></div>
+          <div class="fld"><label for="f-package">{f.package} <i>{f.optional}</i></label><span class="sel"><select id="f-package" name="package">{opts(PACKAGE, f.package_opts).map((o) => <option value={o.value}>{o.label}</option>)}</select><Icon name="chevron" /></span></div>
+        </div>
+        <div class="fld"><label for="f-ig">{f.ig}</label><input id="f-ig" name="ig" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required /><p class="fld-msg" id={msg('f-ig')} hidden></p></div>
+        <div class="fld"><label for="f-goal">{f.goal}</label><input id="f-goal" name="goal" type="text" autocomplete="off" placeholder={f.goal_ph[0]} data-ph-renovation={f.goal_ph[1]} required /><p class="fld-msg" id={msg('f-goal')} hidden></p></div>
         <div class="f2">
           <div class="fld"><label for="f-name">{f.name}</label><input id="f-name" name="name" type="text" autocomplete="name" required /><p class="fld-msg" id={msg('f-name')} hidden></p></div>
-          <div class="fld"><label for="f-company">{f.company}</label><input id="f-company" name="company" type="text" autocomplete="organization" required /><p class="fld-msg" id={msg('f-company')} hidden></p></div>
-        </div>
-        <div class="f2">
-          <div class="fld"><label for="f-industry">{f.industry}</label><span class="sel"><select id="f-industry" name="industry" required>{opts(INDUSTRY, f.industry_opts).map((o) => <option value={o.value}>{o.label}</option>)}</select><Icon name="chevron" /></span><p class="fld-msg" id={msg('f-industry')} hidden></p></div>
-          <div class="fld"><label for="f-location">{f.location}</label><span class="sel"><select id="f-location" name="location" required>{opts(LOCATION, f.location_opts).map((o) => <option value={o.value}>{o.label}</option>)}</select><Icon name="chevron" /></span><p class="fld-msg" id={msg('f-location')} hidden></p></div>
-        </div>
-        <div class="fld"><label for="f-ig">{f.ig} <i>{f.optional}</i></label><input id="f-ig" name="ig" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@" /></div>
-        <div class="fld"><label for="f-goal">{f.goal}</label><input id="f-goal" name="goal" type="text" autocomplete="off" placeholder={f.goal_ph} required /><p class="fld-msg" id={msg('f-goal')} hidden></p></div>
-        <div class="f2">
-          <div class="fld"><label for="f-package">{f.package}</label><span class="sel"><select id="f-package" name="package" data-package-select>{opts(PACKAGE, f.package_opts).map((o) => <option value={o.value}>{o.label}</option>)}</select><Icon name="chevron" /></span></div>
           <div class="fld"><label for="f-email">{f.email}</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required /><p class="fld-msg" id={msg('f-email')} hidden></p></div>
         </div>
-        <div class="fld"><label for="f-phone">{f.phone} <i>{f.optional}</i></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" /></div>
         <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
         <div class="consent">
           <label class="check"><input id="f-consent" name="consent" type="checkbox" required /><span>{f.consent[0]}<a href={routes.privacy[lang]}>{f.consent[1]}</a>{f.consent[2]}</span></label>
           <p class="fld-msg" id={msg('f-consent')} hidden></p>
         </div>
-        <Btn acc size="lg" type="submit" data-sending={f.sending}>{f.submit}</Btn>
+        <Btn acc size="lg" type="submit" data-sending={f.sending}>{t.cta}</Btn>
+        {site.replyTime && <p class="when">{f.when}</p>}
         <p class="form-state" role="status" data-msg-required={f.required} data-msg-email={f.email_bad} data-msg-consent={f.consent_bad} data-msg-demo={f.demo} data-msg-error={f.error}></p>
         <p class="alt">{a.alt[0]} <a class="tlink" href={site.instagram.url}>{a.alt[1]}</a></p>
       </Panel>
@@ -87,11 +102,20 @@ const msg = (id: string) => `${id}-msg`;
 
 <style>
   .audit-t { display: grid; gap: 22px }
-  .audit-t .label { margin-bottom: -8px }
+  .host { display: flex; align-items: center; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line2); color: var(--mute) }
+  .host b { display: block; font: 600 18px/1.3 var(--fd); color: var(--ink) }
+  .host :global(img) { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 6%; background: var(--deep-hi) }
+  .known { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 16px; border-radius: var(--r-in); background: var(--card2); box-shadow: inset 0 0 0 1px var(--line2); color: var(--mute) }
+  .known [data-known-line] { font-weight: 500; color: var(--ink) }
+  .known button { flex: none; min-height: 44px; border: 0; background: none; font: 500 16px/1 var(--ft); cursor: pointer }
+  .f3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
+  .when { margin-top: -4px; text-align: center; color: var(--mute) }
   .audit :global(.form) { display: grid; gap: 16px; padding: 28px }
   .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
   .fld { display: grid; gap: 7px; min-width: 0 }
-  .fld > label { font: 500 14px/1.3 var(--ft); color: var(--mute) }
+  .fld > label,
+  .fld-l { font: 500 14px/1.3 var(--ft); color: var(--mute) }
+  .fld :global(.seg) { justify-self: start }
   .fld i { font-style: normal; color: var(--dim) }
   .fld input,
   .fld select { width: 100%; height: 50px; padding: 0 14px; border-radius: var(--r-btn); border: 1px solid var(--line2); background: var(--card2); color: var(--ink); font: 400 16px/1 var(--ft); transition: border-color .18s, background .18s }
@@ -115,14 +139,26 @@ const msg = (id: string) => `${id}-msg`;
   .check input:checked::after { content: ""; width: 11px; height: 6px; margin-top: -2px; border-left: 2px solid var(--acc-ink); border-bottom: 2px solid var(--acc-ink); transform: rotate(-45deg) }
   .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
   .demo { display: flex; align-items: center; font-size: 14px; color: var(--mute) }
-  .form-state { min-height: 21px; font-size: 14px; color: var(--mute) }
+  .form-state { font-size: 14px; color: var(--mute) }
+  /* Empty, it takes no room, and a screen reader still hears what is written into it. */
+  .form-state:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   .form-state:global(.err) { color: var(--red) }
-  .alt { font-size: 15px; color: var(--mute) }
-  .direct ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 17px }
+  .alt { color: var(--mute) }
+  .direct ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 18px }
 
+  @media (max-width: 960px) {
+    /* The form straight after the headline, then the steps. */
+    .audit-t { display: contents }
+    .audit-h { order: -2 }
+    .audit :global(.form) { order: -1 }
+  }
   @media (max-width: 600px) {
     .audit :global(.form) { padding: 20px 18px }
-    .f2 { grid-template-columns: 1fr }
+    .known { padding: 10px 14px }
+    .f2,
+    .f3 { grid-template-columns: 1fr }
+    .fld :global(.seg) { justify-self: stretch }
+    .fld :global(.seg button) { flex: 1; justify-content: center }
   }
   @media (max-width: 380px) {
     .audit :global(.form) { padding: 18px 14px }

@@ -3,7 +3,8 @@
  * either language fails `npm run check` and therefore the build.
  *
  * Conventions carried over from design-reference/content/*.json:
- * - Head: a headline. Two parts means the second part is lit (Szmaragd). One part stays plain.
+ * - Head: a headline. The second part is lit (Szmaragd): a sentence of its own, or the last words of a
+ *   short phrase. Every headline on the site has one.
  * - Pair: a title and its sentence.
  * - Placeholders in braces, such as {price:partner} or {km}, are facts filled from src/config/site.ts.
  * - Text in square brackets is a fact still owed. It never ships (the launch guard checks).
@@ -51,36 +52,31 @@ export type Copy = {
     readonly where: string;
     readonly h1: Head;
     readonly promise: string;
-    readonly cta: string;
     readonly link: string;
     readonly price: Pair;
     readonly shoot: string;
     readonly week: string;
-    readonly fig1: Pair;
-    readonly fig2: Pair;
     readonly strip_alt: string;
   };
   readonly process: {
     readonly h2: Head;
     readonly lead: string;
     readonly tracks: Record<Role, string>;
-    readonly short: Record<Role, string>;
     readonly groups: readonly (readonly [string, number])[];
     readonly phases: readonly Phase[];
     readonly week_you: Pair;
     readonly week_me: Pair;
-    readonly week_get: Pair;
     readonly weeks_label: string;
     readonly weeks_get: Pair;
+    /** The phone plan by person: my work as labels, and one line under the tiles. */
+    readonly mine: readonly string[];
+    readonly gets: string;
     readonly ghost: string;
     readonly scrub: string;
-    readonly hint: string;
     readonly step_of: string;
-    readonly note: string;
   };
   readonly work: {
     readonly h2: Head;
-    readonly lead: string;
     readonly raw: string;
     readonly edit: string;
     readonly hold: string;
@@ -105,7 +101,6 @@ export type Copy = {
   };
   readonly packages: {
     readonly h2: Head;
-    readonly lead: string;
     readonly control: string;
     readonly badge: string;
     readonly niche_label: string;
@@ -115,6 +110,8 @@ export type Copy = {
     readonly row_labels: readonly [string, string, string, string, string];
     /** Shown under a published price, e.g. "netto / miesiąc". */
     readonly price_note: string;
+    /** Start and Partner+ show a starting price once one is set in site.ts: "od {n}". */
+    readonly price_from: string;
     /** Shown in place of a price that is not published (null in site.ts). */
     readonly quote: string;
     readonly quote_note: string;
@@ -123,15 +120,16 @@ export type Copy = {
     readonly terms: string;
     readonly addons_h: string;
     readonly addons: readonly Pair[];
+    /** The add-ons without a published price, in one sentence. */
+    readonly addons_other: string;
   };
   readonly where: {
     readonly h2: Head;
-    readonly rows: readonly (readonly ['site' | 'travel' | 'remote', string, string, string])[];
+    readonly rows: readonly (readonly ['travel' | 'remote', string, string])[];
     readonly map: {
       readonly city: string;
       readonly ring: string;
       readonly far: string;
-      readonly remote: string;
       readonly alt: string;
       /** The label of the list of towns, which also says that the map can be pointed at. */
       readonly pick: string;
@@ -144,41 +142,41 @@ export type Copy = {
     };
   };
   readonly about: {
-    readonly label: string;
     readonly h2: Head;
-    readonly p1: string;
+    readonly lead: string;
     readonly rows: readonly Pair[];
-    readonly p2: string;
-    readonly caption: string;
     readonly portrait_alt: string;
     readonly portrait_ph: string;
   };
   readonly voices: { readonly h2: Head; readonly slot: string };
-  readonly faq: { readonly h2: Head; readonly items: readonly Pair[] };
+  readonly faq: { readonly h2: Head; readonly items: readonly Pair[]; readonly other: readonly [string, string, string] };
   readonly audit: {
     readonly label: string;
     readonly h2: Head;
-    readonly lead: string;
-    readonly lead_nobooking: string;
     readonly steps: readonly [Pair, Pair, Pair];
     readonly step2_nobooking: string;
+    /** Beside the small portrait. */
+    readonly host: string;
     readonly f: {
       readonly name: string;
-      readonly company: string;
       readonly industry: string;
       readonly industry_opts: readonly [string, string, string, string];
       readonly ig: string;
+      readonly town: string;
       readonly optional: string;
-      readonly location: string;
-      readonly location_opts: readonly [string, string, string, string];
       readonly goal: string;
-      readonly goal_ph: string;
+      /** One example per trade: an agency, a renovation firm. */
+      readonly goal_ph: readonly [string, string];
       readonly package: string;
       readonly package_opts: readonly [string, string, string, string];
+      /** How a package is named in the line of what the page already knows. */
+      readonly package_name: string;
+      readonly known: string;
+      readonly change: string;
       readonly email: string;
-      readonly phone: string;
       readonly consent: readonly [string, string, string];
-      readonly submit: string;
+      /** Under the button: the reply time. */
+      readonly when: string;
       readonly sending: string;
       readonly error: string;
       readonly required: string;
@@ -190,13 +188,14 @@ export type Copy = {
     /** New string (not in the reference): heads the direct links shown in place of the form until form delivery exists. */
     readonly direct: string;
   };
-  readonly footer: { readonly line: string; readonly privacy: string; readonly instagram: string; readonly legal: string };
+  readonly footer: { readonly privacy: string; readonly instagram: string; readonly legal: string };
   readonly bar: string;
   readonly small: {
     readonly thanks_h: Head;
     readonly thanks_booking: string;
     readonly thanks_btn: string;
     readonly thanks_nobooking: string;
+    readonly reels: string;
     readonly home: string;
     readonly nf_h: Head;
     readonly nf_p: string;

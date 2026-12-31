@@ -13,13 +13,13 @@ import { site } from '../config/site';
 const pl = getCopy('pl').small;
 const en = getCopy('en').small;
 ---
-<Base lang="pl" title={`${pl.nf_h[0]} | ${site.name}`} description={pl.nf_p} altPath={routes.home.en} noindex>
+<Base lang="pl" title={`${pl.nf_h.join(' ')} | ${site.name}`} description={pl.nf_p} altPath={routes.home.en} noindex>
   <SmallPage>
-    <Head text={pl.nf_h} as="h1" />
+    <Head text={pl.nf_h} as="h1" oneLine />
     <p class="lead">{pl.nf_p}</p>
     <p><a class="tlink" href={routes.home.pl}>{pl.home}</a></p>
     <div class="nf-en" lang="en">
-      <Head text={en.nf_h} as="h2" />
+      <Head text={en.nf_h} as="h2" oneLine />
       <p class="lead">{en.nf_p}</p>
       <p><a class="tlink" href={routes.home.en}>{en.home}</a></p>
     </div>

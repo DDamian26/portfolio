@@ -16,6 +16,28 @@ purpose. Do not port them back:
   costs 100 zł net.
 - Production shows the before and after section and the feedback slot with their marked stand-ins.
 
+After a design review Damian changed these on 31 December 2026. They differ from the brief and the
+reference on purpose too. Do not port them back:
+
+- Letters and spacing: text is 14, 16, 18, 20, 30, 56 or 100px, and sections stand closer. Headlines
+  have no negative letter spacing (the first one has -.018em), because Polish letters touched.
+- Headlines: each one has its important words lit, like the first, the short ones on one line too.
+- Header, phone bar, footer: one green button on the screen at a time (`src/scripts/bar.ts`), with
+  one name everywhere. The menu underlines the section on screen, and the green line is gone.
+- First screen: a trade switch and eight tiles that answer a press with a topic, in place of the
+  sweep and the two figures.
+- "Jak to działa": six stages, because the four weeks are one, and a tour under five seconds. On
+  narrow panels a plan by person takes the place of the nine-stage list.
+- "Realizacje": the buttons 01, 02 and 03 in place of the counter. The section moves above "Jak to
+  działa" by itself once a real reel is cleared (`src/lib/sections.ts`).
+- "Pakiety": the name, the price and the button run across the top, and the panel is as tall as the
+  package on show. The example topics live on the first screen.
+- "Gdzie nagrywamy?": the list of towns comes first and answers in words. Two rows stay.
+- "O mnie", "Opinie klientów" and FAQ: no label, first paragraph or caption beside the portrait. Six
+  questions, and a link to Instagram for the others.
+- "Bezpłatny audyt": four required fields. The trade, the town and the package come from what the
+  visitor pressed on the page and fold behind "Zmień" / "Change". No company, phone or place of work.
+
 ## Hard rules
 
 - Never push to `claude/video-editor-portfolio-0btgix` (production), never deploy, never change
@@ -61,15 +83,17 @@ purpose. Do not port them back:
 ## The look, in short (brief, section 5)
 
 - Near-black ground, Krem text, Szmaragd (`--acc`) only for the one thing a section is about: the
-  audit button, one lit phrase per section, the playhead, the brand mark, the current state of a
+  audit button, the lit phrase of a headline, the playhead, the brand mark, the current state of a
   control. Never body text, never on Krem (use `--paper-acc`).
 - Three objects everywhere: the 9:16 tile (one reel), the blocks (sand: the client's part, forest:
   my work, Krem: what the client receives) and the playhead.
-- A headline is one or two short sentences; with two, the second is lit.
-- Inter Tight for headlines, figures and names, Inter for everything else. Nothing under 13px.
+- A headline is one or two short sentences with one lit phrase, always the second part of the string:
+  the second sentence, or the last words of a short phrase that stays on one line (`oneLine`).
+- Inter Tight for headlines, figures and names, Inter for everything else. Nothing under 14px.
   Sentence case. Tabular figures where numbers change or line up.
 - Depth from the four surface steps and hairlines. At most one panel per section. Rows, not cards.
-- Motion is the closed list in 5.6. Reduced motion shows the finished state.
+- Motion is the closed list in 5.6, less the line under the header and the sweep of the strip.
+  Reduced motion shows the finished state.
 - Never: pills, ALL CAPS, middle dots, em dashes, decorative arrows, emoji, gradient text, glass,
   stock images, three feature cards in a row, a light theme, parallax, scroll reveals.
 - Before and after switches versions with `visibility` only (iOS video).

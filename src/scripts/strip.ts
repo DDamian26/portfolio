@@ -1,53 +1,46 @@
-import { onView, reducedMotion } from './util';
+import { tell } from './util';
 
-/** Hero strip: one shoot day becomes eight reels. The rest state is the finished strip. */
+/**
+ * Hero strip: the trade switch and the eight tiles. A press on a tile shows a topic for the chosen
+ * trade under the strip. Choosing a trade also tells the form, so it does not ask again.
+ */
 export function initStrip(): void {
-  const el = document.querySelector<HTMLElement>('[data-strip]');
-  if (!el || reducedMotion()) return;
-  const grid = el.querySelector<HTMLElement>('.strip-grid');
-  const ph = el.querySelector<HTMLElement>('.ph');
-  const count = el.querySelector<HTMLElement>('[data-count]');
-  if (!grid || !ph || !count) return;
-  const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')];
-  const total = count.dataset.count ?? '';
-  let running = false;
-  const play = () => {
-    if (running) return;
-    running = true;
-    const g = grid.getBoundingClientRect();
-    const W = g.width;
-    const xs = tiles.map((t) => {
-      const r = t.getBoundingClientRect();
-      return r.left - g.left + r.width / 2;
+  const strip = document.querySelector<HTMLElement>('[data-strip]');
+  const grid = strip?.querySelector<HTMLElement>('.strip-grid');
+  if (!strip || !grid) return;
+  const trades = [...strip.querySelectorAll<HTMLButtonElement>('[data-trade]')];
+  const topics = [...strip.querySelectorAll<HTMLElement>('[data-topic]')];
+  let trade = trades[0]?.dataset.trade ?? '';
+  let reel = 0;
+
+  // In the HTML the tiles are a picture. Only here do they become something to press.
+  grid.setAttribute('role', 'group');
+  const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')].map((tile, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = tile.className;
+    b.textContent = tile.textContent;
+    b.setAttribute('aria-label', `${strip.dataset.reel} ${tile.textContent}`);
+    b.addEventListener('click', () => {
+      reel = i;
+      show();
     });
-    tiles.forEach((t) => t.classList.add('off'));
-    count.textContent = '0';
-    ph.style.opacity = '1';
-    const t0 = performance.now();
-    const D = 2600;
-    const frame = (now: number) => {
-      const p = Math.min(1, (now - t0) / D);
-      const x = p * W;
-      let n = 0;
-      ph.style.transform = `translateX(${x}px)`;
-      tiles.forEach((t, i) => {
-        const on = x >= (xs[i] ?? 0);
-        t.classList.toggle('off', !on);
-        if (on) n++;
-      });
-      count.textContent = String(n);
-      if (p < 1) {
-        requestAnimationFrame(frame);
-        return;
-      }
-      ph.style.opacity = '0';
-      count.textContent = total;
-      running = false;
-    };
-    requestAnimationFrame(frame);
-  };
-  onView(el, () => setTimeout(play, 600), 0.6);
-  el.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'mouse') play();
+    tile.replaceWith(b);
+    return b;
   });
+  const show = () => {
+    trades.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.trade === trade)));
+    tiles.forEach((b, i) => b.setAttribute('aria-pressed', String(i === reel)));
+    topics.forEach((p) => {
+      p.hidden = p.dataset.topic !== `${trade}-${reel}`;
+    });
+  };
+  trades.forEach((b) =>
+    b.addEventListener('click', () => {
+      trade = b.dataset.trade ?? trade;
+      show();
+      tell('industry', trade);
+    }),
+  );
+  show();
 }

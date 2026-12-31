@@ -35,7 +35,7 @@ export const pl: Copy = {
     ]
   ],
   "menu": "Menu",
-  "cta": "Bezpłatny audyt",
+  "cta": "Umów bezpłatny audyt",
   "hero": {
     "who": "Rolki dla biur nieruchomości i firm remontowych",
     "where": "Warszawa + {km} km i zdalnie",
@@ -44,7 +44,6 @@ export const pl: Copy = {
       "Rolki co tydzień."
     ],
     "promise": "Układam plan, piszę scenariusze, nagrywam i montuję. Potem publikuję rolki, a po miesiącu sprawdzamy, z czym zwrócili się do Ciebie klienci.",
-    "cta": "Umów bezpłatny audyt",
     "link": "Zobacz pakiety",
     "price": [
       "Partner, {n:partner|rolka|rolki|rolek} miesięcznie,",
@@ -52,14 +51,6 @@ export const pl: Copy = {
     ],
     "shoot": "Dzień nagrań",
     "week": "Tydzień",
-    "fig1": [
-      "1 dzień",
-      "Twojego czasu przed kamerą"
-    ],
-    "fig2": [
-      "{n:partner|rolka|rolki|rolek}",
-      "w miesiącu, {per:partner} co tydzień"
-    ],
     "strip_alt": "Jeden dzień nagrań na początku miesiąca, potem dwie rolki w każdym z czterech tygodni."
   },
   "process": {
@@ -67,15 +58,10 @@ export const pl: Copy = {
       "Ty mówisz.",
       "Resztą zajmuję się ja."
     ],
-    "lead": "Tak wygląda miesiąc w pakiecie Partner. Od Ciebie: jedna rozmowa, akceptacja planu, jeden dzień nagrań i przegląd na koniec miesiąca. Gotowe rolki wychodzą co tydzień.",
+    "lead": "Tak wygląda miesiąc w pakiecie Partner.",
     "tracks": {
       "you": "Twoja część",
       "me": "Moja część",
-      "get": "Dostajesz"
-    },
-    "short": {
-      "you": "Ty",
-      "me": "Ja",
       "get": "Dostajesz"
     },
     "groups": [
@@ -203,30 +189,32 @@ export const pl: Copy = {
       "Montaż i publikacja",
       "Napisy, muzyka, grafiki, okładki, opisy i posty."
     ],
-    "week_get": [
-      "{per:partner|rolka|rolki|rolek}",
-      "Wychodzą w tym tygodniu."
-    ],
     "weeks_label": "Tygodnie od 1 do 4",
     "weeks_get": [
       "{n:partner|rolka|rolki|rolek}",
       "Po {per:partner} w każdym tygodniu."
     ],
+    "mine": [
+      "Oglądam profil",
+      "Wybieram tematy",
+      "Piszę scenariusze",
+      "Przywożę sprzęt i światło",
+      "Montaż i publikacja",
+      "Raport"
+    ],
+    "gets": "Kierunek, plan miesiąca, {n:partner|rolka|rolki|rolek}, a na koniec raport i plan na kolejny miesiąc.",
     "ghost": "Od Ciebie tylko szybkie akceptacje",
     "scrub": "Etap miesiąca",
-    "hint": "Przesuń znacznik, żeby zobaczyć każdy etap.",
-    "step_of": "Etap {n} z {m}",
-    "note": "Partner: {n:partner|rolka|rolki|rolek} w miesiącu, {per:partner} tygodniowo, do tego {carousels:partner|karuzela|karuzele|karuzel}. W pakiecie Start nagrania trwają do 3 godzin."
+    "step_of": "Etap {n} z {m}"
   },
   "work": {
     "h2": [
       "To samo nagranie.",
       "Dwie wersje."
     ],
-    "lead": "Przytrzymaj rolkę, żeby zobaczyć oryginał. Puść, a wróci mój montaż.",
     "raw": "Oryginał",
     "edit": "Mój montaż",
-    "hold": "Przytrzymaj, żeby zobaczyć oryginał",
+    "hold": "Przytrzymaj rolkę, żeby zobaczyć oryginał.",
     "switch": "Która wersja",
     "shorter": "Krócej o {n} s",
     "moments": "Co się zmieniło",
@@ -316,9 +304,9 @@ export const pl: Copy = {
   },
   "packages": {
     "h2": [
-      "Zaplanuj miesiąc."
+      "Zaplanuj",
+      "miesiąc."
     ],
-    "lead": "Wybierz, ile rolek chcesz w miesiącu. Jedna kratka to jedna rolka.",
     "control": "Ile rolek miesięcznie?",
     "badge": "Polecany",
     "niche_label": "Przykładowe tematy dla:",
@@ -366,7 +354,7 @@ export const pl: Copy = {
         "rows": [
           "Jeden dzień nagrań",
           "Rozmowa co miesiąc, wspólny cel i scenariusze",
-          "Wszystko z pakietu Start i 1 lub 2 animowane grafiki w każdej rolce",
+          "Napisy, efekty dźwiękowe, muzyka, kolor i 1 lub 2 animowane grafiki w każdej rolce",
           "{carousels:partner} w miesiącu, w cenie",
           "Raport co miesiąc"
         ],
@@ -380,8 +368,8 @@ export const pl: Copy = {
         "cta": "Zapytaj o pakiet Partner+",
         "rows": [
           "Jeden dzień nagrań",
-          "Wszystko z pakietu Partner i kwartalny przegląd strategii",
-          "Wszystko z pakietu Partner i od 2 do 4 rolek opowiadających historię, z animowanymi grafikami",
+          "Rozmowa co miesiąc, wspólny cel, scenariusze i kwartalny przegląd strategii",
+          "Napisy, efekty dźwiękowe, muzyka, kolor i 1 lub 2 animowane grafiki w każdej rolce. Od 2 do 4 rolek opowiada historię.",
           "{carousels:plus} w miesiącu, w cenie",
           "Raport, relacje z dnia nagrań i przegląd profilu"
         ],
@@ -418,7 +406,7 @@ export const pl: Copy = {
         "Co przygotować do pierwszej wyceny?"
       ]
     },
-    "terms": "Rozliczamy się co miesiąc, bez długoterminowej umowy. Dojazd do {km} km od granic Warszawy w cenie.",
+    "terms": "Rozliczamy się co miesiąc, bez długoterminowej umowy.",
     "addons_h": "Dodatki",
     "addons": [
       [
@@ -428,61 +416,35 @@ export const pl: Copy = {
       [
         "Karuzela, czyli kilka slajdów w jednym poście",
         "{price:carousel} netto za karuzelę"
-      ],
-      [
-        "Dodatkowa rolka z tego samego dnia nagrań",
-        "Wycena indywidualna"
-      ],
-      [
-        "Dodatkowy agent, cztery rolki na tej samej sesji",
-        "Wycena indywidualna"
-      ],
-      [
-        "Spacer po nieruchomości z gimbalem, od 60 do 90 sekund",
-        "Wycena indywidualna"
-      ],
-      [
-        "Dodatkowy dzień nagrań przy ponad {n:plus} rolkach",
-        "Wycena indywidualna"
-      ],
-      [
-        "Dojazd powyżej {km} km od granic Warszawy",
-        "Stawka za kilometr ustalana z góry"
       ]
     ],
+    "addons_other": "Dodatkową rolkę, drugiego agenta, spacer po nieruchomości i dodatkowy dzień nagrań wyceniam osobno.",
     "price_note": "netto / miesiąc",
+    "price_from": "od {n}",
     "quote": "Wycena indywidualna",
     "quote_note": "ustalamy przed nagraniami"
   },
   "where": {
     "h2": [
-      "Gdzie nagrywamy?"
+      "Gdzie",
+      "nagrywamy?"
     ],
     "rows": [
       [
-        "site",
-        "Na miejscu",
-        "Warszawa + {km} km",
-        "Przywożę sprzęt i prowadzę nagranie. Dojazd do {km} km od granic Warszawy jest w cenie."
-      ],
-      [
         "travel",
-        "Z dojazdem",
         "Dalej niż {km} km",
-        "Podaj lokalizację. Przed rezerwacją potwierdzę w ofercie stawkę za kilometr."
+        "Przed rezerwacją potwierdzę w ofercie stawkę za kilometr."
       ],
       [
         "remote",
         "Zdalnie",
-        "Nagrywasz z moją pomocą",
-        "Dostajesz instrukcję nagrań, 15 minut konsultacji i uwagi do pierwszej próby. Pliki przesyłasz przez wspólny folder. Plan, montaż, publikacja i raport zostają po mojej stronie."
+        "Nagrywasz z moją pomocą. Dostajesz instrukcję nagrań, 15 minut konsultacji i uwagi do pierwszej próby. Plan, montaż, publikacja i raport zostają po mojej stronie."
       ]
     ],
     "map": {
       "city": "Warszawa",
       "ring": "{km} km od granic miasta, dojazd w cenie",
       "far": "dalej: stawka za kilometr",
-      "remote": "zdalnie: z dowolnego miejsca",
       "alt": "Mapa: Warszawa w środku, wokół niej obszar do {km} km od granic miasta z dojazdem w cenie, dalej stawka za kilometr, poza tym współpraca zdalna.",
       "pick": "Wskaż miejsce na mapie albo wybierz miejscowość.",
       "choose": "Wybierz miejscowość",
@@ -493,12 +455,11 @@ export const pl: Copy = {
     }
   },
   "about": {
-    "label": "O mnie",
     "h2": [
       "Z placu budowy",
       "przed kamerę."
     ],
-    "p1": "Nazywam się Damian Kaczor. Pochodzę z Polski, 20 lat spędziłem w Wielkiej Brytanii i wróciłem do Warszawy.",
+    "lead": "Wiem, jaka jest różnica między pustym pokojem na rzucie a pokojem, w którym pracują trzy ekipy. Pomagam Ci ubrać doświadczenie w słowa i pokazać je tak, żeby zrozumiał je kolejny klient.",
     "rows": [
       [
         "Sprzedaż",
@@ -510,40 +471,36 @@ export const pl: Copy = {
       ],
       [
         "Języki",
-        "Polski i angielski, oba ojczyste"
+        "Polski i angielski, oba ojczyste. W Wielkiej Brytanii spędziłem 20 lat."
       ],
       [
         "Dyplom",
         "MSc, King's College London"
       ]
     ],
-    "p2": "Wiem, jaka jest różnica między pustym pokojem na rzucie a pokojem, w którym pracują trzy ekipy. Pomagam Ci ubrać doświadczenie w słowa i pokazać je tak, żeby zrozumiał je kolejny klient.",
-    "caption": "Damian Kaczor, Warszawa i Londyn",
     "portrait_alt": "Damian Kaczor",
     "portrait_ph": "Miejsce na portret"
   },
   "voices": {
     "h2": [
-      "Opinie klientów"
+      "Opinie",
+      "klientów"
     ],
     "slot": "Miejsce na opinię klienta: jedno zdanie o efekcie, imię i firma."
   },
   "faq": {
     "h2": [
-      "Pytania o współpracę"
+      "Pytania",
+      "o współpracę"
     ],
     "items": [
       [
         "Nie umiem mówić do kamery. Co wtedy?",
-        "Prowadzę Cię podczas nagrań. Uczysz się pierwszego zdania, a resztę układamy w rozmowie."
+        "Prowadzę Cię podczas nagrań. Uczysz się tylko pierwszego zdania, a dalej odpowiadasz na moje pytania własnymi słowami."
       ],
       [
         "Ile mojego czasu to zajmie?",
         "Jedna rozmowa, jeden dzień nagrań w miesiącu i krótkie akceptacje. W pakiecie Start sesja trwa do trzech godzin."
-      ],
-      [
-        "Czy muszę uczyć się scenariusza?",
-        "Tylko pierwszego zdania. Dalej odpowiadasz na moje pytania własnymi słowami."
       ],
       [
         "Czy gwarantujesz wyświetlenia?",
@@ -554,25 +511,18 @@ export const pl: Copy = {
         "Co miesiąc, bez długoterminowej umowy. Okres wypowiedzenia, harmonogram płatności i dane do faktury poznasz w pisemnej ofercie przed podpisaniem umowy."
       ],
       [
-        "Ile poprawek obejmuje pakiet?",
-        "Liczbę rund poprawek i terminy akceptacji ustalamy w ofercie."
-      ],
-      [
         "Czy potrzebujesz mojego hasła?",
         "Nie. Dostęp nadajesz przez Meta Business Suite. Zachowujesz kontrolę i w każdej chwili możesz go odebrać."
       ],
       [
         "A muzyka?",
         "Dobieram utwory z licencją na uzgodnione kanały. Użycie rolki w płatnej reklamie może wymagać osobnych praw."
-      ],
-      [
-        "Jestem dalej niż {km} km od Warszawy. Co wtedy?",
-        "Możemy ustalić dopłatę za dojazd albo pracować zdalnie: Ty nagrywasz, a ja Cię prowadzę."
-      ],
-      [
-        "Czy możemy pracować po angielsku?",
-        "Tak. Od pierwszej rozmowy po gotową rolkę pracuję po polsku albo po angielsku. Oba to moje języki ojczyste."
       ]
+    ],
+    "other": [
+      "Na inne pytania odpowiadam ",
+      "na Instagramie",
+      "."
     ]
   },
   "audit": {
@@ -581,12 +531,10 @@ export const pl: Copy = {
       "Spójrzmy na",
       "Twój profil."
     ],
-    "lead": "Opisz firmę i jeden cel, który chcesz osiągnąć dzięki rolkom. Po wysłaniu formularza wybierzesz termin rozmowy online. Jeśli zdecydujemy się na współpracę, dostaniesz pisemną ofertę.",
-    "lead_nobooking": "Opisz firmę i jeden cel, który chcesz osiągnąć dzięki rolkom. Po wysłaniu formularza odezwę się i ustalimy termin rozmowy online. Jeśli zdecydujemy się na współpracę, dostaniesz pisemną ofertę.",
     "steps": [
       [
         "Twój profil",
-        "Opisz firmę w formularzu."
+        "Wpisz profil i jeden cel."
       ],
       [
         "{min} minut online",
@@ -598,9 +546,9 @@ export const pl: Copy = {
       ]
     ],
     "step2_nobooking": "Ustalimy termin i omówimy jeden cel.",
+    "host": "Audyt prowadzę osobiście.",
     "f": {
       "name": "Imię i nazwisko",
-      "company": "Nazwa firmy",
       "industry": "Branża",
       "industry_opts": [
         "Wybierz opcję",
@@ -608,17 +556,14 @@ export const pl: Copy = {
         "Firma remontowa",
         "Inna branża"
       ],
-      "ig": "Link do profilu lub @nazwa",
+      "ig": "Instagram, strona albo nazwa firmy",
+      "town": "Miejscowość",
       "optional": "opcjonalnie",
-      "location": "Gdzie pracujemy?",
-      "location_opts": [
-        "Wybierz opcję",
-        "Warszawa + {km} km",
-        "Dalej, nagrania na miejscu",
-        "Współpraca zdalna"
-      ],
       "goal": "Co chcesz osiągnąć?",
-      "goal_ph": "Np. więcej rozmów z właścicielami mieszkań",
+      "goal_ph": [
+        "Np. więcej rozmów z właścicielami",
+        "Np. więcej zapytań o łazienki"
+      ],
       "package": "Pakiet",
       "package_opts": [
         "Jeszcze nie wiem",
@@ -626,14 +571,16 @@ export const pl: Copy = {
         "Partner",
         "Partner+"
       ],
+      "package_name": "pakiet {name}",
+      "known": "Już wiem:",
+      "change": "Zmień",
       "email": "E-mail",
-      "phone": "Telefon",
       "consent": [
         "Zgadzam się na kontakt w sprawie zapytania i potwierdzam zapoznanie się z ",
         "polityką prywatności",
         "."
       ],
-      "submit": "Zgłaszam się na audyt",
+      "when": "Odezwę się w ciągu {reply}.",
       "sending": "Wysyłanie…",
       "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie. Wpisane dane są nadal w formularzu.",
       "required": "Uzupełnij to pole.",
@@ -648,7 +595,6 @@ export const pl: Copy = {
     "direct": "Napisz do mnie bezpośrednio:"
   },
   "footer": {
-    "line": "Damian Kaczor, Content Partner, {domain}",
     "privacy": "Polityka prywatności",
     "instagram": "Instagram",
     "legal": "[Dane firmy: do uzupełnienia]"
@@ -662,9 +608,11 @@ export const pl: Copy = {
     "thanks_booking": "Wybierz termin {min}-minutowej rozmowy online.",
     "thanks_btn": "Wybierz termin",
     "thanks_nobooking": "Odezwę się w ciągu {reply} i ustalimy termin rozmowy.",
+    "reels": "Zobacz moje rolki na Instagramie",
     "home": "Wróć na stronę główną",
     "nf_h": [
-      "Tej strony tu nie ma."
+      "Tej strony",
+      "tu nie ma."
     ],
     "nf_p": "Adres mógł się zmienić. Wszystko, czego szukasz, jest na stronie głównej.",
     "mail_subject": "Mam Twoje zgłoszenie na bezpłatny audyt",

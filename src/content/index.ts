@@ -23,7 +23,7 @@ type PackageKey = keyof typeof site.packages;
 const isPackage = (k: string): k is PackageKey => k in site.packages;
 
 /** Runtime placeholders the page fills itself, such as "Etap {n} z {m}". Left as they are. */
-const PAGE_TOKENS = new Set(['n', 'm']);
+const PAGE_TOKENS = new Set(['n', 'm', 'name']);
 
 function fact(lang: Lang, token: string): string {
   const [head = '', ...forms] = token.split('|');

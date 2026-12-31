@@ -69,12 +69,12 @@ const fixture = (n: number): Voice[] =>
       <div class="sg-col">
         <Head text={['Headline xl', 'lit part.']} xl as="h3" />
         <Head text={['Headline', 'lit part.']} as="h3" />
-        <Head text={['Headline with one part stays Krem.']} as="h3" />
+        <Head text={['Headline on one line,', 'lit part.']} as="h3" oneLine />
         <p class="lead">Lead: one or two sentences next to or under a headline.</p>
         <p class="body">Body: supporting text in --mute, up to 60 characters a line.</p>
         <p class="label">Label: small text above a headline</p>
         <p class="note">Note: a quiet line under a block.</p>
-        <p class="mini">Mini: the smallest text, never under 13px.</p>
+        <p class="mini">Mini: the smallest text, never under 14px.</p>
         <p><a class="tlink" href="#top">Text link</a></p>
         <p><span class="dk">DK</span></p>
       </div>
@@ -132,12 +132,12 @@ const fixture = (n: number): Voice[] =>
       <h2 class="sg-h">Layout</h2>
       <Rows items={[
         ['Content', 'up to 1200px, side padding clamp(20px, 4vw, 48px), 16px at 380px and below'],
-        ['Sections', 'spacing clamp(72px, 10vw, 136px), one --line hairline on top'],
+        ['Sections', 'spacing clamp(56px, 6.7vw, 96px), one --line hairline on top'],
         ['960px', 'two columns become one, links fold into the menu'],
-        ['820px', 'phone bar on, header button off, package weeks become rows'],
+        ['820px', 'phone bar on, header button off, package rows in two columns'],
         ['600px', 'phone type and padding'],
         ['380px', 'small phones'],
-        ['Timeline', 'switches on its own panel width at 1000px (container query)'],
+        ['Timeline', 'tracks from 1000px of its own panel width, plan by person below that (container query)'],
       ]} />
     </div>
   </section>
@@ -165,8 +165,8 @@ const fixture = (n: number): Voice[] =>
   .sw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px }
   .sw li { display: grid; gap: 4px; font-size: 14px; color: var(--mute) }
   .sw i { height: 56px; margin-bottom: 6px; border-radius: var(--r-in); box-shadow: inset 0 0 0 1px var(--line2) }
-  .sw b { font: 600 14.5px/1.4 var(--fd); color: var(--ink) }
-  .mk-l { display: inline-flex; align-items: center; font-size: 15px; color: var(--mute) }
+  .sw b { font: 600 14px/1.4 var(--fd); color: var(--ink) }
+  .mk-l { display: inline-flex; align-items: center; font-size: 16px; color: var(--mute) }
   .tiles :global(.tile) { width: 44px }
-  .icons span { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--mute) }
+  .icons span { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: var(--mute) }
 </style>

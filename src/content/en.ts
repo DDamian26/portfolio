@@ -35,7 +35,7 @@ export const en: Copy = {
     ]
   ],
   "menu": "Menu",
-  "cta": "Free audit",
+  "cta": "Book a free audit",
   "hero": {
     "who": "Reels for real estate agencies and renovation firms",
     "where": "Warsaw + {km} km, remote everywhere else",
@@ -44,7 +44,6 @@ export const en: Copy = {
       "Reels every week."
     ],
     "promise": "I plan the month, write the scripts, film and edit. Then I publish the reels, and at the end of the month we look at what your clients got in touch about.",
-    "cta": "Book a free audit",
     "link": "See packages",
     "price": [
       "Partner, {n:partner|reel|reels} a month,",
@@ -52,14 +51,6 @@ export const en: Copy = {
     ],
     "shoot": "Shoot day",
     "week": "Week",
-    "fig1": [
-      "1 day",
-      "of your time on camera"
-    ],
-    "fig2": [
-      "{n:partner|reel|reels}",
-      "a month, {per:partner} every week"
-    ],
     "strip_alt": "One shoot day at the start of the month, then two reels in each of four weeks."
   },
   "process": {
@@ -67,15 +58,10 @@ export const en: Copy = {
       "You talk.",
       "I handle the rest."
     ],
-    "lead": "This is a month on the Partner package. From you: one conversation, a yes to the plan, one shoot day and a review at the end of the month. Finished reels go out every week.",
+    "lead": "This is a month on the Partner package.",
     "tracks": {
       "you": "Your part",
       "me": "My part",
-      "get": "You get"
-    },
-    "short": {
-      "you": "You",
-      "me": "Me",
       "get": "You get"
     },
     "groups": [
@@ -203,30 +189,32 @@ export const en: Copy = {
       "Editing and publishing",
       "Captions, music, graphics, covers, descriptions and posts."
     ],
-    "week_get": [
-      "{per:partner|reel|reels}",
-      "Out this week."
-    ],
     "weeks_label": "Weeks 1 to 4",
     "weeks_get": [
       "{n:partner|reel|reels}",
       "{per:partner} in each week."
     ],
+    "mine": [
+      "I study your profile",
+      "I pick the topics",
+      "I write the scripts",
+      "I bring the kit and lights",
+      "Editing and publishing",
+      "Report"
+    ],
+    "gets": "Direction, a monthly plan, {n:partner|reel|reels}, then a report and a plan for the month ahead.",
     "ghost": "From you, only quick approvals",
     "scrub": "Stage of the month",
-    "hint": "Move the marker to see each stage.",
-    "step_of": "Stage {n} of {m}",
-    "note": "Partner: {n:partner|reel|reels} a month, {per:partner} a week, plus {carousels:partner|carousel|carousels}. On Start, filming takes up to 3 hours."
+    "step_of": "Stage {n} of {m}"
   },
   "work": {
     "h2": [
       "The same footage.",
       "Two versions."
     ],
-    "lead": "Press and hold a reel to see the original. Let go and my edit comes back.",
     "raw": "Original",
     "edit": "My edit",
-    "hold": "Hold to see the original",
+    "hold": "Press and hold a reel to see the original.",
     "switch": "Which version",
     "shorter": "{n} s shorter",
     "moments": "What changed",
@@ -316,9 +304,9 @@ export const en: Copy = {
   },
   "packages": {
     "h2": [
-      "Plan your month."
+      "Plan",
+      "your month."
     ],
-    "lead": "Choose how many reels you want a month. One tile is one reel.",
     "control": "How many reels a month?",
     "badge": "Recommended",
     "niche_label": "Example topics for:",
@@ -366,7 +354,7 @@ export const en: Copy = {
         "rows": [
           "One shoot day",
           "A monthly conversation, one shared goal and scripts",
-          "Everything in Start, plus 1 or 2 animated graphics per reel",
+          "Captions, sound effects, music, colour and 1 or 2 animated graphics per reel",
           "{carousels:partner} a month, included",
           "A report every month"
         ],
@@ -380,8 +368,8 @@ export const en: Copy = {
         "cta": "Ask about Partner+",
         "rows": [
           "One shoot day",
-          "Everything in Partner, plus a quarterly strategy review",
-          "Everything in Partner, plus 2 to 4 story-led reels with animated graphics",
+          "A monthly conversation, one shared goal, scripts and a quarterly strategy review",
+          "Captions, sound effects, music, colour and 1 or 2 animated graphics per reel. Between 2 and 4 of the reels tell a story.",
           "{carousels:plus} a month, included",
           "A report, Instagram Stories from the shoot day and a profile review"
         ],
@@ -418,7 +406,7 @@ export const en: Copy = {
         "What to have ready for a first quote"
       ]
     },
-    "terms": "You pay monthly, with no long-term contract. Travel up to {km} km beyond Warsaw's city limits is included.",
+    "terms": "You pay monthly, with no long-term contract.",
     "addons_h": "Add-ons",
     "addons": [
       [
@@ -428,61 +416,35 @@ export const en: Copy = {
       [
         "A carousel, one post with several slides",
         "{price:carousel} net per carousel"
-      ],
-      [
-        "An extra reel from the same shoot day",
-        "Priced individually"
-      ],
-      [
-        "An extra agent, four reels in the same session",
-        "Priced individually"
-      ],
-      [
-        "A gimbal walk-through of a property, 60 to 90 seconds",
-        "Priced individually"
-      ],
-      [
-        "An extra shoot day for more than {n:plus} reels",
-        "Priced individually"
-      ],
-      [
-        "Travel more than {km} km beyond Warsaw's city limits",
-        "A per-kilometre rate agreed up front"
       ]
     ],
+    "addons_other": "I price an extra reel, a second agent, a walk-through of a property and an extra shoot day separately.",
     "price_note": "net / month",
+    "price_from": "from {n}",
     "quote": "Priced individually",
     "quote_note": "agreed before we film"
   },
   "where": {
     "h2": [
-      "Where we film"
+      "Where",
+      "we film"
     ],
     "rows": [
       [
-        "site",
-        "On site",
-        "Warsaw + {km} km",
-        "I bring the kit and run the shoot. Travel up to {km} km beyond the city limits is included."
-      ],
-      [
         "travel",
-        "With travel",
         "Further than {km} km",
-        "Tell me where you are. I confirm the per-kilometre rate in the offer before you book."
+        "I confirm the per-kilometre rate in the offer before you book."
       ],
       [
         "remote",
         "Remote",
-        "You film, I guide you",
-        "You get a filming guide, a 15-minute setup call and notes on your first take. Footage reaches me through a shared folder. Planning, editing, publishing and the report stay with me. The same set-up works for real estate, renovation and construction firms in the UK, the US, Canada, Australia and New Zealand."
+        "You film, I guide you. You get a filming guide, a 15-minute setup call and notes on your first take. Planning, editing, publishing and the report stay with me. The same set-up works for real estate, renovation and construction firms in the UK, the US, Canada, Australia and New Zealand."
       ]
     ],
     "map": {
       "city": "Warsaw",
       "ring": "{km} km beyond the city limits, travel included",
       "far": "further: a per-kilometre rate",
-      "remote": "remote: from anywhere",
       "alt": "Map: Warsaw in the middle, around it the area up to {km} km beyond the city limits with travel included, a per-kilometre rate beyond that, and remote work everywhere else.",
       "pick": "Point to a place on the map or choose a town.",
       "choose": "Choose a town",
@@ -493,12 +455,11 @@ export const en: Copy = {
     }
   },
   "about": {
-    "label": "About",
     "h2": [
       "From the building site",
       "to the camera."
     ],
-    "p1": "I'm Damian Kaczor. I was born in Poland, spent 20 years in the UK and came back to Warsaw.",
+    "lead": "I know the difference between an empty room on a floor plan and a room with three crews working in it. I help you put your experience into words and show it in a way your next client will understand.",
     "rows": [
       [
         "Sales",
@@ -510,40 +471,36 @@ export const en: Copy = {
       ],
       [
         "Languages",
-        "Polish and English, both native"
+        "Polish and English, both native. I spent 20 years in the UK."
       ],
       [
         "Degree",
         "MSc, King's College London"
       ]
     ],
-    "p2": "I know the difference between an empty room on a floor plan and a room with three crews working in it. I help you put your experience into words and show it in a way your next client will understand.",
-    "caption": "Damian Kaczor, Warsaw and London",
     "portrait_alt": "Damian Kaczor",
     "portrait_ph": "Space for a portrait"
   },
   "voices": {
     "h2": [
-      "Client feedback"
+      "Client",
+      "feedback"
     ],
     "slot": "Space for a client's words: one sentence on the result, a name and a firm."
   },
   "faq": {
     "h2": [
-      "Questions about working together"
+      "Questions about",
+      "working together"
     ],
     "items": [
       [
         "I'm no good at talking to a camera. What then?",
-        "I guide you through the shoot. You learn the first line, and we shape the rest in conversation."
+        "I guide you through the shoot. You only learn the first line, then you answer my questions in your own words."
       ],
       [
         "How much of my time will it take?",
         "One conversation, one shoot day a month and a few quick approvals. On Start the session takes up to three hours."
-      ],
-      [
-        "Do I have to learn a script?",
-        "Only the first line. After that you answer my questions in your own words."
       ],
       [
         "Do you guarantee views?",
@@ -554,25 +511,18 @@ export const en: Copy = {
         "Monthly, with no long-term contract. The notice period, the payment schedule and the invoice details are in the written offer you get before signing."
       ],
       [
-        "How many rounds of changes are included?",
-        "We set the number of rounds and the approval deadlines in the offer."
-      ],
-      [
         "Do you need my password?",
         "No. You give access through Meta Business Suite. You stay in control and can remove it at any time."
       ],
       [
         "What about music?",
         "I choose tracks licensed for publishing on the channels we agree. Using a reel in paid advertising may need separate rights."
-      ],
-      [
-        "I'm more than {km} km from Warsaw, or not in Poland at all. What then?",
-        "Near Warsaw we can agree a travel charge. Anywhere else we work remotely: you film with my guide, and I plan, script, edit and publish."
-      ],
-      [
-        "Can everything be done in English?",
-        "Yes. From the first call to the finished reel I work in English or Polish, both at native level."
       ]
+    ],
+    "other": [
+      "I answer other questions ",
+      "on Instagram",
+      "."
     ]
   },
   "audit": {
@@ -581,12 +531,10 @@ export const en: Copy = {
       "Let's look at",
       "your profile."
     ],
-    "lead": "Tell me about your firm and the one goal you want reels to help you reach. After you send the form, you pick a time for an online call. If we decide to work together, you get a written offer.",
-    "lead_nobooking": "Tell me about your firm and the one goal you want reels to help you reach. After you send the form, I'll get in touch to set up an online call. If we decide to work together, you get a written offer.",
     "steps": [
       [
         "Your profile",
-        "Describe your firm in the form."
+        "Give me your profile and one goal."
       ],
       [
         "{min} minutes online",
@@ -598,9 +546,9 @@ export const en: Copy = {
       ]
     ],
     "step2_nobooking": "We set a time and talk through one goal.",
+    "host": "I run the audit myself.",
     "f": {
       "name": "Full name",
-      "company": "Company name",
       "industry": "Industry",
       "industry_opts": [
         "Choose an option",
@@ -608,17 +556,14 @@ export const en: Copy = {
         "Renovation firm",
         "Other"
       ],
-      "ig": "Profile link or @handle",
+      "ig": "Instagram, website or company name",
+      "town": "Town",
       "optional": "optional",
-      "location": "Where do we work?",
-      "location_opts": [
-        "Choose an option",
-        "Warsaw + {km} km",
-        "Further away, filming on site",
-        "Remote"
-      ],
       "goal": "What do you want to achieve?",
-      "goal_ph": "E.g. more conversations with flat owners",
+      "goal_ph": [
+        "E.g. more calls from flat owners",
+        "E.g. more bathroom enquiries"
+      ],
       "package": "Package",
       "package_opts": [
         "Not sure yet",
@@ -626,14 +571,16 @@ export const en: Copy = {
         "Partner",
         "Partner+"
       ],
+      "package_name": "{name} package",
+      "known": "I already know:",
+      "change": "Change",
       "email": "Email",
-      "phone": "Phone",
       "consent": [
         "I agree to be contacted about this enquiry and confirm I have read the ",
         "privacy policy",
         "."
       ],
-      "submit": "Request my audit",
+      "when": "I will reply within {reply}.",
       "sending": "Sending…",
       "error": "Your request could not be sent. Please try again. Everything you typed is still in the form.",
       "required": "Please fill this in.",
@@ -648,7 +595,6 @@ export const en: Copy = {
     "direct": "Write to me directly:"
   },
   "footer": {
-    "line": "Damian Kaczor, Content Partner, {domain}",
     "privacy": "Privacy policy",
     "instagram": "Instagram",
     "legal": "[Company details: to be added]"
@@ -662,9 +608,11 @@ export const en: Copy = {
     "thanks_booking": "Pick a time for the {min}-minute online call.",
     "thanks_btn": "Pick a time",
     "thanks_nobooking": "I will reply within {reply} and we will set up the call.",
+    "reels": "See my reels on Instagram",
     "home": "Back to the home page",
     "nf_h": [
-      "This page is not here."
+      "This page",
+      "is not here."
     ],
     "nf_p": "The address may have changed. Everything you need is on the home page.",
     "mail_subject": "Your free audit request is in",

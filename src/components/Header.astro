@@ -1,12 +1,13 @@
 ---
 /**
- * Header: sticky, 68px, with the page playhead on its hairline.
+ * Header: sticky, 68px. The menu marks the section on screen, and the audit button turns into an
+ * outline while another green button is in view (scripts/header.ts, scripts/bar.ts).
  * At 960px and below the links fold into a menu built on details and summary (opens without
  * JavaScript). At 820px and below the audit button leaves: the phone bar takes over.
  */
 import { getCopy, type Lang } from '../content';
 import { routes } from '../lib/routes';
-import { onPage } from '../lib/sections';
+import { inOrder, onPage } from '../lib/sections';
 import Btn from './parts/Btn.astro';
 import Icon from './parts/Icon.astro';
 
@@ -16,12 +17,14 @@ interface Props {
   altPath: string;
   /** On the home page section links are plain anchors; elsewhere they lead home. */
   onHome: boolean;
+  /** Off on the thank-you page: whoever reads it has just asked for the audit. */
+  cta?: boolean;
 }
-const { lang, altPath, onHome } = Astro.props;
+const { lang, altPath, onHome, cta = true } = Astro.props;
 const t = getCopy(lang);
 const home = routes.home[lang];
 const at = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
-const links = t.nav.filter(([id]) => onPage(id));
+const links = inOrder(t.nav).filter(([id]) => onPage(id));
 const langLink = (l: Lang) => (l === lang ? Astro.url.pathname : altPath);
 ---
 <header class="mast">
@@ -32,13 +35,12 @@ const langLink = (l: Lang) => (l === lang ? Astro.url.pathname : altPath);
       <a href={langLink('pl')} lang="pl" hreflang="pl" aria-current={lang === 'pl' ? 'page' : undefined}>PL<span class="sr"> Polski</span></a>
       <a href={langLink('en')} lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN<span class="sr"> English</span></a>
     </nav>
-    <Btn acc size="sm" class="mast-cta" href={at('audit')}>{t.cta}</Btn>
+    {cta && <Btn acc size="sm" class="mast-cta" href={at('audit')}>{t.cta}</Btn>}
     <details class="menu" data-menu>
       <summary aria-label={t.menu}><Icon name="menu" /></summary>
-      <nav aria-label={t.menu}>{links.map(([id, label]) => <a href={at(id)}>{label}</a>)}<Btn acc href={at('audit')}>{t.cta}</Btn></nav>
+      <nav aria-label={t.menu}>{links.map(([id, label]) => <a href={at(id)}>{label}</a>)}{cta && <Btn acc href={at('audit')}>{t.cta}</Btn>}</nav>
     </details>
   </div>
-  <div class="progress" aria-hidden="true"><i data-progress></i></div>
 </header>
 
 <script>
@@ -47,29 +49,30 @@ const langLink = (l: Lang) => (l === lang ? Astro.url.pathname : altPath);
 </script>
 
 <style>
-  .mast { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line) }
+  .mast { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line) }
   .mast-in { display: flex; align-items: center; gap: 24px; height: var(--mast) }
   .brand { position: relative; display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none }
   /* Not in the reference: a 44px tall target for a finger, invisible. */
   .brand::after { content: ""; position: absolute; inset: -5px 0 }
   .brand-t { display: grid }
   .brand-t b { font: 600 16px/1.2 var(--fd); letter-spacing: -.01em; white-space: nowrap }
-  .brand-t small { font-size: 13px; line-height: 1.2; color: var(--mute) }
+  .brand-t small { font-size: 14px; line-height: 1.2; color: var(--mute) }
   .nav { display: flex; gap: 26px }
-  .nav a { font: 500 15px/1 var(--ft); color: var(--mute); text-decoration: none; transition: color .18s }
+  .nav a { font: 500 16px/1 var(--ft); color: var(--mute); text-decoration: none; text-underline-offset: 8px; transition: color .18s }
   .nav a:hover { color: var(--ink) }
+  .nav a[aria-current] { color: var(--ink); text-decoration-line: underline; text-decoration-thickness: 2px }
   .langs { display: flex }
-  .langs a { position: relative; display: grid; place-items: center; min-width: 36px; height: 44px; font: 600 13px/1 var(--ft); color: var(--dim); text-decoration: none }
+  .langs a { position: relative; display: grid; place-items: center; min-width: 36px; height: 44px; font: 600 14px/1 var(--ft); color: var(--dim); text-decoration: none }
   .langs a:hover { color: var(--ink) }
   .langs a[aria-current] { color: var(--acc) }
   .langs a[aria-current]::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 8px; height: 2px; border-radius: 2px; background: var(--acc) }
-  .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none }
-  .progress i { display: block; height: 1px; width: calc(var(--p, 0) * 100%); background: var(--acc); box-shadow: 0 0 12px var(--glow) }
+  .mast :global(.mast-cta.quiet) { background: var(--card2); border-color: var(--line2); color: var(--ink); box-shadow: none }
   .menu { display: none; position: relative }
   .menu summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-btn); cursor: pointer; color: var(--ink) }
   .menu summary::-webkit-details-marker { display: none }
   .menu nav { position: absolute; right: 0; top: 54px; width: min(300px, 86vw); display: grid; gap: 4px; padding: 14px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line2); box-shadow: 0 24px 60px rgba(0, 0, 0, .6) }
-  .menu nav a:not(.btn) { padding: 12px 10px; border-radius: 10px; font: 500 17px/1.2 var(--ft); text-decoration: none }
+  .menu nav a:not(.btn) { padding: 12px 10px; border-radius: 10px; font: 500 18px/1.2 var(--ft); text-decoration: none }
+  .menu nav a[aria-current] { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 6px }
   .menu nav :global(.btn) { margin-top: 8px }
 
   @media (max-width: 960px) {

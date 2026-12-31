@@ -7,6 +7,6 @@ import { site } from '../config/site';
 
 const lang = 'pl';
 ---
-<Base lang={lang} title={`${privacy[lang].h1[0]} | ${site.name}`} description={privacy[lang].intro} altPath={routes.privacy.en}>
+<Base lang={lang} title={`${privacy[lang].h1.join(' ')} | ${site.name}`} description={privacy[lang].intro} altPath={routes.privacy.en}>
   <PrivacyPolicy lang={lang} />
 </Base>

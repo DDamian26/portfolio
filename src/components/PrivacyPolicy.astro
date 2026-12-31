@@ -14,7 +14,7 @@ const p = privacy[lang];
 const ty = (s: string) => typo(s, lang);
 ---
 <SmallPage>
-  <Head text={p.h1} as="h1" />
+  <Head text={p.h1} as="h1" oneLine />
   <p class="lead">{ty(p.intro)}</p>
   {p.blocks.map((b) => (
     <section class="pp">

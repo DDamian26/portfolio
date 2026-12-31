@@ -8,6 +8,6 @@ import { site } from '../../config/site';
 const lang = 'en';
 const t = getCopy(lang);
 ---
-<Base lang={lang} title={`${t.small.thanks_h.join(' ')} | ${site.name}`} description={t.small.thanks_h.join(' ')} altPath={routes.thanks.pl} noindex>
+<Base lang={lang} title={`${t.small.thanks_h.join(' ')} | ${site.name}`} description={t.small.thanks_h.join(' ')} altPath={routes.thanks.pl} noindex cta={false}>
   <ThankYou lang={lang} />
 </Base>

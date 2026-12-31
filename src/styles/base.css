@@ -6,7 +6,7 @@
 *::before,
 *::after { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--ft); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--ft); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility }
 /* The ground: one forest light from the top right, on a fixed layer (never background-attachment: fixed). */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 50% at 70% 0%, color-mix(in srgb, var(--deep) 30%, transparent), transparent 70%) }
 a { color: inherit }
@@ -23,14 +23,19 @@ h4 { margin: 0; font-family: var(--fd); text-wrap: balance }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 html:not(.js) .js-only { display: none }
 .shell { max-width: 1200px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px) }
-.sec { padding-block: clamp(72px, 10vw, 136px); border-top: 1px solid var(--line); scroll-margin-top: var(--mast) }
+/* The section's own padding already clears the header, so a jump stops 20px down and the heading lands 48px under the bar. */
+.sec { padding-block: clamp(56px, 6.7vw, 96px); border-top: 1px solid var(--line); scroll-margin-top: 20px }
 .skip { position: absolute; left: 12px; top: -64px; z-index: 99; padding: 12px 16px; border-radius: var(--r-btn); background: var(--ink); color: var(--paper-ink); font-weight: 600; text-decoration: none }
 .skip:focus { top: 12px }
 
 /* type */
-.say { font: 700 clamp(34px, 5.2vw, 64px)/1.04 var(--fd); letter-spacing: -.03em }
+/* Inter Tight is already spaced for headlines: tighter than this and Polish letters touch. */
+.say { font: 700 clamp(32px, 4vw, 56px)/1.06 var(--fd); letter-spacing: 0 }
 .say > span { display: block }
-.say-xl { font-size: clamp(42px, 7.6vw, 104px); line-height: .98; letter-spacing: -.036em }
+/* One short phrase on one line. Where it is too long for that, the lit words move down together. */
+.say-line > span { display: inline }
+.say-line > .lit { display: inline-block }
+.say-xl { font-size: clamp(42px, 7.1vw, 100px); line-height: 1.02; letter-spacing: -.018em; word-spacing: .05em }
 .lit {
   width: fit-content; color: var(--acc); text-shadow: 0 0 28px color-mix(in srgb, var(--acc) 28%, transparent);
   padding: 0 .3em; margin: 0 -.3em;
@@ -39,16 +44,17 @@ html:not(.js) .js-only { display: none }
 .lead { font-size: clamp(18px, 1.55vw, 20px); line-height: 1.5; color: var(--mute); max-width: 46ch }
 .body { color: var(--mute); max-width: 60ch }
 .label { font: 500 14px/1.4 var(--ft); color: var(--mute); margin-bottom: 14px }
-.note { margin-top: 20px; font-size: 15px; color: var(--mute) }
+.note { margin-top: 20px; font-size: 16px; color: var(--mute) }
 .mini { font: 500 14px/1.4 var(--ft); color: var(--dim) }
 .tlink { color: var(--mute); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 5px; transition: color .18s, text-decoration-color .18s }
 .tlink:hover { color: var(--ink); text-decoration-color: var(--ink) }
 /* Not in the reference: an invisible layer makes each text link at least 44px tall to a finger (brief, section 10). The look is unchanged. */
 .tlink { position: relative }
-.tlink::after { content: ""; position: absolute; inset: -11px 0 }
+.tlink::after { content: ""; position: absolute; inset: -13px 0 }
 
 /* section layouts shared by several sections */
-.sec-head { display: grid; grid-template-columns: 7fr 5fr; gap: 20px clamp(24px, 5vw, 72px); align-items: end; margin-bottom: clamp(30px, 4.6vw, 56px) }
+.sec-head { display: grid; grid-template-columns: 7fr 5fr; gap: 20px clamp(24px, 5vw, 72px); align-items: end; margin-bottom: clamp(26px, 3.2vw, 44px) }
+.sec-head.solo { grid-template-columns: 1fr }
 .split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 6vw, 88px); align-items: start }
 
 @media (max-width: 960px) {
@@ -57,10 +63,17 @@ html:not(.js) .js-only { display: none }
   .sec-head { align-items: start }
 }
 @media (max-width: 600px) {
-  body { font-size: 16px }
+  .sec { scroll-margin-top: 33px }
+  /* The longest line of the first screen, "Jeden dzień nagrań.", fills the column on every phone. */
+  .say-xl { font-size: calc((100vw - 40px) / 9.3) }
 }
 @media (max-width: 380px) {
   .shell { padding-inline: 16px }
+  .say-xl { font-size: calc((100vw - 32px) / 9.3) }
+}
+/* Low laptop windows: the first screen still shows the button and the strip. */
+@media (min-width: 961px) and (max-height: 700px) {
+  .say-xl { font-size: 80px }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
