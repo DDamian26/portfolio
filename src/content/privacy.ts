@@ -3,8 +3,8 @@
  *
  * The controller is Damian as a private person until he opens a company (site.legal); a lawyer or
  * accountant checks the policy then (LAUNCH-CHECKLIST.md). Damian confirmed both pages on
- * 4 December 2026 (site.flags.privacyReviewed); without that flag the launch guard stops a
- * production build. The "last updated" date is the build date.
+ * 4 December 2026, and again on 31 December 2026 (site.flags.privacyReviewed); without that flag
+ * the launch guard stops a production build. The "last updated" date is the build date.
  * Every string here is new (not in design-reference/content): listed in the pull request.
  */
 import { site } from '../config/site';
