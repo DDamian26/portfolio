@@ -453,12 +453,11 @@ export const en: Copy = {
     }
   },
   "about": {
-    "label": "About",
     "h2": [
       "From the building site",
       "to the camera."
     ],
-    "p1": "I'm Damian Kaczor. I was born in Poland, spent 20 years in the UK and came back to Warsaw.",
+    "lead": "I know the difference between an empty room on a floor plan and a room with three crews working in it. I help you put your experience into words and show it in a way your next client will understand.",
     "rows": [
       [
         "Sales",
@@ -470,15 +469,13 @@ export const en: Copy = {
       ],
       [
         "Languages",
-        "Polish and English, both native"
+        "Polish and English, both native. I spent 20 years in the UK."
       ],
       [
         "Degree",
         "MSc, King's College London"
       ]
     ],
-    "p2": "I know the difference between an empty room on a floor plan and a room with three crews working in it. I help you put your experience into words and show it in a way your next client will understand.",
-    "caption": "Damian Kaczor, Warsaw and London",
     "portrait_alt": "Damian Kaczor",
     "portrait_ph": "Space for a portrait"
   },
@@ -495,15 +492,11 @@ export const en: Copy = {
     "items": [
       [
         "I'm no good at talking to a camera. What then?",
-        "I guide you through the shoot. You learn the first line, and we shape the rest in conversation."
+        "I guide you through the shoot. You only learn the first line, then you answer my questions in your own words."
       ],
       [
         "How much of my time will it take?",
         "One conversation, one shoot day a month and a few quick approvals. On Start the session takes up to three hours."
-      ],
-      [
-        "Do I have to learn a script?",
-        "Only the first line. After that you answer my questions in your own words."
       ],
       [
         "Do you guarantee views?",
@@ -514,25 +507,18 @@ export const en: Copy = {
         "Monthly, with no long-term contract. The notice period, the payment schedule and the invoice details are in the written offer you get before signing."
       ],
       [
-        "How many rounds of changes are included?",
-        "We set the number of rounds and the approval deadlines in the offer."
-      ],
-      [
         "Do you need my password?",
         "No. You give access through Meta Business Suite. You stay in control and can remove it at any time."
       ],
       [
         "What about music?",
         "I choose tracks licensed for publishing on the channels we agree. Using a reel in paid advertising may need separate rights."
-      ],
-      [
-        "I'm more than {km} km from Warsaw, or not in Poland at all. What then?",
-        "Near Warsaw we can agree a travel charge. Anywhere else we work remotely: you film with my guide, and I plan, script, edit and publish."
-      ],
-      [
-        "Can everything be done in English?",
-        "Yes. From the first call to the finished reel I work in English or Polish, both at native level."
       ]
+    ],
+    "other": [
+      "I answer other questions ",
+      "on Instagram",
+      "."
     ]
   },
   "audit": {

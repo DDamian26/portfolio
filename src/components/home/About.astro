@@ -19,14 +19,11 @@ const a = getCopy(lang).about;
   <div class="shell about">
     <figure class="portrait">
       <Picture src={portrait} formats={['avif']} fallbackFormat="webp" alt={a.portrait_alt} />
-      <figcaption>{a.caption}</figcaption>
     </figure>
     <div class="about-t">
-      <p class="label">{a.label}</p>
-      <Head text={a.h2} />
-      <p class="lead">{a.p1}</p>
+      <Head text={a.h2} lit={false} />
+      <p class="lead">{a.lead}</p>
       <Rows items={a.rows} class="about-rows" />
-      <p class="body">{a.p2}</p>
     </div>
   </div>
 </section>
@@ -40,11 +37,9 @@ const a = getCopy(lang).about;
     width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 12%; border-radius: var(--r); border: 1px solid var(--line);
     background: radial-gradient(70% 55% at 50% 34%, color-mix(in srgb, var(--acc) 20%, transparent), transparent 72%), linear-gradient(180deg, var(--portrait-hi), var(--deep))
   }
-  .portrait figcaption { margin-top: 12px; font-size: 14px; color: var(--dim) }
   .about-t { display: grid; gap: 22px }
-  .about-t .label { margin-bottom: -8px }
+  .about-t .lead { max-width: 52ch }
   .about-t :global(.about-rows .r) { grid-template-columns: 118px 1fr; padding: 13px 0 }
-  .about-t :global(.about-rows dd) { font-size: 16px }
 
   @media (max-width: 960px) {
     .about { grid-template-columns: minmax(0, 1fr) }

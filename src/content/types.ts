@@ -141,17 +141,14 @@ export type Copy = {
     };
   };
   readonly about: {
-    readonly label: string;
     readonly h2: Head;
-    readonly p1: string;
+    readonly lead: string;
     readonly rows: readonly Pair[];
-    readonly p2: string;
-    readonly caption: string;
     readonly portrait_alt: string;
     readonly portrait_ph: string;
   };
   readonly voices: { readonly h2: Head; readonly slot: string };
-  readonly faq: { readonly h2: Head; readonly items: readonly Pair[] };
+  readonly faq: { readonly h2: Head; readonly items: readonly Pair[]; readonly other: readonly [string, string, string] };
   readonly audit: {
     readonly label: string;
     readonly h2: Head;

@@ -453,12 +453,11 @@ export const pl: Copy = {
     }
   },
   "about": {
-    "label": "O mnie",
     "h2": [
       "Z placu budowy",
       "przed kamerę."
     ],
-    "p1": "Nazywam się Damian Kaczor. Pochodzę z Polski, 20 lat spędziłem w Wielkiej Brytanii i wróciłem do Warszawy.",
+    "lead": "Wiem, jaka jest różnica między pustym pokojem na rzucie a pokojem, w którym pracują trzy ekipy. Pomagam Ci ubrać doświadczenie w słowa i pokazać je tak, żeby zrozumiał je kolejny klient.",
     "rows": [
       [
         "Sprzedaż",
@@ -470,15 +469,13 @@ export const pl: Copy = {
       ],
       [
         "Języki",
-        "Polski i angielski, oba ojczyste"
+        "Polski i angielski, oba ojczyste. W Wielkiej Brytanii spędziłem 20 lat."
       ],
       [
         "Dyplom",
         "MSc, King's College London"
       ]
     ],
-    "p2": "Wiem, jaka jest różnica między pustym pokojem na rzucie a pokojem, w którym pracują trzy ekipy. Pomagam Ci ubrać doświadczenie w słowa i pokazać je tak, żeby zrozumiał je kolejny klient.",
-    "caption": "Damian Kaczor, Warszawa i Londyn",
     "portrait_alt": "Damian Kaczor",
     "portrait_ph": "Miejsce na portret"
   },
@@ -495,15 +492,11 @@ export const pl: Copy = {
     "items": [
       [
         "Nie umiem mówić do kamery. Co wtedy?",
-        "Prowadzę Cię podczas nagrań. Uczysz się pierwszego zdania, a resztę układamy w rozmowie."
+        "Prowadzę Cię podczas nagrań. Uczysz się tylko pierwszego zdania, a dalej odpowiadasz na moje pytania własnymi słowami."
       ],
       [
         "Ile mojego czasu to zajmie?",
         "Jedna rozmowa, jeden dzień nagrań w miesiącu i krótkie akceptacje. W pakiecie Start sesja trwa do trzech godzin."
-      ],
-      [
-        "Czy muszę uczyć się scenariusza?",
-        "Tylko pierwszego zdania. Dalej odpowiadasz na moje pytania własnymi słowami."
       ],
       [
         "Czy gwarantujesz wyświetlenia?",
@@ -514,25 +507,18 @@ export const pl: Copy = {
         "Co miesiąc, bez długoterminowej umowy. Okres wypowiedzenia, harmonogram płatności i dane do faktury poznasz w pisemnej ofercie przed podpisaniem umowy."
       ],
       [
-        "Ile poprawek obejmuje pakiet?",
-        "Liczbę rund poprawek i terminy akceptacji ustalamy w ofercie."
-      ],
-      [
         "Czy potrzebujesz mojego hasła?",
         "Nie. Dostęp nadajesz przez Meta Business Suite. Zachowujesz kontrolę i w każdej chwili możesz go odebrać."
       ],
       [
         "A muzyka?",
         "Dobieram utwory z licencją na uzgodnione kanały. Użycie rolki w płatnej reklamie może wymagać osobnych praw."
-      ],
-      [
-        "Jestem dalej niż {km} km od Warszawy. Co wtedy?",
-        "Możemy ustalić dopłatę za dojazd albo pracować zdalnie: Ty nagrywasz, a ja Cię prowadzę."
-      ],
-      [
-        "Czy możemy pracować po angielsku?",
-        "Tak. Od pierwszej rozmowy po gotową rolkę pracuję po polsku albo po angielsku. Oba to moje języki ojczyste."
       ]
+    ],
+    "other": [
+      "Na inne pytania odpowiadam ",
+      "na Instagramie",
+      "."
     ]
   },
   "audit": {
