@@ -1,8 +1,9 @@
 ---
 /**
  * 6.1 Hero and the month strip. Answers "is this for me" and "what do I get" before any scroll.
- * The strip rests filled. When it comes into view a playhead sweeps once and each tile fills as
- * the line passes it (scripts/strip.ts). Without JavaScript or with reduced motion: the finished strip.
+ * Changed on 31 December 2026 at Damian's request: the visitor presses their trade, and each of the
+ * eight tiles answers a press with a topic for it (scripts/strip.ts). The trade goes with them to
+ * the form. Without JavaScript the strip is a still picture of the month with a description.
  */
 import { getCopy, type Lang } from '../../content';
 import { site } from '../../config/site';
@@ -10,7 +11,7 @@ import { two } from '../../lib/format';
 import Head from '../parts/Head.astro';
 import Btn from '../parts/Btn.astro';
 import Panel from '../parts/Panel.astro';
-import Mark from '../parts/Mark.astro';
+import Seg from '../parts/Seg.astro';
 import Tile from '../parts/Tile.astro';
 
 interface Props {
@@ -18,32 +19,33 @@ interface Props {
 }
 const t = getCopy(Astro.props.lang);
 const h = t.hero;
+const k = t.packages;
 const { n, per } = site.packages.partner;
 const weeks = Array.from({ length: n / per }, (_, w) => Array.from({ length: per }, (_, i) => two(w * per + i + 1)));
-// "8 rolek": the number is wrapped so the sweep can count up to it.
-const [, count = '', noun = ''] = h.fig2[0].match(/^(\d+)(.*)$/) ?? [];
 ---
 <section class="hero" id="top">
   <div class="shell">
-    <p class="hero-meta"><span>{h.who}</span><span>{h.where}</span></p>
+    <p class="hero-meta"><b>{h.who}</b><span>{h.where}</span></p>
     <Head as="h1" xl text={h.h1} class="hero-h1" />
     <div class="hero-row">
       <div class="hero-copy">
         <p class="lead">{h.promise}</p>
-        <div class="actions" data-hero-actions><Btn acc size="lg" href="#audit">{h.cta}</Btn><a class="tlink" href="#packages">{h.link}</a></div>
+        <div class="actions" data-hero-actions><Btn acc size="lg" href="#audit">{t.cta}</Btn><a class="tlink" href="#packages">{h.link}</a></div>
         <p class="price-line">{h.price[0]} <b>{h.price[1]}</b></p>
       </div>
-      <Panel class="strip" data-strip>
+      <Panel class="strip" data-strip data-reel={t.work.reel}>
+        <div class="strip-top js-only">
+          <span id="strip-for">{k.niche_label}</span>
+          <Seg role="group" aria-labelledby="strip-for">{k.niches.map(([key, label], i) => <button type="button" data-trade={key} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}</Seg>
+        </div>
         <div class="strip-grid" role="img" aria-label={h.strip_alt}>
           <span class="strip-lab" aria-hidden="true">{h.shoot}</span>
           {weeks.map((_, w) => <span class="strip-lab" aria-hidden="true">{h.week} {w + 1}</span>)}
           <div class="shoot"></div>
           {weeks.map((tiles) => <div class="wk">{tiles.map((num) => <Tile n={num} />)}</div>)}
-          <i class="ph"></i>
         </div>
-        <div class="strip-figs">
-          <p class="fig"><b><Mark role="you" />{h.fig1[0]}</b><span>{h.fig1[1]}</span></p>
-          <p class="fig"><b><Mark role="get" /><span><span data-count={count}>{count}</span>{noun}</span></b><span>{h.fig2[1]}</span></p>
+        <div class="strip-topic js-only" aria-live="polite">
+          {k.niches.map(([key], i) => k.topics[key].slice(0, n).map((topic, s) => <p data-topic={`${key}-${s}`} hidden={i > 0 || s > 0}><b>{t.work.reel} {two(s + 1)}</b><span>{topic}</span></p>))}
         </div>
       </Panel>
     </div>
@@ -56,12 +58,15 @@ const [, count = '', noun = ''] = h.fig2[0].match(/^(\d+)(.*)$/) ?? [];
 </script>
 
 <style>
-  .hero { padding-block: clamp(36px, 5.5vw, 72px) clamp(56px, 8vw, 104px) }
-  .hero-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; margin-bottom: clamp(20px, 3vw, 34px); font: 500 14px/1.4 var(--ft); color: var(--mute) }
+  .hero { padding-block: clamp(32px, 4.4vw, 60px) clamp(48px, 6.7vw, 88px) }
+  .hero-meta { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; margin-bottom: clamp(20px, 3vw, 34px); font: 500 16px/1.4 var(--ft); color: var(--mute) }
+  .hero-meta b { font-size: 18px; font-weight: 600; color: var(--ink) }
+  /* The R of the second line stands under the J of the first: its drawing starts further from the edge. */
+  .hero :global(.hero-h1 .lit) { margin-left: -.34em }
   .hero-row { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 72px); align-items: end; margin-top: clamp(28px, 4.4vw, 56px) }
   .hero-copy { display: grid; gap: 26px }
   .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px }
-  .price-line { font-size: 15px; color: var(--mute) }
+  .price-line { color: var(--mute) }
   .price-line b { font-weight: 600; color: var(--ink); white-space: nowrap }
   /* Hero entrance: rise 14px and fade in, 80ms apart, once. */
   .hero :global(.hero-h1),
@@ -72,35 +77,49 @@ const [, count = '', noun = ''] = h.fig2[0].match(/^(\d+)(.*)$/) ?? [];
   .hero :global(.strip) { animation-delay: .16s }
   @keyframes rise { from { opacity: 0; transform: translateY(14px) } }
 
-  .hero :global(.strip) { --th: 78px; padding: 20px 22px 18px }
-  .strip-grid { position: relative; display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); gap: 10px 16px }
-  .strip-lab { font: 500 13px/1.3 var(--ft); color: var(--dim); white-space: nowrap }
+  .hero :global(.strip) { --th: 78px; --gw: 16px; --gt: 6px; padding: 18px 22px }
+  .strip-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 18px; font: 500 14px/1.3 var(--ft); color: var(--mute) }
+  .strip-grid { display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); gap: 10px var(--gw) }
+  .strip-lab { font: 500 14px/1.3 var(--ft); color: var(--dim); white-space: nowrap }
   .shoot { height: var(--th); border-radius: var(--r-clip); background: var(--sand) }
-  .wk { display: flex; gap: 6px }
+  .wk { display: flex; gap: var(--gt) }
   .wk :global(.tile) { height: var(--th) }
-  .ph { position: absolute; top: 24px; bottom: -4px; left: 0; width: 2px; border-radius: 2px; background: var(--acc); box-shadow: 0 0 16px var(--glow); opacity: 0; pointer-events: none; transition: opacity .3s }
-  .strip-figs { display: grid; grid-template-columns: 1.25fr 4fr; gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line2) }
-  .fig { display: grid; gap: 5px }
-  .fig b { display: flex; align-items: center; font: 600 clamp(24px, 2.6vw, 32px)/1 var(--fd); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap }
-  .fig b :global(.mk) { height: .62em; width: .34em; margin-right: .36em }
-  .fig > span { font-size: 14px; line-height: 1.35; color: var(--mute) }
+  /* With JavaScript a tile is a button. An invisible layer gives it half of the gap on each side, so a finger has at least 36px from a 360px wide phone up. */
+  .wk :global(button.tile) { position: relative; padding: 0; border: 0; cursor: pointer }
+  .wk :global(button.tile::after) { content: ""; position: absolute; inset: 0 calc(var(--gt) / -2) }
+  .wk :global(button.tile:first-child::after) { left: calc(var(--gw) / -2) }
+  .wk :global(button.tile:last-child::after) { right: calc(var(--gw) / -2) }
+  .wk :global(button.tile[aria-pressed=true]) { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--acc) }
+  .strip-topic { min-height: 41px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line2) }
+  .strip-topic p { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: baseline }
+  .strip-topic b { font: 500 14px/1.3 var(--ft); color: var(--dim); white-space: nowrap }
+  .strip-topic span { font: 600 20px/1.3 var(--fd); letter-spacing: -.01em }
 
   @media (max-width: 960px) {
     .hero-row { grid-template-columns: minmax(0, 1fr); align-items: start }
   }
   @media (max-width: 600px) {
-    .hero :global(.strip) { --th: 58px; padding: 16px }
-    .strip-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px }
+    .hero-meta { font-size: 14px }
+    .hero-meta b { font-size: 16px }
+    .hero :global(.strip) { --th: 58px; --gw: 10px; --gt: 5px; padding: 16px }
+    .strip-top :global(.seg) { width: 100% }
+    .strip-top :global(.seg button) { flex: 1; justify-content: center }
+    .strip-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px var(--gw) }
     .strip-lab:first-child { grid-column: 1/-1; order: 0 }
     .shoot { grid-column: 1/-1; order: 1; height: 36px }
     .strip-lab { order: 2 }
-    .wk { order: 3; gap: 5px }
-    .ph { display: none }
-    .strip-figs { grid-template-columns: 1fr 1fr }
+    .wk { order: 3 }
+    .strip-topic { min-height: 85px }
+    .strip-topic p { grid-template-columns: 1fr; gap: 4px }
+    .strip-topic span { font-size: 18px }
   }
   @media (max-width: 380px) {
-    .hero :global(.strip) { --th: 44px; padding: 14px }
+    .hero :global(.strip) { --th: clamp(44px, 14.4vw, 58px); --gt: 4px; padding: 14px }
     .strip-lab { overflow: hidden }
-    .wk { gap: 4px }
+  }
+  /* Low laptop windows. */
+  @media (min-width: 961px) and (max-height: 700px) {
+    .hero { padding-top: 34px }
+    .hero-row { margin-top: 26px }
   }
 </style>

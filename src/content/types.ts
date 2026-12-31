@@ -51,13 +51,10 @@ export type Copy = {
     readonly where: string;
     readonly h1: Head;
     readonly promise: string;
-    readonly cta: string;
     readonly link: string;
     readonly price: Pair;
     readonly shoot: string;
     readonly week: string;
-    readonly fig1: Pair;
-    readonly fig2: Pair;
     readonly strip_alt: string;
   };
   readonly process: {

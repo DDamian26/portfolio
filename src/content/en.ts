@@ -44,7 +44,6 @@ export const en: Copy = {
       "Reels every week."
     ],
     "promise": "I plan the month, write the scripts, film and edit. Then I publish the reels, and at the end of the month we look at what your clients got in touch about.",
-    "cta": "Book a free audit",
     "link": "See packages",
     "price": [
       "Partner, {n:partner|reel|reels} a month,",
@@ -52,14 +51,6 @@ export const en: Copy = {
     ],
     "shoot": "Shoot day",
     "week": "Week",
-    "fig1": [
-      "1 day",
-      "of your time on camera"
-    ],
-    "fig2": [
-      "{n:partner|reel|reels}",
-      "a month, {per:partner} every week"
-    ],
     "strip_alt": "One shoot day at the start of the month, then two reels in each of four weeks."
   },
   "process": {

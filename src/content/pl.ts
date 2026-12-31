@@ -44,7 +44,6 @@ export const pl: Copy = {
       "Rolki co tydzień."
     ],
     "promise": "Układam plan, piszę scenariusze, nagrywam i montuję. Potem publikuję rolki, a po miesiącu sprawdzamy, z czym zwrócili się do Ciebie klienci.",
-    "cta": "Umów bezpłatny audyt",
     "link": "Zobacz pakiety",
     "price": [
       "Partner, {n:partner|rolka|rolki|rolek} miesięcznie,",
@@ -52,14 +51,6 @@ export const pl: Copy = {
     ],
     "shoot": "Dzień nagrań",
     "week": "Tydzień",
-    "fig1": [
-      "1 dzień",
-      "Twojego czasu przed kamerą"
-    ],
-    "fig2": [
-      "{n:partner|rolka|rolki|rolek}",
-      "w miesiącu, {per:partner} co tydzień"
-    ],
     "strip_alt": "Jeden dzień nagrań na początku miesiąca, potem dwie rolki w każdym z czterech tygodni."
   },
   "process": {
