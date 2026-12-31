@@ -1,6 +1,6 @@
-import { reducedMotion } from './util';
+import { reducedMotion, tell } from './util';
 
-/** Packages: one month board, three levels. The package buttons also preselect the form. */
+/** Packages: one month board, three levels. The last level chosen goes with the visitor to the form. */
 export function initPackages(): void {
   const pk = document.querySelector<HTMLElement>('[data-pk]');
   if (!pk) return;
@@ -9,22 +9,14 @@ export function initPackages(): void {
   pk.addEventListener('change', (e) => {
     const r = e.target as HTMLInputElement;
     if (r.type !== 'radio') return;
-    if (r.name === 'niche') {
-      pk.querySelectorAll<HTMLElement>('.topics').forEach((ol) => {
-        ol.hidden = ol.dataset.niche !== r.value;
-      });
-      return;
-    }
     items.forEach((it) => {
       const on = it.dataset.pkItem === r.value;
       it.toggleAttribute('data-off', !on);
       it.classList.toggle('dev', on && !reducedMotion());
     });
+    tell('package', r.value);
   });
   pk.querySelectorAll<HTMLElement>('[data-package]').forEach((a) =>
-    a.addEventListener('click', () => {
-      const sel = document.querySelector<HTMLSelectElement>('[data-package-select]');
-      if (sel && a.dataset.package) sel.value = a.dataset.package;
-    }),
+    a.addEventListener('click', () => tell('package', a.dataset.package ?? '')),
   );
 }

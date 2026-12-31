@@ -306,7 +306,6 @@ export const en: Copy = {
     "h2": [
       "Plan your month."
     ],
-    "lead": "Choose how many reels you want a month. One tile is one reel.",
     "control": "How many reels a month?",
     "badge": "Recommended",
     "niche_label": "Example topics for:",
@@ -354,7 +353,7 @@ export const en: Copy = {
         "rows": [
           "One shoot day",
           "A monthly conversation, one shared goal and scripts",
-          "Everything in Start, plus 1 or 2 animated graphics per reel",
+          "Captions, sound effects, music, colour and 1 or 2 animated graphics per reel",
           "{carousels:partner} a month, included",
           "A report every month"
         ],
@@ -368,8 +367,8 @@ export const en: Copy = {
         "cta": "Ask about Partner+",
         "rows": [
           "One shoot day",
-          "Everything in Partner, plus a quarterly strategy review",
-          "Everything in Partner, plus 2 to 4 story-led reels with animated graphics",
+          "A monthly conversation, one shared goal, scripts and a quarterly strategy review",
+          "Captions, sound effects, music, colour and 1 or 2 animated graphics per reel. Between 2 and 4 of the reels tell a story.",
           "{carousels:plus} a month, included",
           "A report, Instagram Stories from the shoot day and a profile review"
         ],
@@ -406,7 +405,7 @@ export const en: Copy = {
         "What to have ready for a first quote"
       ]
     },
-    "terms": "You pay monthly, with no long-term contract. Travel up to {km} km beyond Warsaw's city limits is included.",
+    "terms": "You pay monthly, with no long-term contract.",
     "addons_h": "Add-ons",
     "addons": [
       [
@@ -416,29 +415,11 @@ export const en: Copy = {
       [
         "A carousel, one post with several slides",
         "{price:carousel} net per carousel"
-      ],
-      [
-        "An extra reel from the same shoot day",
-        "Priced individually"
-      ],
-      [
-        "An extra agent, four reels in the same session",
-        "Priced individually"
-      ],
-      [
-        "A gimbal walk-through of a property, 60 to 90 seconds",
-        "Priced individually"
-      ],
-      [
-        "An extra shoot day for more than {n:plus} reels",
-        "Priced individually"
-      ],
-      [
-        "Travel more than {km} km beyond Warsaw's city limits",
-        "A per-kilometre rate agreed up front"
       ]
     ],
+    "addons_other": "I price an extra reel, a second agent, a walk-through of a property and an extra shoot day separately.",
     "price_note": "net / month",
+    "price_from": "from {n}",
     "quote": "Priced individually",
     "quote_note": "agreed before we film"
   },

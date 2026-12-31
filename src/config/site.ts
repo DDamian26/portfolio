@@ -36,7 +36,10 @@ export const site = {
   } satisfies Record<PackageKey, { n: number; per: number; carousels: number }>,
   defaultPackage: 'partner' as PackageKey,
 
-  /** Net monthly prices in PLN. null means "Wycena indywidualna" / "Priced individually". */
+  /**
+   * Net monthly prices in PLN. null means "Wycena indywidualna" / "Priced individually".
+   * Start and Partner+ are starting prices: the page writes "od" / "from" in front of them.
+   */
   prices: {
     start: null as number | null,
     partner: 4000 as number | null,

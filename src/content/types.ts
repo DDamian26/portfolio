@@ -100,7 +100,6 @@ export type Copy = {
   };
   readonly packages: {
     readonly h2: Head;
-    readonly lead: string;
     readonly control: string;
     readonly badge: string;
     readonly niche_label: string;
@@ -110,6 +109,8 @@ export type Copy = {
     readonly row_labels: readonly [string, string, string, string, string];
     /** Shown under a published price, e.g. "netto / miesiąc". */
     readonly price_note: string;
+    /** Start and Partner+ show a starting price once one is set in site.ts: "od {n}". */
+    readonly price_from: string;
     /** Shown in place of a price that is not published (null in site.ts). */
     readonly quote: string;
     readonly quote_note: string;
@@ -118,6 +119,8 @@ export type Copy = {
     readonly terms: string;
     readonly addons_h: string;
     readonly addons: readonly Pair[];
+    /** The add-ons without a published price, in one sentence. */
+    readonly addons_other: string;
   };
   readonly where: {
     readonly h2: Head;

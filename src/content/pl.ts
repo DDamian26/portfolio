@@ -306,7 +306,6 @@ export const pl: Copy = {
     "h2": [
       "Zaplanuj miesiąc."
     ],
-    "lead": "Wybierz, ile rolek chcesz w miesiącu. Jedna kratka to jedna rolka.",
     "control": "Ile rolek miesięcznie?",
     "badge": "Polecany",
     "niche_label": "Przykładowe tematy dla:",
@@ -354,7 +353,7 @@ export const pl: Copy = {
         "rows": [
           "Jeden dzień nagrań",
           "Rozmowa co miesiąc, wspólny cel i scenariusze",
-          "Wszystko z pakietu Start i 1 lub 2 animowane grafiki w każdej rolce",
+          "Napisy, efekty dźwiękowe, muzyka, kolor i 1 lub 2 animowane grafiki w każdej rolce",
           "{carousels:partner} w miesiącu, w cenie",
           "Raport co miesiąc"
         ],
@@ -368,8 +367,8 @@ export const pl: Copy = {
         "cta": "Zapytaj o pakiet Partner+",
         "rows": [
           "Jeden dzień nagrań",
-          "Wszystko z pakietu Partner i kwartalny przegląd strategii",
-          "Wszystko z pakietu Partner i od 2 do 4 rolek opowiadających historię, z animowanymi grafikami",
+          "Rozmowa co miesiąc, wspólny cel, scenariusze i kwartalny przegląd strategii",
+          "Napisy, efekty dźwiękowe, muzyka, kolor i 1 lub 2 animowane grafiki w każdej rolce. Od 2 do 4 rolek opowiada historię.",
           "{carousels:plus} w miesiącu, w cenie",
           "Raport, relacje z dnia nagrań i przegląd profilu"
         ],
@@ -406,7 +405,7 @@ export const pl: Copy = {
         "Co przygotować do pierwszej wyceny?"
       ]
     },
-    "terms": "Rozliczamy się co miesiąc, bez długoterminowej umowy. Dojazd do {km} km od granic Warszawy w cenie.",
+    "terms": "Rozliczamy się co miesiąc, bez długoterminowej umowy.",
     "addons_h": "Dodatki",
     "addons": [
       [
@@ -416,29 +415,11 @@ export const pl: Copy = {
       [
         "Karuzela, czyli kilka slajdów w jednym poście",
         "{price:carousel} netto za karuzelę"
-      ],
-      [
-        "Dodatkowa rolka z tego samego dnia nagrań",
-        "Wycena indywidualna"
-      ],
-      [
-        "Dodatkowy agent, cztery rolki na tej samej sesji",
-        "Wycena indywidualna"
-      ],
-      [
-        "Spacer po nieruchomości z gimbalem, od 60 do 90 sekund",
-        "Wycena indywidualna"
-      ],
-      [
-        "Dodatkowy dzień nagrań przy ponad {n:plus} rolkach",
-        "Wycena indywidualna"
-      ],
-      [
-        "Dojazd powyżej {km} km od granic Warszawy",
-        "Stawka za kilometr ustalana z góry"
       ]
     ],
+    "addons_other": "Dodatkową rolkę, drugiego agenta, spacer po nieruchomości i dodatkowy dzień nagrań wyceniam osobno.",
     "price_note": "netto / miesiąc",
+    "price_from": "od {n}",
     "quote": "Wycena indywidualna",
     "quote_note": "ustalamy przed nagraniami"
   },
