@@ -15,10 +15,12 @@ const UNITS = [
   'rolka', 'rolki', 'rolek', 'rolkach', 'reels?', 'karuzela', 'karuzele', 'karuzel', 'carousels?', 'z',
 ];
 const NUMBER_UNIT = new RegExp(`(\\d) +(?=(?:${UNITS.join('|')})(?![\\p{L}\\d]))`, 'gu');
+/** A straight apostrophe inside a word becomes the curved one: King’s, I’m. */
+const APOSTROPHE = /(?<=\p{L})'(?=\p{L})/gu;
 const PLUS = /\+ +(?=\d)/g;
 
 export function typo(text: string, lang: Lang): string {
-  let s = text.replace(NUMBER_UNIT, `$1${NBSP}`).replace(PLUS, `+${NBSP}`);
+  let s = text.replace(NUMBER_UNIT, `$1${NBSP}`).replace(PLUS, `+${NBSP}`).replace(APOSTROPHE, '’');
   if (lang === 'pl') s = s.replace(SINGLE, `$1${NBSP}`);
   return s;
 }

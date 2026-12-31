@@ -1,7 +1,8 @@
 ---
 /**
  * A headline: one or two short sentences, each on its own line.
- * With two parts the second is lit (Szmaragd, soft glow and wash). With one part it stays Krem.
+ * With two parts the second is lit (Szmaragd, soft glow and wash) on the first screen, the form and the
+ * small pages. Sections in between pass lit={false} and keep both parts Krem.
  */
 import type { Head as HeadText } from '../../content/types';
 
@@ -9,10 +10,11 @@ interface Props {
   text: HeadText;
   as?: 'h1' | 'h2' | 'h3';
   xl?: boolean;
+  lit?: boolean;
   class?: string;
   id?: string;
 }
-const { text, as: Tag = 'h2', xl = false, class: className, id } = Astro.props;
-const [plain, lit] = text;
+const { text, as: Tag = 'h2', xl = false, lit = true, class: className, id } = Astro.props;
+const [plain, second] = text;
 ---
-<Tag class:list={['say', { 'say-xl': xl }, className]} id={id}><span>{plain}</span>{lit && <Fragment> <span class="lit">{lit}</span></Fragment>}</Tag>
+<Tag class:list={['say', { 'say-xl': xl }, className]} id={id}><span>{plain}</span>{second && <Fragment> <span class:list={{ lit }}>{second}</span></Fragment>}</Tag>
