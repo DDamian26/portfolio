@@ -35,7 +35,7 @@ export const en: Copy = {
     ]
   ],
   "menu": "Menu",
-  "cta": "Free audit",
+  "cta": "Book a free audit",
   "hero": {
     "who": "Reels for real estate agencies and renovation firms",
     "where": "Warsaw + {km} km, remote everywhere else",
@@ -648,7 +648,6 @@ export const en: Copy = {
     "direct": "Write to me directly:"
   },
   "footer": {
-    "line": "Damian Kaczor, Content Partner, {domain}",
     "privacy": "Privacy policy",
     "instagram": "Instagram",
     "legal": "[Company details: to be added]"
@@ -662,6 +661,7 @@ export const en: Copy = {
     "thanks_booking": "Pick a time for the {min}-minute online call.",
     "thanks_btn": "Pick a time",
     "thanks_nobooking": "I will reply within {reply} and we will set up the call.",
+    "reels": "See my reels on Instagram",
     "home": "Back to the home page",
     "nf_h": [
       "This page is not here."

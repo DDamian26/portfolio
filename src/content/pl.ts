@@ -35,7 +35,7 @@ export const pl: Copy = {
     ]
   ],
   "menu": "Menu",
-  "cta": "Bezpłatny audyt",
+  "cta": "Umów bezpłatny audyt",
   "hero": {
     "who": "Rolki dla biur nieruchomości i firm remontowych",
     "where": "Warszawa + {km} km i zdalnie",
@@ -648,7 +648,6 @@ export const pl: Copy = {
     "direct": "Napisz do mnie bezpośrednio:"
   },
   "footer": {
-    "line": "Damian Kaczor, Content Partner, {domain}",
     "privacy": "Polityka prywatności",
     "instagram": "Instagram",
     "legal": "[Dane firmy: do uzupełnienia]"
@@ -662,6 +661,7 @@ export const pl: Copy = {
     "thanks_booking": "Wybierz termin {min}-minutowej rozmowy online.",
     "thanks_btn": "Wybierz termin",
     "thanks_nobooking": "Odezwę się w ciągu {reply} i ustalimy termin rozmowy.",
+    "reels": "Zobacz moje rolki na Instagramie",
     "home": "Wróć na stronę główną",
     "nf_h": [
       "Tej strony tu nie ma."

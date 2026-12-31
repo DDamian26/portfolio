@@ -24,8 +24,10 @@ interface Props {
   altPath: string;
   onHome?: boolean;
   noindex?: boolean;
+  /** The audit button in the header. Off on the thank-you page. */
+  cta?: boolean;
 }
-const { lang, title, description, altPath, onHome = false, noindex = false } = Astro.props;
+const { lang, title, description, altPath, onHome = false, noindex = false, cta = true } = Astro.props;
 const t = getCopy(lang);
 const abs = (path: string) => new URL(path, site.url).href;
 const url = { [lang]: abs(Astro.url.pathname), [other(lang)]: abs(altPath) } as Record<Lang, string>;
@@ -70,7 +72,7 @@ const locale = { pl: 'pl_PL', en: 'en_GB' } as const;
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
-    <Header lang={lang} altPath={altPath} onHome={onHome} />
+    <Header lang={lang} altPath={altPath} onHome={onHome} cta={cta} />
     <main id="main"><slot /></main>
     <Footer lang={lang} bar={onHome} />
     {onHome && <PhoneBar lang={lang} />}

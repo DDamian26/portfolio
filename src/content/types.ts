@@ -190,13 +190,14 @@ export type Copy = {
     /** New string (not in the reference): heads the direct links shown in place of the form until form delivery exists. */
     readonly direct: string;
   };
-  readonly footer: { readonly line: string; readonly privacy: string; readonly instagram: string; readonly legal: string };
+  readonly footer: { readonly privacy: string; readonly instagram: string; readonly legal: string };
   readonly bar: string;
   readonly small: {
     readonly thanks_h: Head;
     readonly thanks_booking: string;
     readonly thanks_btn: string;
     readonly thanks_nobooking: string;
+    readonly reels: string;
     readonly home: string;
     readonly nf_h: Head;
     readonly nf_p: string;
