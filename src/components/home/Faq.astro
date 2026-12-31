@@ -18,7 +18,7 @@ const f = getCopy(lang).faq;
 <section class="sec" id="faq">
   <div class="shell split">
     <div class="faq-t">
-      <Head text={f.h2} />
+      <Head text={f.h2} oneLine />
       <p>{f.other[0]}<a class="tlink" href={site.instagram.url}>{f.other[1]}</a>{f.other[2]}</p>
     </div>
     <div class="faq">
@@ -44,5 +44,7 @@ const f = getCopy(lang).faq;
   .faq details p { margin: -4px 0 22px; max-width: 60ch; color: var(--mute) }
   @media (min-width: 961px) {
     .faq-t { position: sticky; top: 110px }
+    /* A little of the gap goes to the headline, so "working together" fits on one line. */
+    .faq-t :global(.say) { margin-right: -32px }
   }
 </style>

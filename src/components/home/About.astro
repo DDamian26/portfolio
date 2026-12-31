@@ -21,7 +21,7 @@ const a = getCopy(lang).about;
       <Picture src={portrait} formats={['avif']} fallbackFormat="webp" alt={a.portrait_alt} />
     </figure>
     <div class="about-t">
-      <Head text={a.h2} lit={false} />
+      <Head text={a.h2} />
       <p class="lead">{a.lead}</p>
       <Rows items={a.rows} class="about-rows" />
     </div>

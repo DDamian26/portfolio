@@ -3,7 +3,8 @@
  * either language fails `npm run check` and therefore the build.
  *
  * Conventions carried over from design-reference/content/*.json:
- * - Head: a headline. Two parts means the second part is lit (Szmaragd). One part stays plain.
+ * - Head: a headline. The second part is lit (Szmaragd): a sentence of its own, or the last words of a
+ *   short phrase. Every headline on the site has one.
  * - Pair: a title and its sentence.
  * - Placeholders in braces, such as {price:partner} or {km}, are facts filled from src/config/site.ts.
  * - Text in square brackets is a fact still owed. It never ships (the launch guard checks).

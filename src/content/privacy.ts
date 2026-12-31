@@ -28,7 +28,7 @@ const email = {
 };
 
 const pl: Policy = {
-  h1: ['Polityka prywatności'],
+  h1: ['Polityka', 'prywatności'],
   updated: `Ostatnia aktualizacja: ${date('pl-PL')}`,
   intro: 'Ta strona wyjaśnia, jakie dane zbieram przez formularz audytu, po co i jak długo je trzymam. Strona nie używa plików cookie i nie śledzi odwiedzających.',
   blocks: [
@@ -93,7 +93,7 @@ const pl: Policy = {
 };
 
 const en: Policy = {
-  h1: ['Privacy policy'],
+  h1: ['Privacy', 'policy'],
   updated: `Last updated: ${date('en-GB')}`,
   intro: 'This page explains what data I collect through the audit form, why, and how long I keep it. The site uses no cookies and does not track visitors.',
   blocks: [

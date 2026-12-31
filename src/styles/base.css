@@ -32,6 +32,9 @@ html:not(.js) .js-only { display: none }
 /* Inter Tight is already spaced for headlines: tighter than this and Polish letters touch. */
 .say { font: 700 clamp(32px, 4vw, 56px)/1.06 var(--fd); letter-spacing: 0 }
 .say > span { display: block }
+/* One short phrase on one line. Where it is too long for that, the lit words move down together. */
+.say-line > span { display: inline }
+.say-line > .lit { display: inline-block }
 .say-xl { font-size: clamp(42px, 7.1vw, 100px); line-height: 1.02; letter-spacing: -.018em; word-spacing: .05em }
 .lit {
   width: fit-content; color: var(--acc); text-shadow: 0 0 28px color-mix(in srgb, var(--acc) 28%, transparent);

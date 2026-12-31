@@ -24,7 +24,7 @@ const standIn = real.length === 0;
 ---
 <section class="sec voices" id={id} data-placeholder={standIn ? '' : undefined} data-nosnippet={standIn ? '' : undefined}>
   <div class="shell">
-    <div class="sec-head"><Head text={t.voices.h2} />{standIn && <Example as="p" text={t.work.example} />}</div>
+    <div class="sec-head"><Head text={t.voices.h2} oneLine />{standIn && <Example as="p" text={t.work.example} />}</div>
     <div class="voice-grid" data-count={standIn ? 3 : real.length}>
       {standIn
         ? [0, 1, 2].map(() => <blockquote class="voice"><p>{t.voices.slot}</p></blockquote>)

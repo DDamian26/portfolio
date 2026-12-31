@@ -21,6 +21,7 @@ reference on purpose too. Do not port them back:
 
 - Letters and spacing: text is 14, 16, 18, 20, 30, 56 or 100px, and sections stand closer. Headlines
   have no negative letter spacing (the first one has -.018em), because Polish letters touched.
+- Headlines: each one has its important words lit, like the first, the short ones on one line too.
 - Header, phone bar, footer: one green button on the screen at a time (`src/scripts/bar.ts`), with
   one name everywhere. The menu underlines the section on screen, and the green line is gone.
 - First screen: a trade switch and eight tiles that answer a press with a topic, in place of the
@@ -86,8 +87,8 @@ reference on purpose too. Do not port them back:
   control. Never body text, never on Krem (use `--paper-acc`).
 - Three objects everywhere: the 9:16 tile (one reel), the blocks (sand: the client's part, forest:
   my work, Krem: what the client receives) and the playhead.
-- A headline is one or two short sentences. With two, the second is lit on the first screen, in the
-  form and on the small pages, and stays Krem everywhere else.
+- A headline is one or two short sentences with one lit phrase, always the second part of the string:
+  the second sentence, or the last words of a short phrase that stays on one line (`oneLine`).
 - Inter Tight for headlines, figures and names, Inter for everything else. Nothing under 14px.
   Sentence case. Tabular figures where numbers change or line up.
 - Depth from the four surface steps and hairlines. At most one panel per section. Rows, not cards.

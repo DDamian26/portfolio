@@ -304,7 +304,8 @@ export const en: Copy = {
   },
   "packages": {
     "h2": [
-      "Plan your month."
+      "Plan",
+      "your month."
     ],
     "control": "How many reels a month?",
     "badge": "Recommended",
@@ -425,7 +426,8 @@ export const en: Copy = {
   },
   "where": {
     "h2": [
-      "Where we film"
+      "Where",
+      "we film"
     ],
     "rows": [
       [
@@ -481,13 +483,15 @@ export const en: Copy = {
   },
   "voices": {
     "h2": [
-      "Client feedback"
+      "Client",
+      "feedback"
     ],
     "slot": "Space for a client's words: one sentence on the result, a name and a firm."
   },
   "faq": {
     "h2": [
-      "Questions about working together"
+      "Questions about",
+      "working together"
     ],
     "items": [
       [
@@ -607,7 +611,8 @@ export const en: Copy = {
     "reels": "See my reels on Instagram",
     "home": "Back to the home page",
     "nf_h": [
-      "This page is not here."
+      "This page",
+      "is not here."
     ],
     "nf_p": "The address may have changed. Everything you need is on the home page.",
     "mail_subject": "Your free audit request is in",

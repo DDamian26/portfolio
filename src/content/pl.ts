@@ -304,7 +304,8 @@ export const pl: Copy = {
   },
   "packages": {
     "h2": [
-      "Zaplanuj miesiąc."
+      "Zaplanuj",
+      "miesiąc."
     ],
     "control": "Ile rolek miesięcznie?",
     "badge": "Polecany",
@@ -425,7 +426,8 @@ export const pl: Copy = {
   },
   "where": {
     "h2": [
-      "Gdzie nagrywamy?"
+      "Gdzie",
+      "nagrywamy?"
     ],
     "rows": [
       [
@@ -481,13 +483,15 @@ export const pl: Copy = {
   },
   "voices": {
     "h2": [
-      "Opinie klientów"
+      "Opinie",
+      "klientów"
     ],
     "slot": "Miejsce na opinię klienta: jedno zdanie o efekcie, imię i firma."
   },
   "faq": {
     "h2": [
-      "Pytania o współpracę"
+      "Pytania",
+      "o współpracę"
     ],
     "items": [
       [
@@ -607,7 +611,8 @@ export const pl: Copy = {
     "reels": "Zobacz moje rolki na Instagramie",
     "home": "Wróć na stronę główną",
     "nf_h": [
-      "Tej strony tu nie ma."
+      "Tej strony",
+      "tu nie ma."
     ],
     "nf_p": "Adres mógł się zmienić. Wszystko, czego szukasz, jest na stronie głównej.",
     "mail_subject": "Mam Twoje zgłoszenie na bezpłatny audyt",
