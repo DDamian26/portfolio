@@ -1,11 +1,11 @@
 import { onView, reducedMotion } from './util';
 
 /**
- * Month timeline: one playhead, nine stages. As in editing software, the playhead is where the
+ * Month timeline: one playhead, nine columns, six stages: the four weeks are one. As in editing software, the playhead is where the
  * pointer is, with nothing easing in between: a mouse moves it by hovering or dragging, a finger by
  * pressing or dragging sideways (vertical scroll stays free). The stage it stands on shows in the
  * inspector. The keyboard moves it stage by stage through a visually hidden range input.
- * One tour of the stages when the panel is 55% in view; any input stops it for good.
+ * One tour of the stages, under five seconds, when the panel is 55% in view; any input stops it for good.
  */
 export function initTimeline(): void {
   const tl = document.querySelector<HTMLElement>('[data-tl]');
@@ -17,10 +17,14 @@ export function initTimeline(): void {
   if (!grid || !range || !ph || !head) return;
   const insps = [...tl.querySelectorAll<HTMLElement>('.insp')];
   const clips = [...grid.querySelectorAll<HTMLElement>('[data-col]')];
-  const N = insps.length;
+  const starts = insps.map((el) => Number(el.dataset.insp));
+  /** Columns on the tracks. */
+  const N = insps.reduce((sum, el) => sum + Number(el.dataset.span), 0);
+  /** The stage that a column belongs to. */
+  const stageOf = (c: number) => starts.filter((from) => from <= c).length - 1;
   /** Where the playhead stands, in stages from the start: 3.5 is halfway through the fourth. */
   let pos = 0;
-  let col = -1;
+  let stage = -1;
   let touched = false;
   let timer = 0;
 
@@ -45,19 +49,15 @@ export function initTimeline(): void {
     pos = Math.max(0, Math.min(N, next));
     grid.classList.toggle('scrub', follow);
     place();
-    const c = Math.min(N - 1, Math.floor(pos));
-    if (c === col) return;
-    col = c;
-    range.value = String(c);
-    range.setAttribute('aria-valuetext', insps[c]?.querySelector('.insp-when b')?.textContent ?? '');
+    const s = stageOf(Math.min(N - 1, Math.floor(pos)));
+    if (s === stage) return;
+    stage = s;
+    range.value = String(s);
+    range.setAttribute('aria-valuetext', insps[s]?.querySelector('.insp-when b')?.textContent ?? '');
     insps.forEach((el, i) => {
-      el.hidden = i !== c;
+      el.hidden = i !== s;
     });
-    clips.forEach((el) => {
-      const a = Number(el.dataset.col);
-      const s = Number(el.dataset.span ?? 1);
-      el.classList.toggle('on', c >= a && c < a + s);
-    });
+    clips.forEach((el) => el.classList.toggle('on', stageOf(Number(el.dataset.col)) === s));
   };
   const stop = () => {
     touched = true;
@@ -73,7 +73,7 @@ export function initTimeline(): void {
   move(0);
   range.addEventListener('input', () => {
     stop();
-    move(Number(range.value));
+    move(starts[Number(range.value)] ?? 0);
   });
   grid.addEventListener('pointerenter', measure);
   grid.addEventListener('pointerdown', (e) => {
@@ -90,14 +90,12 @@ export function initTimeline(): void {
       tl,
       () => {
         if (touched) return;
-        let c = 0;
+        let s = 0;
         timer = window.setInterval(() => {
-          c++;
-          if (c >= N) {
-            clearInterval(timer);
-            move(0);
-          } else move(c);
-        }, 850);
+          s++;
+          if (s >= insps.length) clearInterval(timer);
+          move(starts[s] ?? 0);
+        }, 800);
       },
       0.55,
     );

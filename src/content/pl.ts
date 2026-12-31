@@ -58,15 +58,10 @@ export const pl: Copy = {
       "Ty mówisz.",
       "Resztą zajmuję się ja."
     ],
-    "lead": "Tak wygląda miesiąc w pakiecie Partner. Od Ciebie: jedna rozmowa, akceptacja planu, jeden dzień nagrań i przegląd na koniec miesiąca. Gotowe rolki wychodzą co tydzień.",
+    "lead": "Tak wygląda miesiąc w pakiecie Partner.",
     "tracks": {
       "you": "Twoja część",
       "me": "Moja część",
-      "get": "Dostajesz"
-    },
-    "short": {
-      "you": "Ty",
-      "me": "Ja",
       "get": "Dostajesz"
     },
     "groups": [
@@ -194,20 +189,23 @@ export const pl: Copy = {
       "Montaż i publikacja",
       "Napisy, muzyka, grafiki, okładki, opisy i posty."
     ],
-    "week_get": [
-      "{per:partner|rolka|rolki|rolek}",
-      "Wychodzą w tym tygodniu."
-    ],
     "weeks_label": "Tygodnie od 1 do 4",
     "weeks_get": [
       "{n:partner|rolka|rolki|rolek}",
       "Po {per:partner} w każdym tygodniu."
     ],
+    "mine": [
+      "Oglądam profil",
+      "Wybieram tematy",
+      "Piszę scenariusze",
+      "Przywożę sprzęt i światło",
+      "Montaż i publikacja",
+      "Raport"
+    ],
+    "gets": "Kierunek, plan miesiąca, {n:partner|rolka|rolki|rolek}, a na koniec raport i plan na kolejny miesiąc.",
     "ghost": "Od Ciebie tylko szybkie akceptacje",
     "scrub": "Etap miesiąca",
-    "hint": "Przesuń znacznik, żeby zobaczyć każdy etap.",
-    "step_of": "Etap {n} z {m}",
-    "note": "Partner: {n:partner|rolka|rolki|rolek} w miesiącu, {per:partner} tygodniowo, do tego {carousels:partner|karuzela|karuzele|karuzel}. W pakiecie Start nagrania trwają do 3 godzin."
+    "step_of": "Etap {n} z {m}"
   },
   "work": {
     "h2": [

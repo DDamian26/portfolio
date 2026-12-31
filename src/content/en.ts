@@ -58,15 +58,10 @@ export const en: Copy = {
       "You talk.",
       "I handle the rest."
     ],
-    "lead": "This is a month on the Partner package. From you: one conversation, a yes to the plan, one shoot day and a review at the end of the month. Finished reels go out every week.",
+    "lead": "This is a month on the Partner package.",
     "tracks": {
       "you": "Your part",
       "me": "My part",
-      "get": "You get"
-    },
-    "short": {
-      "you": "You",
-      "me": "Me",
       "get": "You get"
     },
     "groups": [
@@ -194,20 +189,23 @@ export const en: Copy = {
       "Editing and publishing",
       "Captions, music, graphics, covers, descriptions and posts."
     ],
-    "week_get": [
-      "{per:partner|reel|reels}",
-      "Out this week."
-    ],
     "weeks_label": "Weeks 1 to 4",
     "weeks_get": [
       "{n:partner|reel|reels}",
       "{per:partner} in each week."
     ],
+    "mine": [
+      "I study your profile",
+      "I pick the topics",
+      "I write the scripts",
+      "I bring the kit and lights",
+      "Editing and publishing",
+      "Report"
+    ],
+    "gets": "Direction, a monthly plan, {n:partner|reel|reels}, then a report and a plan for the month ahead.",
     "ghost": "From you, only quick approvals",
     "scrub": "Stage of the month",
-    "hint": "Move the marker to see each stage.",
-    "step_of": "Stage {n} of {m}",
-    "note": "Partner: {n:partner|reel|reels} a month, {per:partner} a week, plus {carousels:partner|carousel|carousels}. On Start, filming takes up to 3 hours."
+    "step_of": "Stage {n} of {m}"
   },
   "work": {
     "h2": [

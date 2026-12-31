@@ -61,19 +61,18 @@ export type Copy = {
     readonly h2: Head;
     readonly lead: string;
     readonly tracks: Record<Role, string>;
-    readonly short: Record<Role, string>;
     readonly groups: readonly (readonly [string, number])[];
     readonly phases: readonly Phase[];
     readonly week_you: Pair;
     readonly week_me: Pair;
-    readonly week_get: Pair;
     readonly weeks_label: string;
     readonly weeks_get: Pair;
+    /** The phone plan by person: my work as labels, and one line under the tiles. */
+    readonly mine: readonly string[];
+    readonly gets: string;
     readonly ghost: string;
     readonly scrub: string;
-    readonly hint: string;
     readonly step_of: string;
-    readonly note: string;
   };
   readonly work: {
     readonly h2: Head;
