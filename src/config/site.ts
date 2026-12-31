@@ -88,8 +88,9 @@ export const site = {
      */
     showStandIns: true,
     /** Damian has read both privacy pages and confirmed them (a lawyer or accountant checks them
-     * once the company is open: LAUNCH-CHECKLIST.md). */
-    privacyReviewed: true,
+     * once the company is open: LAUNCH-CHECKLIST.md). Off since 31 December 2026: the shorter form
+     * changed the list of what I collect, so they are read again before the next production build. */
+    privacyReviewed: false,
   },
 } as const;
 

@@ -40,10 +40,10 @@ const pl: Policy = {
       h: 'Jakie dane zbieram',
       p: ['Tylko te, które sam podajesz w formularzu bezpłatnego audytu:'],
       list: [
-        'imię i nazwisko, nazwę firmy, branżę i miejsce, w którym pracujemy,',
-        'link do profilu lub nazwę profilu, jeśli ją podasz,',
-        'cel, który chcesz osiągnąć, i wybrany pakiet,',
-        'adres e-mail i numer telefonu, jeśli go podasz.',
+        'imię i nazwisko oraz adres e-mail,',
+        'profil na Instagramie, adres strony albo nazwę firmy,',
+        'cel, który chcesz osiągnąć,',
+        'branżę, miejscowość i pakiet, jeśli je wybierzesz na stronie. Formularz pokazuje je przed wysłaniem.',
       ],
     },
     {
@@ -105,10 +105,10 @@ const en: Policy = {
       h: 'What I collect',
       p: ['Only what you give me in the free audit form:'],
       list: [
-        'your name, your firm, your industry and where we would work,',
-        'a link to your profile or its name, if you give one,',
-        'the goal you want to reach and the package you chose,',
-        'your email address, and your phone number if you give it.',
+        'your name and email address,',
+        'your Instagram profile, website or company name,',
+        'the goal you want to reach,',
+        'your industry, town and package, if you choose them on the page. The form shows them before you send it.',
       ],
     },
     {

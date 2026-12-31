@@ -152,27 +152,30 @@ export type Copy = {
   readonly audit: {
     readonly label: string;
     readonly h2: Head;
-    readonly lead: string;
-    readonly lead_nobooking: string;
     readonly steps: readonly [Pair, Pair, Pair];
     readonly step2_nobooking: string;
+    /** Beside the small portrait. */
+    readonly host: string;
     readonly f: {
       readonly name: string;
-      readonly company: string;
       readonly industry: string;
       readonly industry_opts: readonly [string, string, string, string];
       readonly ig: string;
+      readonly town: string;
       readonly optional: string;
-      readonly location: string;
-      readonly location_opts: readonly [string, string, string, string];
       readonly goal: string;
-      readonly goal_ph: string;
+      /** One example per trade: an agency, a renovation firm. */
+      readonly goal_ph: readonly [string, string];
       readonly package: string;
       readonly package_opts: readonly [string, string, string, string];
+      /** How a package is named in the line of what the page already knows. */
+      readonly package_name: string;
+      readonly known: string;
+      readonly change: string;
       readonly email: string;
-      readonly phone: string;
       readonly consent: readonly [string, string, string];
-      readonly submit: string;
+      /** Under the button: the reply time. */
+      readonly when: string;
       readonly sending: string;
       readonly error: string;
       readonly required: string;

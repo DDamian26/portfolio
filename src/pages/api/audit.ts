@@ -56,7 +56,7 @@ export const POST: APIRoute = async ({ request, redirect, url }) => {
     json
       ? Response.json({ ok: false, problems }, { status })
       : new Response(
-          `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escape(t.audit.f.submit)}</title><p>${escape(t.audit.f.error)}</p><p><a href="${routes.home[lang]}#audit">${escape(t.small.home)}</a></p></html>`,
+          `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escape(t.cta)}</title><p>${escape(t.audit.f.error)}</p><p><a href="${routes.home[lang]}#audit">${escape(t.small.home)}</a></p></html>`,
           { status, headers: { 'content-type': 'text/html; charset=utf-8' } },
         );
 

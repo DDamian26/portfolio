@@ -527,12 +527,10 @@ export const pl: Copy = {
       "Spójrzmy na",
       "Twój profil."
     ],
-    "lead": "Opisz firmę i jeden cel, który chcesz osiągnąć dzięki rolkom. Po wysłaniu formularza wybierzesz termin rozmowy online. Jeśli zdecydujemy się na współpracę, dostaniesz pisemną ofertę.",
-    "lead_nobooking": "Opisz firmę i jeden cel, który chcesz osiągnąć dzięki rolkom. Po wysłaniu formularza odezwę się i ustalimy termin rozmowy online. Jeśli zdecydujemy się na współpracę, dostaniesz pisemną ofertę.",
     "steps": [
       [
         "Twój profil",
-        "Opisz firmę w formularzu."
+        "Wpisz profil i jeden cel."
       ],
       [
         "{min} minut online",
@@ -544,9 +542,9 @@ export const pl: Copy = {
       ]
     ],
     "step2_nobooking": "Ustalimy termin i omówimy jeden cel.",
+    "host": "Audyt prowadzę osobiście.",
     "f": {
       "name": "Imię i nazwisko",
-      "company": "Nazwa firmy",
       "industry": "Branża",
       "industry_opts": [
         "Wybierz opcję",
@@ -554,17 +552,14 @@ export const pl: Copy = {
         "Firma remontowa",
         "Inna branża"
       ],
-      "ig": "Link do profilu lub @nazwa",
+      "ig": "Instagram, strona albo nazwa firmy",
+      "town": "Miejscowość",
       "optional": "opcjonalnie",
-      "location": "Gdzie pracujemy?",
-      "location_opts": [
-        "Wybierz opcję",
-        "Warszawa + {km} km",
-        "Dalej, nagrania na miejscu",
-        "Współpraca zdalna"
-      ],
       "goal": "Co chcesz osiągnąć?",
-      "goal_ph": "Np. więcej rozmów z właścicielami mieszkań",
+      "goal_ph": [
+        "Np. więcej rozmów z właścicielami",
+        "Np. więcej zapytań o łazienki"
+      ],
       "package": "Pakiet",
       "package_opts": [
         "Jeszcze nie wiem",
@@ -572,14 +567,16 @@ export const pl: Copy = {
         "Partner",
         "Partner+"
       ],
+      "package_name": "pakiet {name}",
+      "known": "Już wiem:",
+      "change": "Zmień",
       "email": "E-mail",
-      "phone": "Telefon",
       "consent": [
         "Zgadzam się na kontakt w sprawie zapytania i potwierdzam zapoznanie się z ",
         "polityką prywatności",
         "."
       ],
-      "submit": "Zgłaszam się na audyt",
+      "when": "Odezwę się w ciągu {reply}.",
       "sending": "Wysyłanie…",
       "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie. Wpisane dane są nadal w formularzu.",
       "required": "Uzupełnij to pole.",

@@ -527,12 +527,10 @@ export const en: Copy = {
       "Let's look at",
       "your profile."
     ],
-    "lead": "Tell me about your firm and the one goal you want reels to help you reach. After you send the form, you pick a time for an online call. If we decide to work together, you get a written offer.",
-    "lead_nobooking": "Tell me about your firm and the one goal you want reels to help you reach. After you send the form, I'll get in touch to set up an online call. If we decide to work together, you get a written offer.",
     "steps": [
       [
         "Your profile",
-        "Describe your firm in the form."
+        "Give me your profile and one goal."
       ],
       [
         "{min} minutes online",
@@ -544,9 +542,9 @@ export const en: Copy = {
       ]
     ],
     "step2_nobooking": "We set a time and talk through one goal.",
+    "host": "I run the audit myself.",
     "f": {
       "name": "Full name",
-      "company": "Company name",
       "industry": "Industry",
       "industry_opts": [
         "Choose an option",
@@ -554,17 +552,14 @@ export const en: Copy = {
         "Renovation firm",
         "Other"
       ],
-      "ig": "Profile link or @handle",
+      "ig": "Instagram, website or company name",
+      "town": "Town",
       "optional": "optional",
-      "location": "Where do we work?",
-      "location_opts": [
-        "Choose an option",
-        "Warsaw + {km} km",
-        "Further away, filming on site",
-        "Remote"
-      ],
       "goal": "What do you want to achieve?",
-      "goal_ph": "E.g. more conversations with flat owners",
+      "goal_ph": [
+        "E.g. more calls from flat owners",
+        "E.g. more bathroom enquiries"
+      ],
       "package": "Package",
       "package_opts": [
         "Not sure yet",
@@ -572,14 +567,16 @@ export const en: Copy = {
         "Partner",
         "Partner+"
       ],
+      "package_name": "{name} package",
+      "known": "I already know:",
+      "change": "Change",
       "email": "Email",
-      "phone": "Phone",
       "consent": [
         "I agree to be contacted about this enquiry and confirm I have read the ",
         "privacy policy",
         "."
       ],
-      "submit": "Request my audit",
+      "when": "I will reply within {reply}.",
       "sending": "Sending…",
       "error": "Your request could not be sent. Please try again. Everything you typed is still in the form.",
       "required": "Please fill this in.",
